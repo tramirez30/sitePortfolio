@@ -7,13 +7,33 @@
   "linkedin": "https://www.linkedin.com/in/tomas-ramirez-156820149/",
   "resume": {
     "path": "/resume",
-    "target": "https://drive.google.com/file/d/1sPmy5j2h36beEFSe7-n2jrq-X_ighn_J/view?usp=sharing"
+    "target": "/assets/Tomas-Ramirez-Resume.pdf",
+    "_comment": "PDF lives in src/static/assets/. To update the résumé, replace that file (keep the name)."
   },
   "analytics": ["G-ZFYXWQ6TWK", "G-CYFLK4X33W"],
   "nav": [
-    { "key": "home", "label": "Home", "href": "/" },
-    { "key": "about", "label": "About", "href": "/about" },
-    { "key": "resume", "label": "Resume", "href": "/resume", "external": true }
+    {
+      "key": "home",
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "key": "about",
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "key": "resume",
+      "label": "Resume",
+      "href": "/resume",
+      "external": true
+    }
   ],
-  "redirects": [{ "from": "/index.html", "to": "/", "status": 301 }]
+  "redirects": [
+    {
+      "from": "/index.html",
+      "to": "/",
+      "status": 301
+    }
+  ]
 }

@@ -164,7 +164,7 @@ RentSpree's primary is #1F15E1 (HSL 243° / 83% / 48%, 9.3:1 on white): saturate
 ├── /aicma              01 · AI Comparative Market Analysis (rebuilt, same URL)
 ├── /propertyinsights   02 · AI Property Insights (rebuilt, same URL)
 ├── /about              About (rebuilt, same URL)
-├── /resume             → 302 to the résumé on Google Drive (decision: keep Drive)
+├── /resume             → 302 to /assets/Tomas-Ramirez-Resume.pdf (self-hosted)
 └── /404                Branded 404
 (sitemap.xml, robots.txt, favicon set, og-image.png)
 ```
@@ -617,7 +617,7 @@ Decided 2026‑12‑01:
 | 3   | Unverified facts | **Verified**                                                                          | Brief and site facts used as written (Senior title, metrics, screenshots, timelines). Values that appear nowhere in the source (NortonLifeLock dates, tool list, design-systems proof) are **left out or shown as labeled TODO placeholders**, never invented. |
 | 4   | Availability     | **Leave as is**                                                                       | Promo strip uses the "New: AI CMA" variant. Mailto subject and body unchanged. FAQ and contact band reuse today's "contract and freelance… let's chat" wording.                                                                                                |
 | 5   | POS kiosk        | **Keep "Coming soon"**                                                                | No `/pos-kiosk` page. The homepage 03 card shows the summary and the "Case study coming soon" label, with no link.                                                                                                                                             |
-| 6   | Résumé           | **Keep Google Drive**                                                                 | `/resume` → 302 to the current Drive link (`1sPmy5j…`). The stale link on propertyinsights.html goes away.                                                                                                                                                     |
+| 6   | Résumé           | **Self-hosted PDF** (updated 2026‑12‑01; it was "keep Google Drive")                  | `src/static/assets/Tomas-Ramirez-Resume.pdf` → served at `/assets/Tomas-Ramirez-Resume.pdf`, and `/resume` → 302 to it. The Drive links are no longer used.                                                                                                    |
 | 7   | Contact          | **Email link only**                                                                   | No Netlify Forms. CSP `form-action 'none'`. **Google Analytics:** not specified, so **both IDs stay** (moved to `js/analytics.js`).                                                                                                                            |
 | 8   | Tooling          | **Install Node LTS and gh**                                                           | Done: Node **26.14.0** (current LTS) + npm 11.21.3, gh **2.106.0**, checksums verified, installed in `~/.local`. **gh still needs a login** (`gh auth login`) before Phase 8.                                                                                  |
 
