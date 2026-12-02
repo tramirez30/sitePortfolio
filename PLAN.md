@@ -1,0 +1,651 @@
+# PLAN: tomasramirez.me redesign (`redesign/rentspree-style`)
+
+> **Status: awaiting approval.** No existing page, config or asset has been changed. Research lives in [`/research`](research/). Reply **"approved"** or send edits.
+
+---
+
+## 1. Summary
+
+The redesign repositions tomasramirez.me from a general "product designer" page into the site of a **Senior Product Designer who ships AI features people trust with real decisions**. The visual system borrows RentSpree's calm, trustworthy SaaS language: a soft gradient hero, a promo strip, a centered H1 with two CTAs and a trust line, flat tinted sections, floating product mockups and numbered alternating feature blocks. It's rebuilt from scratch with Tomas's own accent color, monogram and real RPR screens. The homepage reads like a product page for one designer. A hiring manager gets the scope and the numbers (83% faster, 10K+ reports, 58% MoM, 2×) in under 10 seconds, and a design lead can follow the 01–03 case studies into decisions, tradeoffs and outcomes. Technically the site stays static HTML + Tailwind v4 + vanilla JS, now with a real build (compiled CSS, shared partials, optimized images) and a `netlify.toml`, aiming at Lighthouse ≥ 95 and WCAG 2.2 AA.
+
+---
+
+## 2. Research findings
+
+Full detail: [`research/repo-audit.md`](research/repo-audit.md) · [`research/content-audit.md`](research/content-audit.md) · [`research/design-tokens.md`](research/design-tokens.md) · screenshots in `research/rentspree/` and `research/current-site/`.
+
+### 2.1 Top insights about Tomas
+
+1. **The proof is strong but buried.** The site already has 8+ hard numbers: 83% faster, 5+ h saved per CMA, 10,000+ reports in month 1, ~7% mobile adoption, Top‑3 mobile report, 58% MoM active users, ~5.5% adoption, <10 s to insight, 2× faster responses, 10+ usability sessions with REALTORS®. They sit mid-sentence in bullets.
+2. **His best story is a judgment story.** "AI handles the analysis. The user leads the decision." is a senior-level design principle (human-in-the-loop). RPR's own launch post uses the same framing ("Agent-First Control"), which is public corroboration.
+3. **The products are publicly verifiable.** RPR's blog and NAR cover both AI CMA (beta Nov 2025) and AI Property Insights. Neither names Tomas, and no public profile (Dribbble, Medium, talks) was found. The Dribbble account `tramirezz` belongs to a different person.
+4. **The employer name needs a decision.** The site has it wrong in two different ways. The brief says "Realtor Property Resources (RPR)", but RPR and NAR officially write **"Realtors Property Resource®" (RPR)** (open question 1).
+5. **The kiosk project is the only research-first, cross-cultural and accessibility story**, and it's a dead "Coming soon" today.
+6. **The availability message conflicts.** The mailto body asks about "services… rates" and About says "contract and freelance", while the target is Senior roles (open question 4).
+
+### 2.2 Top 10 problems with the current site (by severity)
+
+| # | Sev. | Problem |
+|---|---|---|
+| 1 | 🔴 | Employer name wrong in the hero ("Realtor's Resource Property") and on About ("Realtor's Property Resource"). |
+| 2 | 🔴 | Generic H1. "Senior", "AI" and the domain don't appear above the fold. |
+| 3 | 🔴 | Metrics are buried in bullet prose, so nothing is scannable. |
+| 4 | 🟠 | Case studies are an artifact gallery: no decisions, before/after, tradeoffs or reflection. |
+| 5 | 🟠 | Screens are tiny. The 1920×1440 canvases are ~70% white, and captions overlap the images. |
+| 6 | 🟠 | Accessibility: eyebrows at 2.6:1, footnotes at 3.8:1, colored employer names at 2.1–2.9:1; hidden-but-focusable menu, no focus trap, 2 H1s on About, unlabeled icon links. |
+| 7 | 🟠 | Performance: in-browser Tailwind compiler, Font Awesome for 6 icons, 2 GA tags, 2.9 MB of photos on About, no image caching. |
+| 8 | 🟡 | The third project is a "Coming soon" dead end. |
+| 9 | 🟡 | Mixed availability messages (freelance "rates" vs Senior roles). |
+| 10 | 🟡 | No SEO or sharing basics: generic titles, 3 pages with no description, no OG image, favicon, sitemap or canonical; `/aicma` and `/aicma.html` both return 200. |
+
+### 2.3 Repo audit summary
+
+- **Build and deploy today:** **no build step and no `netlify.toml`.** Netlify publishes the **repo root** as-is (UI settings), with Pretty URLs on (`about.html` links are rewritten to `/about`). HTML *and images* are served `max-age=0`. No security headers beyond HSTS. Default Netlify 404.
+- **Tailwind:** **v4**, compiled **in the visitor's browser** by `@tailwindcss/browser@4` from jsDelivr. The repo used the Tailwind CLI until commit `fd35aad` ("Refactoring to CDN", Aug 2025). No config and no tokens: all utility defaults plus arbitrary values (`text-[14px]`, `min-h-[40vh]`).
+- **Image weight:** 35 files, **6.5 MB** total, **14 unused**. 4 files over 300 KB, all in `about/`, the largest `kickball.jpeg` at 5120 px / 1.09 MB. Per page: About **2.86 MB**, AI CMA 0.91 MB, PI 0.60 MB, Home 0.49 MB. No srcset, dimensions, lazy loading or modern formats. All alt text is generic.
+- **Technical debt:** header, footer and `<head>` copy-pasted 4× and already drifting (stale résumé link on `propertyinsights.html`; `css/style.css` missing on 2 pages, so the hamburger never animates there). Scripts are placed after `</body>` and between `</head>` and `<body>`. Duplicate `gtag()`. No Node pin. **Node, npm and `gh` aren't installed on this Mac** (see open question 8).
+
+---
+
+## 3. Design system spec
+
+Principle: **same structure, rhythm and restraint as RentSpree, with a different hue, mark and surface tone.** Every value below becomes a token: CSS custom properties in `src/styles/tokens.css` exposed through Tailwind v4 `@theme`. The markup uses no raw hex values and no arbitrary pixel values.
+
+### 3.1 Brand accent: two options (pick one, open question 2)
+
+RentSpree's primary is #1F15E1 (HSL 243° / 83% / 48%, 9.3:1 on white): saturated, dark enough for white text, and paired with a pale tint for alternating sections. Both options keep that **role, saturation (~80–90%) and contrast**, but move the hue well away from violet-blue, which also contrasts better with the purple RPR app screens.
+
+| Role | **A · "Pacific" teal** (recommended) | **B · "Ember" vermilion** |
+|---|---|---|
+| `accent` | **#0B6B63** (175° / 81% / 23%) | **#C23F12** (15° / 83% / 42%) |
+| `accent-hover` | #095A53 | #A6360F |
+| `accent-pressed` | #074A44 | #8A2D0C |
+| `accent-strong` (text on tints, chips) | #06433E | #83290A |
+| `accent-tint` (alt section bg, badge) | #E4F3F0 | #FCEDE6 |
+| `accent-tint-2` (chip bg, borders on tint) | #C8E8E2 | #F8D6C7 |
+| Hero gradient | `accent @ 14% → transparent at 28%` | `accent @ 10% → transparent at 28%` |
+| **Contrast**: white on accent (button) | **6.37:1** ✅ | **5.23:1** ✅ |
+| accent text on white | 6.37:1 ✅ | 5.23:1 ✅ |
+| accent text on tint | 5.57:1 ✅ | 4.58:1 ✅ (tight) |
+| accent text on hero gradient top | 5.16:1 ✅ | 4.25:1 ❌, so eyebrows there use `accent-strong` (8.0:1) and the gradient drops to 10% |
+| body #474C54 on tint | 7.56:1 ✅ | 7.57:1 ✅ |
+| chip: strong on tint‑2 | 8.56:1 ✅ | 6.75:1 ✅ |
+| Focus ring vs white (non-text, needs ≥ 3:1) | 6.37:1 ✅ | 5.23:1 ✅ |
+| Feel | Calm, trustworthy, "fintech/proptech" credibility. Reads as data and decisions. | Warm, energetic, personal. More memorable, a little less "enterprise". |
+
+### 3.2 Color tokens (adapted)
+
+| Token | RentSpree source | **Tomas (adapted)** | Contrast | Use |
+|---|---|---|---|---|
+| `--color-ink` | #222222 | **#1C2024** | 16.4:1 on white | Headings, nav |
+| `--color-body` | #434343 | **#474C54** | 8.6:1 white · 7.7:1 card | Paragraphs |
+| `--color-muted` | #909094 (3.18:1 ❌) | **#666B74** | 5.4:1 white · 4.8:1 card ✅ | Captions, meta, footnotes |
+| `--color-line` | #EAEAEF / #EEEEF3 | **#E3E5E9** | (decorative) | Dividers, card borders |
+| `--color-line-strong` | #C8C8CD | **#8A8F98** | 3.3:1 ✅ non-text | Inactive tab border, input border |
+| `--color-page` | #FFFFFF | #FFFFFF | | Page |
+| `--color-surface-alt` | #EEE6FD (brand tint) | **`accent-tint`** | | Alternating sections |
+| `--color-card` | #F4F5F8 | **#F1F2F5** | | Principle cards |
+| `--color-dark` | #222222 | **#15171B** | white 17.9:1 | Active tab, footer band |
+| `--color-dark-muted` | n/a | **#B9BEC6** | 9.6:1 on dark | Footer text |
+| `--color-focus` | #2D62FF | **`accent`** + 2px white inner ring | ≥ 3:1 | `:focus-visible` |
+
+**Status and metric chips** (RentSpree's Occupied/Vacant/Clear pills become the portfolio's tags):
+
+| Chip | Text | Bg | Contrast |
+|---|---|---|---|
+| AI | `accent-strong` | `accent-tint-2` | 8.56 (A) / 6.75 (B) |
+| Mobile | #1D3B87 | #E3EBFB | 8.65 |
+| Shipped | #155231 | #DDF2E4 | 7.84 |
+| Research | #6E3F10 | #FBF1D7 | 7.84 |
+| Beta | #5B3A9E | #EFE9FB | 6.97 |
+| Metric chip | `ink`, 600 weight | white + 1px `line` | 16.4 |
+
+### 3.3 Typography
+
+**Family:** RentSpree uses Inter (self-hosted TTF). Inter is **OFL‑1.1 and free**, so no substitute is needed. I'll self-host the **Inter variable WOFF2** (roman only, Latin subset, ~45–60 KB), preload it, and use `font-display: swap` with a metric-matched `size-adjust` fallback on Arial to avoid layout shift. *Brand differentiation comes from tighter display tracking and tabular numbers on metrics. RentSpree uses normal tracking.*
+
+| Style | RentSpree (desktop / mobile, weight, lh) | **Tomas token** (desktop / mobile, weight, lh, tracking) |
+|---|---|---|
+| Display / H1 | 64 / 40, 700, 1.1 | `text-display`: **60 / 40**, 700, 1.08, **-0.025em** |
+| H2 | 48 / 32, 600, 1.2 | `text-h2`: **44 / 30**, 600, 1.15, -0.02em |
+| H3 feature | 36 / 28, 600, 1.2 | `text-h3`: **32 / 24**, 600, 1.2, -0.015em |
+| H4 card | 24 / 20, 600, 1.3 | `text-h4`: 22 / 20, 600, 1.3, -0.01em |
+| Eyebrow / kicker | 16, 600, brand, sentence case | `text-eyebrow`: 15, 600, 1.4, +0.01em, accent, sentence case |
+| Lead (hero sub) | 20 / 18, 400, 1.5 | `text-lead`: 20 / 18, 400, 1.55 |
+| Body | 16, 400, 1.5 | `text-body`: **17 / 16**, 400, 1.6 (easier long reading for case studies) |
+| Small / caption | 12, 400 (#909094 ❌) | `text-small`: 14, 400, 1.5, `muted` ✅ |
+| Stat number | n/a | `text-stat`: 48 / 36, 700, 1, -0.03em, `font-variant-numeric: tabular-nums` |
+| Button | 16, 600 / 500 | `text-button`: 16, 600, 1.5 |
+| Nav | 16, 400 | `text-nav`: 15, 500 |
+
+### 3.4 Spacing and layout
+
+| Token | RentSpree | **Tomas** |
+|---|---|---|
+| Base unit | 8px | 4px scale (Tailwind default `--spacing: 0.25rem`), used in 8px steps |
+| `--container-max` | 1232px | **1200px** |
+| `--measure` (centered intro) | 768px | **720px** (prose 68ch) |
+| Gutter | 40 / 20px | **40 (≥1024) / 32 (768) / 20 (375)** |
+| Section padding | 96 / 64px | `--section-y`: **96 / 72 / 64** (1440 / 768 / 375) |
+| Feature grid | 2 × 568, gap 96 | 2 cols, gap **80** (1024+), stacked under 1024 with a gap of 40 |
+| Card grid gap | 16px | **16 / 24** |
+| Card padding | 32 / 24px | `--card-pad`: **32 / 24** |
+| Nav height | 72px | **72 / 64** |
+
+### 3.5 Radius, shadow and border
+
+| Token | RentSpree | **Tomas** |
+|---|---|---|
+| `--radius-sm` (chips, badge) | 8px badge, 20px pill | **6px** badge · `--radius-pill` 999px |
+| `--radius-btn` | 8px | **10px** (slightly softer, a small identity difference) |
+| `--radius-card` | 12px | **16px** |
+| `--radius-mock` (device / mockup frame) | 20–40px | **28px** frame, 20px inner |
+| `--shadow-mock` | `0 2 4 /.04, 0 8 16 /.05, 0 20 28 /.03` | **`0 1px 2px rgb(16 24 40/.04), 0 8px 20px rgb(16 24 40/.06), 0 24px 48px -12px rgb(16 24 40/.12)`**. Mockups only, never on text cards (same rule as RentSpree). |
+| `--shadow-pop` | `0 20 32 -8 rgba(9,20,66,.25)` | `0 16px 32px -8px rgb(16 24 40/.18)` (mobile menu panel) |
+| Card border | 1px #EEEEF3 | 1px `line` |
+
+### 3.6 Motion
+
+| Token | RentSpree | **Tomas** |
+|---|---|---|
+| `--dur-fast` | `background-color .2s` | **150ms** (`ease-out`): button, link, chip hover |
+| `--dur-base` | `.35s cubic-bezier(.2,0,0,1)` | **250ms**, `--ease-out: cubic-bezier(.2,0,0,1)`: tab swap, accordion, menu |
+| `--dur-reveal` | 0.4–0.5s fades | **450ms** opacity 0→1 + translateY(12px→0), once per element, via IntersectionObserver |
+| Reduced motion | n/a | `@media (prefers-reduced-motion: reduce)`: no transforms, no smooth scroll, reveals disabled (content visible by default) |
+
+---
+
+## 4. Information architecture
+
+### 4.1 Sitemap
+
+```
+/                       Home
+├── /aicma              01 · AI Comparative Market Analysis (rebuilt, same URL)
+├── /propertyinsights   02 · AI Property Insights (rebuilt, same URL)
+├── /pos-kiosk          03 · Self-Checkout Kiosk (NEW, only if open question 5 = case study / case note)
+├── /about              About (rebuilt, same URL)
+├── /resume             → 302 to the résumé (Drive or self-hosted PDF, open question 6)
+└── /404                Branded 404
+(sitemap.xml, robots.txt, favicon set, og-image.png)
+```
+
+Nav: **Work** (→ `/#work`) · **About** · **Résumé** · [**Get in touch**] (filled CTA → mailto).
+There are no dropdowns: only 3 case studies exist, so RentSpree's chevron menus would be decoration. Their spirit lives in the case-study switcher at the bottom of each case study.
+
+### 4.2 Homepage outline (mapping table, with justified changes)
+
+| # | Section | RentSpree pattern | Portfolio version | Change from brief and why |
+|---|---|---|---|---|
+| 0 | Skip link + nav | Top nav | TR monogram + "Tomas Ramirez" · Work · About · Résumé · **Get in touch** (filled) | Brief's secondary text CTA → "Résumé" link |
+| 1 | Promo strip | "New" badge strip | **[New]** AI CMA is live in RPR Mobile™. *See how it was designed →* | Alt: "Open to Senior Product Design roles", depending on open question 4 |
+| 2 | Hero | Eyebrow, H1, sub, 2 CTAs, trust line, wide mockup | Eyebrow "Senior Product Designer · Los Angeles", H1, sub, **View work** / **Download résumé**, trust line `Currently at RPR · Previously Gen Digital (NortonLifeLock) · New American Funding` as **text wordmarks** (no third-party logos), then a **device collage**: 3 trimmed RPR phone renders on a white mockup panel | As brief |
+| 3 | Stat row | (not on RentSpree's live page; their numbers live in the hero) | 4 stats: **83%** faster pricing analysis · **10K+** AI CMA reports in month one · **58%** MoM active-user growth · **2×** faster agent responses, plus a small source note | Kept per brief. It's the fastest scan path for hiring managers. |
+| 4 | Selected work 01–03 | Numbered sections, alternating | Case studies 01–03: kicker, H3, 2-line problem/outcome, meta row (role · timeline · platform), 3 metric chips, tag chips, "Read case study →", floating mockup on the opposite side | **Moved up** above the tabs. The work is the product, so it shouldn't sit below the fold the way RentSpree's features do |
+| 5 | Skills tab panel | 6 pill tabs | 5 tabs: AI/ML UX · Mobile · Research · Design Systems · Accessibility. Each tab has a proof point, a mini mockup or quote, and a link into the case-study section | As brief |
+| 6 | Audience split | Two cards on tint | "For hiring managers" (impact, résumé) / "For design leads" (process, craft) | As brief |
+| 7 | Principles | Benefit cards with icon tiles | 3 cards: Human-in-the-loop AI · Mobile-first by default · Research with real users | **3 columns at ≥1024** (RentSpree stacks them). Short content reads better in columns. |
+| 8 | FAQ | Accordion | "Working with me": 5 questions | As brief |
+| 9 | Contact CTA band | CTA panel on tint | "Hiring a senior product designer?" + Email · LinkedIn · Résumé | Replaces newsletter |
+| 10 | Footer | 4 columns + legal | Monogram + one-liner · Work links · Elsewhere (LinkedIn, Email, Résumé) · © + "Built with HTML, Tailwind and care. Source on GitHub." | 4 columns → 3. No social icons beyond LinkedIn (no others verified). |
+
+**ASCII wireframe (1440):**
+
+```
+┌───────────────────────────────────────────────────────────────────────┐
+│ [TR] Tomas Ramirez        Work   About   Résumé        [Get in touch] │
+├───────────────────────────────────────────────────────────────────────┤ ░ gradient
+│              ┌[New] AI CMA is live in RPR Mobile™. See how →┐        │
+│                 Senior Product Designer · Los Angeles                  │
+│        I turn complex business problems into intuitive,               │
+│                     AI-powered products.                               │
+│     I design mobile-first AI tools for real estate, fintech and ...   │
+│               [ View work ]   Download résumé ↓                        │
+│   Currently at RPR · Previously Gen Digital · New American Funding    │
+│   ┌───────────────────────────────────────────────────────────────┐   │
+│   │   ▯phone      ▯phone (front)      ▯phone   (white mock panel) │   │
+│   └───────────────────────────────────────────────────────────────┘   │
+├───────────────────────────────────────────────────────────────────────┤
+│   83%            10K+             58%             2×                   │
+│   faster pricing reports, mo. 1   MoM growth      faster responses     │
+├───────────────────────────────────────────────────────────────────────┤ ░ tint
+│                        Selected work                                   │
+│ 01 · AI CMA                              ┌──────────────┐              │
+│ Pricing analysis in an hour, not six     │  ▯ ▯ mockup   │              │
+│ text… [83% faster][10K+][~7% mobile]     └──────────────┘              │
+│ Read case study →                                                       │
+│ ┌──────────────┐                    02 · AI Property Insights          │
+│ │   ▯ mockup    │                    …                                  │
+│ └──────────────┘                                                        │
+│ 01/02/03 alternate …                                                    │
+├───────────────────────────────────────────────────────────────────────┤
+│   (AI/ML UX)(Mobile)(Research)(Design Systems)(Accessibility)          │
+│   ┌ proof text + link ─────────────┐   ┌ mini mockup ┐                 │
+├───────────────────────────────────────────────────────────────────────┤ ░ tint
+│   [ For hiring managers ]   [ For design leads ]                       │
+├───────────────────────────────────────────────────────────────────────┤
+│   [icon] Human-in-the-loop  [icon] Mobile-first  [icon] Real users     │
+├───────────────────────────────────────────────────────────────────────┤
+│   Working with me (FAQ ＋ rows)                                        │
+├───────────────────────────────────────────────────────────────────────┤ ░ tint
+│   ┌  Hiring a senior product designer?  [Email me] LinkedIn  Résumé ┐ │
+├───────────────────────────────────────────────────────────────────────┤ ▓ dark
+│  [TR] footer …                                                          │
+└───────────────────────────────────────────────────────────────────────┘
+```
+
+At **375px**: nav is the monogram plus a menu button. The promo strip wraps to 2 lines. The H1 is 40px. The primary CTA is full width with the secondary below it as a text link (RentSpree's mobile pattern). The trust line wraps to 3 short lines. The collage shows 1 front phone and 2 peeking at the edges. Stats are a 2×2 grid. Case studies stack text → mockup. Tabs become a horizontally scrollable pill row with scroll-snap and a visible overflow fade. Audience cards and principles go to 1 column.
+
+---
+
+## 5. Copy draft
+
+Voice rules (from research): **outcome first** · **one idea per headline** · **numbers, not adjectives** · **"you" and short balanced sentences** · **calm verbs, AI as a helper**. `[CONFIRM]` marks anything I couldn't verify.
+
+### 5.1 Global
+
+- **Name usage:** "RPR" in running text. Full name on first mention per page: **"Realtors Property Resource® (RPR)"** `[CONFIRM — open question 1; brief says "Realtor Property Resources"]`.
+- **Mailto:** `mailto:ramirez.tomas@yahoo.com?subject=Senior%20Product%20Designer%20opportunity&body=Hi%20Tomas%2C%0A%0AI'm%20reaching%20out%20about%20…` `[CONFIRM subject/email address]`
+- `<title>`s: Home **"Tomas Ramirez | Product Designer"** (as specified) · "AI CMA case study | Tomas Ramirez" · "AI Property Insights case study | Tomas Ramirez" · "Self-checkout kiosk case study | Tomas Ramirez" · "About | Tomas Ramirez" · "Page not found | Tomas Ramirez".
+- **Meta description (home):** "Tomas Ramirez is a Senior Product Designer in Los Angeles who designs mobile-first AI products. AI CMA at RPR cut pricing analysis from 6+ hours to about 1."
+
+### 5.2 Home
+
+**Promo strip:** `New` AI CMA is live in RPR Mobile™. **See how it was designed →**
+*(alt, depending on open question 4:* `Open to work` *Senior Product Design roles, LA or remote.* **Get in touch →**)
+
+**Eyebrow:** Senior Product Designer · Los Angeles `[CONFIRM "Senior" title at RPR; current site says "Product Designer"]`
+
+**H1:** I turn complex business problems into intuitive, AI‑powered products.
+
+**Subhead:** I design mobile-first AI tools for real estate, fintech and security. At RPR, that meant taking agents' pricing analysis from 6+ hours to about one, with the agent in control at every step.
+
+**CTAs:** `View work` (→ #work) · `Download résumé` (→ /resume)
+
+**Trust line:** Currently at **RPR** · Previously **Gen Digital (NortonLifeLock)** · **New American Funding**
+
+**Stat row:**
+| Number | Label |
+|---|---|
+| 83% | faster pricing analysis (6+ hrs → ~1 hr) |
+| 10K+ | AI CMA reports in the first month |
+| 58% | month-over-month active-user growth |
+| 2× | faster agent responses with clients |
+Source note (small, muted): "AI CMA and AI Property Insights, RPR Mobile™, 2025. Product analytics." `[CONFIRM that these metrics are cleared for public use, and the wording of the source]`
+
+**Selected work (H2):** Selected work · *Intro:* Three products where the hard part wasn't the UI. It was deciding what the person should stay in charge of.
+
+| | 01 | 02 | 03 |
+|---|---|---|---|
+| Kicker | 01 · AI Comparative Market Analysis | 02 · AI Property Insights | 03 · Self-checkout kiosk |
+| H3 | Pricing analysis in an hour, not six | Clear answers when a client asks, "What should I know?" | Self-checkout that doesn't intimidate |
+| Body | Pricing a home meant stitching comps together across screens. I designed a mobile-first AI CMA that does the heavy analysis and leaves the final price to the agent. | Listing data was dense and scattered. AI Property Insights turns it into a plain-language summary agents can use mid-conversation, right at the showing. | Spanish-speaking shoppers were avoiding self-checkout. I interviewed and observed them in store, found where trust and language broke down, and pitched a redesign to the POS vendor. |
+| Meta | Product Designer · Apr–Sep 2025 · Beta Nov 2025 · RPR Mobile™ (iOS / Android) `[CONFIRM title, platforms]` | Product Designer · 2025 · Shipped · RPR Mobile™ `[CONFIRM dates: site says "Jan–Mar 2025 (6 months)"]` | Independent research `[CONFIRM context, year, employer or self-initiated]` · Kiosk |
+| Metric chips | 83% faster · 10K+ reports, month one · ~7% mobile adoption | +58% MoM active users · 2× faster responses · <10s to insight | In-person research · Bilingual UX · Pitched to vendor |
+| Tags | AI · Mobile · Beta | AI · Mobile · Shipped | Research · Accessibility |
+| Link | Read case study → | Read case study → | Read case study → *(or "Case study coming soon", open question 5)* |
+
+**Skills tabs (H2):** The parts of product design I'm hired for
+
+| Tab | Proof headline | Proof body | Link |
+|---|---|---|---|
+| AI/ML UX | AI drafts. People decide. | In AI CMA, agents see why each comp was picked (similarity scores and a legend), can add or remove comps, and can edit the recommended price before anything reaches a client. | AI CMA, key decisions → |
+| Mobile | A full workflow on a phone | I brought the whole CMA workflow to RPR Mobile™ for agents in the field. It became a **Top‑3 mobile report** and surpassed the legacy CMA on mobile. | AI CMA, outcome → |
+| Research | Tested with the people who'll use it | 10+ usability sessions with REALTORS® and industry professionals shaped AI CMA. For the kiosk, I interviewed shoppers in store, in Spanish and English. `[CONFIRM language detail]` | Research → |
+| Design Systems | `[CONFIRM — need a real proof point: e.g., components contributed at RPR / Norton, tokens, a library you maintained]` | n/a | n/a |
+| Accessibility | Clear for first-time users | The kiosk redesign simplified flows, clarified Spanish copy and cut cognitive load for first-time users. This site meets WCAG 2.2 AA. `[CONFIRM any accessibility work at RPR/Norton]` | Kiosk → |
+
+**Audience split (H2):** Two ways to read this portfolio
+- **For hiring managers.** *The short version.* Scope, outcomes and where I've shipped, on one page. → `Download résumé`
+- **For design leads.** *The long version.* Research, tradeoffs and the decisions behind the screens. → `Read the AI CMA case study`
+
+**Principles (H2):** How I work
+1. **Human-in-the-loop AI.** AI should do the busywork, not make the call. I design AI outputs people can see into, edit and own.
+2. **Mobile-first by default.** Agents work in driveways, not at desks. I design the hardest workflow for the smallest screen first.
+3. **Research with real users.** From REALTORS® in usability sessions to shoppers at a grocery checkout, I test with the people who'll actually use it.
+
+**FAQ (H2):** Working with me
+1. **Are you open to new roles?** Yes. I'm looking for Senior Product Designer roles, full-time `[CONFIRM: also contract?]`. Email is the fastest way to reach me.
+2. **Where are you based?** Los Angeles. I'm happy working remote or hybrid in LA `[CONFIRM]`.
+3. **What tools do you use?** Figma for design, prototyping and handoff `[CONFIRM full list: FigJam, Maze, Jira, Lovable/Cursor for AI prototyping, etc.]`.
+4. **How do you work with PMs and engineers?** From discovery on. We align AI capabilities, technical constraints and business priorities before pixels, then prototype, test and iterate together through launch.
+5. **Can I see more work?** Some of my work is under NDA. I'm happy to walk through more on a call. `[CONFIRM]`
+
+**Contact band:** **Hiring a senior product designer?** I'd love to hear what you're building. `Email me` · `LinkedIn` · `Résumé`
+
+**Footer:** "Tomas Ramirez, Senior Product Designer, Los Angeles." · © 2026 Tomas Ramirez.
+
+### 5.3 About (rewrite)
+
+- **H1:** Hola, I'm Tomas.
+- **Lead:** I'm a Senior Product Designer at RPR, where I own mobile app design and the AI features agents use to price and talk about homes. `[CONFIRM "own mobile app design" phrasing from brief]`
+- **Body:** I started in graphic design, studying Visual Communication at San Jose State (go Spartans!) `[CONFIRM degree name]`, and kept asking *why* a design worked. That curiosity pulled me into UX: at New American Funding (2019–`[CONFIRM]`) and NortonLifeLock / Gen Digital (`[CONFIRM dates, product area]`), and now at RPR. I like owning the whole arc, from the first research interview to production-ready handoff, and I'm happiest when complex data turns into something that feels human.
+- **Experience timeline:** RPR (Mar 2024 – present) · Gen Digital / NortonLifeLock `[CONFIRM]` · New American Funding (2019 – `[CONFIRM]`).
+- **H2: Outside of work.** "The Michael Jordan of recreational sports." Softball, dodgeball (we beat the Purple Cobras) and kickball leagues are where I recharge. *(cut the Henry Ford quote)*
+
+### 5.4 Case-study H1s
+
+- `/aicma` **AI CMA: pricing analysis in an hour, not six.** Sub: "AI handles the analysis. The agent leads the decision."
+- `/propertyinsights` **AI Property Insights: clear answers, mid-conversation.**
+- `/pos-kiosk` **A self-checkout that speaks your language.** `[CONFIRM scope]`
+
+---
+
+## 6. Component inventory
+
+Nunjucks macros live in `src/components/*.njk`. Props are macro arguments. Every interactive state has a visible `:focus-visible` ring (2px `accent` + 2px white offset).
+
+| Component | Props | Variants | States | Responsive |
+|---|---|---|---|---|
+| `skipLink` | target (`#main`) | n/a | visually hidden → visible on focus | n/a |
+| `siteHeader` | current (nav key) | transparent-over-gradient / solid (on scroll, CSS only via `position: sticky` + bg) | link hover (bg tint 8%, 150ms), `aria-current="page"` underline | ≥1024 inline links; <1024 monogram + menu button |
+| `mobileMenu` | nav items | n/a | closed (`hidden`, `inert`) / open: `aria-expanded`, focus trap, Esc closes, returns focus to button, body scroll locked | <1024 only; **no-JS:** menu button stays hidden and the nav renders as a wrapped inline list under the header |
+| `button` | label, href, icon?, size | `primary` (filled accent) · `secondary` (1px ink outline) · `text` (underlined) · `on-dark` | default / hover (accent-hover, 150ms) / active (pressed) / focus-visible / `aria-disabled` | full width under 640 when `block` |
+| `promoStrip` | badge, text, link | `new` / `status` | link hover underline thickness | wraps; centered |
+| `hero` | eyebrow, h1, lead, ctas[], trust[], collage | home / case-study (left-aligned with meta) | n/a | 60→40px H1; CTAs stack under 640 |
+| `deviceCollage` | images[3] (trimmed phone renders), alts | 3-up / single | reveal on load (fade, no transform under reduced motion) | 3 phones ≥768; 1 + 2 peeking under it |
+| `trustLine` | items[] | text wordmarks | n/a | wraps on `·` |
+| `statRow` | stats[{value,label}], sourceNote | 4-up / 3-up (case study) | n/a | 4 cols ≥1024 · 2×2 under it |
+| `caseStudyFeature` (01–03) | index, kicker, title, body, meta{}, metrics[], tags[], href, image, reverse | `left` / `right` media | card link hover: arrow nudges 2px; whole-card click area via `::after` on the title link (single tab stop) | 2-col ≥1024 · stacked text → media |
+| `chip` | label, tone (ai/mobile/shipped/research/beta/metric) | 6 tones | static | n/a |
+| `tabs` | tabs[{id,label,icon,panel}] | n/a | APG Tabs with **automatic activation**: ←/→ moves and activates, Home/End, roving `tabindex`, `aria-selected`, `aria-controls`; panel fade 250ms | pill row scroll-snaps on mobile; **no-JS:** all panels render stacked with their H3s |
+| `audienceCard` | kicker, title, body, cta | n/a | CTA hover | 2-col ≥768 |
+| `principleCard` | icon (inline SVG), title, body | n/a | static | 3-col ≥1024 · 1-col |
+| `accordion` (FAQ) | items[{q,a}] | n/a | APG Accordion: `<h3><button aria-expanded aria-controls>`, panel `role="region"`; ＋ rotates to ×; Enter/Space; **no-JS:** all answers expanded | full width |
+| `ctaBand` | title, body, actions[] | tint / dark | n/a | stacks |
+| `siteFooter` | n/a | n/a | link hover underline | 3-col ≥768 · 1-col |
+| `caseMeta` | role, team, timeline, platform, tools? | n/a | n/a | 4-col ≥1024 · 2×2 |
+| `beforeAfter` | before{img,alt,caption}, after{…}, rationale | side-by-side / stacked | n/a | side-by-side ≥768 |
+| `figure` | src (base name), alt, caption, sizes, priority | phone / wide / photo | lazy unless priority | `<picture>` AVIF/WebP/PNG, srcset 320–1200 |
+| `nextCase` | prev/next case | n/a | hover | 2-col ≥768 |
+| `icon` | name | ~10 inline SVG icons (arrow, external, mail, linkedin, download, plus, sparkle, phone, users, shield) drawn on a 24px / 1.5px-stroke grid | `currentColor` | n/a |
+| `monogram` | size | "TR" in a 10px-radius square, accent bg, white 700 | n/a | used as favicon too |
+
+JS budget: one `js/main.js` (`defer`) ≈ 5–7 KB minified total (menu + tabs + accordion + reveal + year). Analytics in `js/analytics.js` (`defer`). Target **< 15 KB** of first-party JS.
+
+---
+
+## 7. Case study page template
+
+```
+┌─ siteHeader ─────────────────────────────────────────────────────────┐
+├─ HERO (gradient) ────────────────────────────────────────────────────┤
+│  ← All work                                                           │
+│  01 · AI Comparative Market Analysis          (eyebrow, accent)       │
+│  H1  Pricing analysis in an hour, not six                             │
+│  Lead  AI handles the analysis. The agent leads the decision.         │
+│  [AI] [Mobile] [Beta]                                                  │
+│  ┌ caseMeta ─────────────────────────────────────────────────────┐    │
+│  │ Role        │ Team                 │ Timeline       │ Platform │    │
+│  │ Product Des.│ PM, UXR, Eng, 2 PDs  │ Apr–Sep 2025 → │ RPR Mob. │    │
+│  └───────────────────────────────────────────────────────────────┘    │
+│  ┌ statRow (3–4 metrics) ───────────────────────────────────────┐    │
+│  │  83% faster │ 5+ hrs saved/CMA │ 10K+ reports │ Top‑3 mobile │    │
+│  └───────────────────────────────────────────────────────────────┘    │
+│  ┌ deviceCollage (hero phones) ─────────────────────────────────┐    │
+├─ 1 · THE PROBLEM ─────────────────────────────────────────────────────┤
+│  H2 one-line problem   ·  3 problem cards (icon, title, 2 lines)      │
+├─ 2 · USERS & RESEARCH (tint) ────────────────────────────────────────┤
+│  Who (persona chips) · Methods (10+ usability sessions…) ·            │
+│  3 insight quotes / findings `[CONFIRM — need research artifacts]`    │
+├─ 3 · PROCESS (numbered 01–0n, alternating like the homepage) ────────┤
+│  01 Map the workflow   text ⟷ figure                                  │
+│  02 Prototype & test   figure ⟷ text                                  │
+│  03 Iterate with eng   text ⟷ figure                                  │
+├─ 4 · KEY DESIGN DECISIONS ───────────────────────────────────────────┤
+│  Decision card × 2–3: "Show the why behind every comp"                │
+│   [Before] ▯  →  [After] ▯   Rationale · Tradeoff                     │
+├─ 5 · OUTCOME (tint) ─────────────────────────────────────────────────┤
+│  statRow (full)  ·  1-paragraph impact narrative                      │
+├─ 6 · REFLECTION ─────────────────────────────────────────────────────┤
+│  What I'd do next · What I learned (2–3 bullets)                      │
+├─ NEXT CASE STUDY ────────────────────────────────────────────────────┤
+│  ← 03 Kiosk                         02 AI Property Insights →         │
+├─ ctaBand + siteFooter ───────────────────────────────────────────────┤
+```
+
+Rules: one H1. Section H2s with numeric eyebrows. Section IDs feed an in-page "On this page" list (sticky at ≥1280, a `<details>` at the top on mobile). Phone images are max 360px wide at 1x with a srcset up to 1080. Long prose is capped at the 68ch measure.
+
+**Mapping existing content into the template**
+- **AI CMA:** Problem ← current Problem + 2 problem cards. Research ← "10+ user testing sessions with REALTORS®". Process ← PropDetails → AiOptions → SearchResults/ScoreLegend → PricingStrategy → SummaryResults/AiSummary. Key decisions ← **SimilarityScoring + ScoreLegend** ("show the why"), **EditPropertyFacts / AddKnownComp** ("agent can override"), **SelectedPricingStrategy / AiStrategyOpinion** ("AI suggests, agent picks"). Outcome ← 83% · 5+ hrs · 10K+ · Top‑3. Before images = legacy CMA flow `[NEED]`.
+- **AI Property Insights:** Problem ← "Critical insights were buried". Process ← PropDetails → AIOptions → Tone/Audience → Generating → Output. Key decisions ← **Tone & Audience controls** (agent shapes the output), **Generating state** (latency design), **Listen/Save/Copy/Share** (reuse in conversation). Outcome ← 58% · 5.5% · <10s · 2×.
+- **Kiosk:** content needed (open question 5).
+
+---
+
+## 8. Asset list
+
+### 8.1 What exists
+
+| Folder | Contents | Plan |
+|---|---|---|
+| `ai_cma_images/` | 19 PNG phone renders (1920×1440 white canvas, phone ≈ 540 px wide) + `hero.jpeg` (3-phone composite). 10 unused. | **Keep files and names.** The build trims the whitespace (`sharp.trim()`), so each phone becomes ≈ 560×1140, then gets AVIF/WebP at 360/540/720/1080w. The unused screens feed the key-decision sections. |
+| `property_insights_images/` | 7 PNG phone renders + `hero.jpeg`. 2 unused (AIOptions, Generating). | Same as above. |
+| `thumbnail_images/` | `01_Property Insights.png`, `02_AICMA.png` (angled 2-phone on lavender), `03_POSkiosk.jpg` (3D kiosk on mint) | Keep the files. The homepage uses **trimmed single phones on my own mockup panel** instead, because the lavender and mint canvases fight the accent. The thumbnails are reused as fallbacks and for social sharing on case pages. The file name with a space is URL-encoded in output. |
+| `about/` | `portrait.jpg` (4000×4302, **unused**), `sanfrancisco.jpeg`, `kickball.jpeg`, `softball.png`, `dodgeball.png` | Portrait becomes the About hero `[CONFIRM]`. Sports photos are resized (max 1200w) and served as AVIF/WebP, cutting ~2.8 MB to ≈ 250 KB. |
+
+### 8.2 Missing (I'll create these)
+
+- `TR` monogram SVG, favicon set (`favicon.svg`, `favicon.ico` 32, `apple-touch-icon.png` 180, `icon-192/512.png`), `site.webmanifest`.
+- `og-image.png` 1200×630 (monogram, name, H1 and one phone), plus one per case study. Rendered from an SVG template with sharp and committed.
+- Inter variable WOFF2 (official rsms/inter release, OFL; license file included).
+- ~10 inline SVG icons drawn for this site (no Font Awesome, nothing from RentSpree).
+
+### 8.3 What you need to supply
+
+| Item | For | Priority |
+|---|---|---|
+| **Before screens**: the legacy CMA flow (desktop or old mobile) and the old property detail view | Before/after in key decisions | High |
+| **Research artifacts**: anonymized quotes, an affinity map, a journey map, a usability-findings summary (AI CMA and PI) | Users & research section | High |
+| **Kiosk material**: photos or sketches, interview count, top findings, the vendor pitch deck or screens, outcome | /pos-kiosk | High (if Q5 = yes) |
+| Résumé PDF (if self-hosting) | /resume | Medium |
+| A Design Systems proof point (screens or description) | Skills tab | Medium |
+| Confirmation that the RPR screenshots and metrics are cleared for public use | Everything | High |
+
+Anything not supplied ships as a neutral gray placeholder with a visible **"TODO: replace"** label and an HTML comment `<!-- TODO: replace -->`. Nothing ships silently fake.
+
+---
+
+## 9. File and URL map
+
+### 9.1 Proposed structure
+
+```
+/
+├── netlify.toml                 NEW   build, headers, redirects
+├── .nvmrc                       NEW   24
+├── package.json                 REWRITTEN  scripts + deps (see 9.3)
+├── package-lock.json            REWRITTEN
+├── .prettierrc                  KEPT (unchanged)
+├── .prettierignore              NEW   dist/, research/*.jpg
+├── .gitignore                   UPDATED  + dist/, .cache/
+├── README.md                    REWRITTEN
+├── PLAN.md                      NEW
+├── research/                    NEW   (audits + screenshots; NOT published, see Risks)
+├── src/
+│   ├── data/
+│   │   ├── site.json            ← EDIT HERE: name, title, email, mailto subject, LinkedIn, résumé URL, nav, promo strip, stats, principles, skills tabs, FAQ
+│   │   └── case-studies.json    ← EDIT HERE: per study: slug, order, kicker, title, summary, role, team, timeline, platform, tags, metrics[{value,label}], card + hero images, next/prev
+│   ├── layouts/base.njk         <head>, SEO/OG, skip link, header, footer, scripts
+│   ├── partials/                header.njk, footer.njk, contact-band.njk, analytics.njk
+│   ├── components/              macros (button, chip, statRow, tabs, accordion, figure, …)
+│   ├── pages/                   index.njk, about.njk, aicma.njk, propertyinsights.njk, pos-kiosk.njk*, 404.njk
+│   ├── styles/
+│   │   ├── input.css            @import "tailwindcss"; @theme {…}; @source …
+│   │   └── tokens.css           CSS custom properties (both accent options, one active)
+│   ├── js/main.js               menu, tabs, accordion, reveal, year
+│   ├── js/analytics.js          GA (moved out of inline <script> for CSP)
+│   ├── fonts/InterVariable.woff2 (+ OFL.txt)
+│   └── static/                  favicon set, og images, robots.txt, site.webmanifest
+├── scripts/
+│   ├── build.mjs                Nunjucks render → dist/*.html, sitemap.xml, fingerprinting
+│   ├── images.mjs               sharp: trim → AVIF/WebP/PNG srcsets → dist/img/…, manifest JSON
+│   ├── og.mjs                   SVG → og-image PNGs (run manually, output committed)
+│   └── dev.mjs                  watch src → rebuild; tailwind --watch; tiny static server (no deps)
+├── ai_cma_images/ property_insights_images/ thumbnail_images/ about/   KEPT as image sources (same names)
+├── css/style.css                REMOVED (rules move to input.css; nothing external links it)
+├── js/main.js                   MOVED → src/js/main.js (output URL becomes /js/main.[hash].js)
+├── index.html about.html aicma.html propertyinsights.html   REMOVED from root → generated in dist/ from src/pages
+└── dist/                        BUILD OUTPUT (git-ignored) = Netlify publish dir
+```
+
+\* `pos-kiosk.njk` only if open question 5 = yes.
+
+### 9.2 URL map
+
+| URL | Today | After | Redirect needed |
+|---|---|---|---|
+| `/` | index.html | dist/index.html | none |
+| `/about` | about.html | dist/about.html | none |
+| `/aicma` | aicma.html | dist/aicma.html | none (same file name, so the pretty URL keeps working) |
+| `/propertyinsights` | propertyinsights.html | dist/propertyinsights.html | none |
+| `/about.html`, `/aicma.html`, `/propertyinsights.html` | 200 | still 200 (file exists) + `<link rel=canonical>` to the pretty URL | optional 301 `.html` → pretty (Netlify does this when Pretty URLs is on). Not required. |
+| `/index.html` | 200 | 301 → `/` | `[[redirects]]` |
+| `/pos-kiosk` | 404 | new page (if Q5) | none |
+| `/resume` | 404 | **302 → résumé** (Drive URL or `/assets/Tomas-Ramirez-Resume.pdf`) | `[[redirects]]`. One place to update the résumé later. |
+| `/ai_cma_images/*.png`, `/property_insights_images/*`, `/thumbnail_images/*`, `/about/*.jpeg` | served | **still served at the same paths** (originals copied to dist/) | none |
+| `/css/style.css`, `/js/main.js` | served | removed / renamed with a hash | none (internal only, never linked externally) |
+| `/404` | Netlify default | dist/404.html (branded) | automatic |
+| `/sitemap.xml`, `/robots.txt`, `/favicon.ico` | 404 | new | none |
+
+### 9.3 npm scripts and dependencies
+
+```jsonc
+"scripts": {
+  "dev":        "node scripts/dev.mjs",                      // watch + serve dist on http://localhost:8080
+  "build":      "npm run images && npm run build:html && npm run build:css",
+  "build:html": "node scripts/build.mjs",
+  "build:css":  "tailwindcss -i src/styles/input.css -o dist/css/site.css --minify",
+  "images":     "node scripts/images.mjs",                   // cached in .cache/images, skips unchanged files
+  "og":         "node scripts/og.mjs",
+  "preview":    "node scripts/dev.mjs --no-watch",
+  "format":     "prettier --write .",
+  "format:check": "prettier --check ."
+},
+"devDependencies": {
+  "tailwindcss": "^4", "@tailwindcss/cli": "^4",   // same major as today (v4)
+  "nunjucks": "^3",                                // templating, build-time only
+  "sharp": "^0.34",                                // image pipeline
+  "prettier": "^3.6.2", "prettier-plugin-tailwindcss": "^0.6.14"  // existing
+},
+"engines": { "node": ">=24" }
+```
+
+**Shared markup decision: Nunjucks via a ~60-line `scripts/build.mjs`.** I picked this over a hand-rolled include script because the homepage needs **loops** (case-study cards, stats, FAQ), **conditionals** (active nav, optional kiosk) and **macros** (components). A custom include script would end up reimplementing a template language. Nunjucks is one build-time dependency, ships zero runtime JS, keeps the output plain static HTML, and is the same syntax Eleventy uses if you ever want to graduate (see Risks). Fingerprinting: the build hashes `site.css` and `main.js` (`site.3f9a1c.css`) and rewrites references, so those can be cached immutably.
+
+**Where to edit content:** card copy, metrics, roles and timelines live in **`src/data/case-studies.json`**. Contact links, the résumé URL, stats, FAQ and promo text live in **`src/data/site.json`**. Long-form case-study prose lives in **`src/pages/<slug>.njk`**. README will say exactly this.
+
+### 9.4 Netlify config (draft)
+
+```toml
+[build]
+  command = "npm run build"
+  publish = "dist"
+[build.environment]
+  NODE_VERSION = "24"
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/resume"
+  to = "<résumé URL from Q6>"
+  status = 302
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+    Cache-Control = "public, max-age=0, must-revalidate"   # HTML default
+[[headers]]
+  for = "/css/*"      # fingerprinted
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/js/*"       # fingerprinted
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/img/*"      # generated, content-hashed names
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/ai_cma_images/*"   # original names (not hashed) → 1 week + SWR; same for the other 3 folders
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+```
+
+> ## ⚠️ THE PUBLISH DIRECTORY CHANGES FROM THE REPO ROOT TO `dist/`, AND NETLIFY WILL RUN `npm run build`.
+> `netlify.toml` overrides the UI's build command and publish directory, so this should "just work". **Before merging, open Netlify → Site configuration → Build & deploy and check that (1) "Base directory" is empty, (2) no conflicting "Publish directory" is locked in the UI, and (3) Deploy Previews are enabled for pull requests.** If the UI has a base directory set, `netlify.toml` must sit inside it.
+
+**Contact form (optional, your call):** a Netlify Forms block (`<form name="contact" method="POST" data-netlify="true" netlify-honeypot="company">`, with name, email, message, a hidden honeypot field and a `/thanks` page). It works without JS, the CSP allows `form-action 'self'`, and submissions land in the Netlify UI and email. The default plan keeps **mailto only**.
+
+---
+
+## 10. Build plan
+
+Each phase is one commit on `redesign/rentspree-style`, Prettier runs on every touched file, and production changes only when you merge.
+
+| # | Phase | Work | Acceptance criteria | Commit |
+|---|---|---|---|---|
+| 0 | **Plan** (this commit) | `research/`, `PLAN.md` | You reply "approved" | `docs: add redesign research and PLAN.md` |
+| 1 | **Pipeline + tokens** | `netlify.toml`, `.nvmrc`, `package.json` scripts/deps, `scripts/build.mjs` + `dev.mjs`, `src/styles/input.css` with `@theme` tokens (chosen accent), `tokens.css`, Inter WOFF2, `.gitignore` | `npm run build` produces `dist/` with the 4 current pages ported 1:1 into Nunjucks (no visual redesign yet, CDN script removed). `grep -r "cdn.jsdelivr\|cdnjs" dist` is empty. CSS < 30 KB minified. No hex or arbitrary values in templates (`grep '\-\[#\|\[[0-9]*px\]'` is empty). | `build: add Tailwind v4 CLI pipeline, Nunjucks build, netlify.toml and design tokens` |
+| 2 | **Shell + primitives** | base layout, `<head>` SEO block, skip link, header, mobile menu, footer, contact band, button, chip, icon set, monogram, `main.js` (menu) | One header/footer source for all pages. Mobile menu: `aria-expanded`/`aria-controls`, focus trap, Esc, focus return, `inert` when closed. Works and is navigable with JS off. Axe: 0 violations on the shell. | `feat: shared layout, header, footer and UI primitives` |
+| 3 | **Homepage** | promo, hero + collage, stat row, 01–03 features, tabs (APG), audience split, principles, FAQ (APG), CTA band, reveals | All copy from `site.json` / `case-studies.json`. Tabs: arrows/Home/End, roving tabindex. Accordion: Enter/Space, `aria-expanded`. Reveals off under reduced motion and content visible with JS off. Matches the wireframe at 375/768/1024/1440. | `feat: rebuild homepage in new design system` |
+| 4 | **Case-study template** | template layout + macros (caseMeta, statRow, process steps, beforeAfter, decision card, nextCase, on-this-page) | Renders from one data entry plus a prose block. One H1. Headings in order. Placeholders labeled "TODO: replace". | `feat: add case study page template` |
+| 5 | **Case studies** | `aicma.njk`, `propertyinsights.njk` rebuilt with real content and images; `pos-kiosk.njk` if Q5 | `/aicma`, `/propertyinsights` (and `/pos-kiosk`) render. All metrics match `case-studies.json`. Typos fixed. Every image has descriptive alt text. Correct RPR name everywhere (`grep -ri "resource property\|Realtor's" dist` is empty). | `feat: rebuild AI CMA and Property Insights case studies` (+ kiosk) |
+| 6 | **About + 404** | `about.njk` (portrait, timeline, outside of work), `404.njk` (monogram, links to work) | One H1 on About. Netlify serves the branded 404 for unknown paths (`netlify dev` / Deploy Preview). | `feat: rebuild About page and add branded 404` |
+| 7 | **Images, SEO, a11y and perf QA** | `images.mjs` (trim, AVIF/WebP, srcset, width/height, lazy except hero), favicon set, OG images, sitemap.xml, robots.txt, canonical/OG/Twitter tags, analytics moved to `analytics.js`, README rewrite | Lighthouse (local, mobile + desktop) ≥ 95 on all 4 categories for every page. CLS 0. First-party JS < 15 KB. Hero LCP image preloaded. Total About page weight < 600 KB. Axe 0 violations. Contrast checked for every token pair. Screenshots at 375/768/1024/1440 saved to `research/qa/`. | `perf: image pipeline, SEO files and accessibility QA` |
+| 8 | **Ship to preview** | `npm run build` locally, serve `dist/`, final check of all pages at 4 widths, push branch, open PR into `master` | PR open with a summary + screenshots. **Netlify Deploy Preview green.** Lighthouse ≥ 95 on the preview URL (mobile + desktop). `/aicma`, `/about`, `/propertyinsights` return 200 on the preview. Not merged. | (no new code; PR) |
+
+---
+
+## 11. Open questions (ranked)
+
+1. **RPR's name.** The brief says "Realtor Property Resources (RPR)", but RPR's and NAR's own sites use **"Realtors Property Resource®" (RPR)**. I recommend the official form on first mention and "RPR" after. OK?
+2. **Accent color:** **A · Pacific teal #0B6B63** (recommended: calm, credible, contrasts with the purple RPR screens) or **B · Ember #C23F12** (warmer, more memorable)?
+3. **Facts I couldn't verify:** your title at RPR ("Senior"?), the NortonLifeLock dates and product area, the New American Funding end date, the AI Property Insights timeline (the site says "Jan–Mar 2025 (6 months)"), your tool list, a Design Systems proof point, and whether the RPR metrics and screenshots are cleared for public use.
+4. **What are you looking for?** Full-time Senior roles only, or also contract/freelance? This sets the promo strip, the CTA, the FAQ and the mailto subject (today's says "services… rates").
+5. **POS kiosk:** (a) a full case study (I'll need when/where, your role, methods, participant count, findings, artifacts, vendor outcome), (b) a short "case note" page built from today's 4 bullets, or (c) keep it as a "coming soon" card with no page?
+6. **Résumé:** self-host the PDF at `/assets/Tomas-Ramirez-Resume.pdf`, or keep Google Drive? Either way `/resume` becomes a stable short link.
+7. **Contact and analytics:** keep mailto only, or add the Netlify Forms contact form? And keep **both** GA IDs (`G-ZFYXWQ6TWK`, `G-CYFLK4X33W`) or just one?
+8. **Tooling:** **Node, npm and `gh` aren't installed on this Mac**, and I need them to build and open the PR. Should I install Node 24 LTS (official installer or `nvm`) and the GitHub CLI, or would you rather install them yourself? Without `gh` I can push the branch and give you the "Create pull request" link.
+
+---
+
+## 12. Risks and assumptions
+
+**Deploy**
+- **Publish directory changes from root to `dist/`** (see the box in §9.4). If the Netlify UI has a *base directory* or a pinned publish path, the first build could publish the wrong folder. Mitigation: check the UI before merging, and verify on the Deploy Preview, which uses the same config as production.
+- **First build on Netlify** installs sharp (prebuilt linux-x64 binaries, ~30 s) and processes ~35 images (cached in `.cache/`). Expect a 1–2 minute build instead of today's instant deploy.
+- **Deploy Previews must be enabled** for PRs on this site. If they're off, the PR won't get a preview URL. Check under Site configuration → Build & deploy → Deploy Previews.
+- **Node pin:** `NODE_VERSION=24` + `.nvmrc`. If Netlify's image lacks it, fall back to 22 LTS.
+
+**URLs**
+- No public path is renamed: the 4 page URLs, the image folders and their file names stay the same, and `.html` variants still resolve with a canonical tag. `css/style.css` and `js/main.js` disappear, but they're internal only. The résumé link changes from a Drive URL to `/resume` inside the site. External links to the old Drive URL keep working because the Drive file isn't touched.
+
+**Tailwind**
+- No major-version change: the repo is already v4 (via CDN). Moving to the v4 **CLI** gives the same utilities and preflight, compiled at build time. Risk: classes generated dynamically in JS won't be detected, so I'll use full class names or `@source inline()`. The upgrade only *removes* the runtime compiler.
+
+**Content and IP**
+- **RentSpree:** only layout patterns, a measured spacing and type rhythm, and interaction conventions are reused. No logo, wordmark, name, illustration, photography, copy, icon or asset file. Different hue, radius, type tracking, monogram and section order.
+- **`research/rentspree/` screenshots in a public repo:** they're research-only and won't be published to the site (`dist/` only), but they are third-party screenshots on public GitHub. **Recommendation:** delete `research/rentspree/*.jpg` (keep the .md findings) in the PR before merging, or move them to a private location. Your call.
+- **RPR screenshots and metrics** are already public on the current site. I assume they're cleared (open question 3).
+- **Employer names** appear as plain text, not logos, to avoid trademark and permission issues.
+
+**Quality targets**
+- **Lighthouse ≥ 95 with Google Analytics:** GA (~90 KB) can cost a few performance points on mobile and may trigger a "third-party cookies" Best Practices flag. Mitigation: load it `defer` after first interaction or `requestIdleCallback`. If it still drops below 95, I'll report it rather than hide it.
+- **Pretty URLs:** I assume Netlify keeps serving `/aicma` from `aicma.html` (standard behavior). Templates will link to `/aicma` directly, so nothing depends on Netlify's link-rewriting post-processing.
+
+**Approach**
+- **Would a different stack be better?** Eleventy (11ty) is the natural "next step" for a static site with partials and data files: same Nunjucks syntax, built-in watch and serve, and an image plugin. It's arguably cleaner than my custom `build.mjs` plus `dev.mjs` (~150 lines total). I'm planning the plain static + Nunjucks script as you asked. If you'd prefer 11ty, the templates move over with almost no changes.
+- **Local verification:** the build and QA in phases 1–8 need Node on this machine (open question 8). Until then, research and planning used a throwaway Python + Playwright environment outside the repo.
