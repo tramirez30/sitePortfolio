@@ -1,6 +1,33 @@
 # PLAN: tomasramirez.me redesign (`redesign/rentspree-style`)
 
-> **Status: decisions recorded (2026‑12‑01), awaiting "approved" to start Phase 1.** No existing page, config or asset has been changed. Research lives in [`/research`](research/). See §11 for the decisions log.
+> **Status: approved 2026‑12‑01. Build in progress on `redesign/rentspree-style` (local only, not pushed).** Production (`master`) is unchanged. Research lives in [`/research`](research/). Decisions log: §11.
+
+## Progress
+
+_Last updated 2026‑12‑01._
+
+### ✅ Completed
+
+| Phase                 | Commit               | What's done                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| --------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0 · Plan              | `e9d3414`, `671026c` | Research (`/research`), PLAN.md, decisions log (§11).                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| 1 · Pipeline + tokens | `17bad94`            | Tailwind v4 CLI build (no CDN), design tokens in `src/styles/tokens.css` (Ember accent), Nunjucks templates with shared header/footer, self-hosted Inter, inline SVG icons (no Font Awesome), `scripts/build.mjs` + `scripts/dev.mjs`, `netlify.toml` (publish `dist/`, Node 26, security headers, asset caching), GA moved to `js/analytics.js`. The 4 pages are ported 1:1 and verified at 375/768/1024/1440: CSS 23.6 KB, first-party JS 1.5 KB, only GA as a third party. |
+| Extra · Résumé        | `e0b76ec`            | Résumé self-hosted at `/assets/Tomas-Ramirez-Resume.pdf`, and `/resume` → 302 to it. It replaces the Drive link that returns "Page Not Found" to signed-out visitors.                                                                                                                                                                                                                                                                                                         |
+
+### 🔄 In progress
+
+Nothing is mid-change. The working tree is clean at `e0b76ec`.
+
+Open items carried forward:
+
+- **Before push (Phase 8):** the résumé PDF shows a phone number. Confirm it's OK to publish in a public repo, or supply a copy without it.
+- **Before Phase 8:** run `gh auth login` (gh 2.106.0 is installed but not logged in).
+- **Content source for Phases 3 and 6:** the 2026 résumé supplies NortonLifeLock dates (Sep 2021 – Feb 2024), New American Funding dates (Aug 2019 – Sep 2021), design-system proof points (LifeLock Figma component library, a design system across 5 products at New American Funding) and a tool list. These will replace the `TODO` placeholders unless you object.
+- Known pre-existing issues that are fixed in later phases: 2 H1s on About (Phase 6), horizontal overflow on the case-study pages (Phase 5), missing favicon (Phase 7).
+
+### ⏭️ Next step
+
+**Phase 2 · Shell + primitives:** base layout `<head>` SEO block, skip link, redesigned header and mobile menu (focus trap, Esc, `inert` when closed, no-JS fallback), footer, contact band, button / chip / icon / monogram components and `main.js` menu logic. Acceptance criteria and the commit message are in §10.
 
 ---
 
