@@ -1,0 +1,36 @@
+/*
+ * Tailwind v4 entry point, compiled at build time by the Tailwind CLI
+ * (npm run build:css) into a minified, content-hashed /css/site.<hash>.css.
+ * Automatic source detection is off; only the folders below are scanned,
+ * so the CSS contains only classes used in templates and JS.
+ */
+@import "tailwindcss" source(none);
+@import "./tokens.css";
+@import "./fonts.css";
+
+@source "../pages";
+@source "../layouts";
+@source "../partials";
+@source "../components";
+@source "../js";
+
+/*
+ * Mobile menu hamburger → X (moved from the old css/style.css).
+ * Deliberately unlayered: unlayered CSS beats Tailwind's utilities layer,
+ * which is how the old stylesheet overrode bg-stone-900 on the bars.
+ */
+.menu-open .top {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.menu-open .middle {
+  opacity: 0;
+}
+
+.menu-open .bottom {
+  transform: translateY(-10px) rotate(-45deg);
+}
+
+.menu-open span {
+  background-color: var(--color-page);
+}

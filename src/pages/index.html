@@ -1,0 +1,217 @@
+{% extends "layouts/base.html" %} {% from "components/icons.html" import icon %}
+{% set title = "Tomas Ramirez | Product Designer" %} {% set description = "Tomas
+Ramirez is a product designer building AI-powered, mobile-first experiences that
+cut workflows by 83% and drive adoption through research-led design." %} {% set
+current = "home" %} {% set footerClass = "border-t-1 mx-8 mt-8 flex min-h-full
+items-center justify-between border-slate-200" %} {% set footerInnerClass =
+"my-8 flex flex-row items-center justify-start gap-1" %} {% block body %}
+<main class="h-full">
+  {% include "partials/header.html" %}
+
+  <!-- Hero Content     -->
+  <div class="mb-16 flex flex-col px-8 pt-32 md:pt-40">
+    <p class="pb-4 text-lg font-normal text-gray-500">
+      Hola! I’m Tomas Ramirez, a Product Designer.
+    </p>
+    <h1
+      class="text-left text-4xl leading-12 font-semibold tracking-tight text-gray-600 md:text-5xl md:leading-18"
+    >
+      I bridge the gap between complex business problems and intuitive product
+      experiences.
+    </h1>
+    <p class="mt-4 text-left text-sm text-gray-500 md:text-base md:font-medium">
+      <span class="font-bold text-blue-500">
+        {{ icon("map-pin", "inline-block size-4 align-text-bottom") }} Realtor's
+        Resource Property
+      </span>
+      | Previously @ NortonLifeLock(Gen Digital), New American Funding
+    </p>
+    <div
+      class="mt-8 mb-8 flex flex-col gap-4 text-center md:flex-row md:justify-center md:gap-8"
+    >
+      <a
+        href="{{ site.mailto }}"
+        class="rounded-md bg-blue-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 md:px-4 md:py-3"
+        >{{ icon("mail", "mr-2 inline-block size-4 align-text-bottom") }}Contact
+        Me</a
+      >
+      <a
+        href="#work"
+        class="px-3.5 py-2.5 text-sm/6 font-semibold text-gray-900 hover:text-blue-600"
+        data-scroll
+        >View Projects <span aria-hidden="true">→</span></a
+      >
+    </div>
+    <div class="flex justify-center">
+      <a href="#work" class="mt-2 md:mt-8" data-scroll
+        >{{ icon("circle-arrow-down", "size-9 animate-bounce text-blue-600")
+        }}</a
+      >
+    </div>
+  </div>
+
+  <!-- Work Section -->
+  <section class="min-h-full">
+    <div class="flex flex-col gap-8 pt-16 md:justify-center">
+      <h2 class="rounded-lg px-8 text-3xl font-medium" id="work">Work</h2>
+
+      <!-- Project #1 -->
+      <div class="w-full px-8">
+        <!-- Card -->
+        <div
+          class="flex h-full flex-col gap-8 rounded-lg border-1 border-gray-300/5 p-8 shadow-sm md:flex-row md:gap-16"
+        >
+          <img
+            src="/thumbnail_images/02_AICMA.png"
+            alt="ai-cma-project"
+            class="h-auto w-full rounded-lg object-contain md:w-1/2"
+          />
+
+          <div class="flex flex-col content-center gap-4">
+            <h3 class="text-left text-2xl font-medium text-slate-600">
+              A.I Comparative Market Analysis (CMA)
+            </h3>
+            <ul class="text-md list-disc space-y-4 text-gray-500">
+              <li>
+                <span class="font-semibold">Owned end-to-end design</span>
+                of a mobile-first AI CMA workflow, cutting pricing analysis time
+                by <span class="font-semibold">83% </span> (6+ hours → ~1 hour).
+              </li>
+              <li>
+                <span class="font-semibold"
+                  >Scaled adoption across a large user base</span
+                >, with
+                <span class="font-semibold"
+                  >10,000+ reports generated in the first month</span
+                >
+                and
+                <span class="font-semibold">~7% mobile user adoption</span>.
+              </li>
+              <li>
+                <span class="font-semibold"
+                  >Operationalized AI with human-in-the-loop control</span
+                >, enabling faster, more confident pricing decisions without
+                removing agent judgment.
+              </li>
+            </ul>
+            <a
+              href="/aicma"
+              class="text-sm/6 font-semibold text-blue-600 hover:text-blue-700"
+              >Read More <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Project #2 -->
+      <div class="w-full px-8">
+        <!-- Card -->
+        <div
+          class="flex h-full flex-col gap-8 rounded-lg border-1 border-gray-300/5 p-8 shadow-sm md:flex-row md:gap-16"
+        >
+          <img
+            src="/thumbnail_images/01_Property%20Insights.png"
+            alt="property-insights-project"
+            class="h-auto w-full rounded-lg object-contain md:w-1/2"
+          />
+
+          <div class="flex flex-col gap-4">
+            <h3 class="text-left text-2xl font-medium text-slate-600">
+              A.I Property Insights
+            </h3>
+            <ul class="text-md list-disc space-y-4 text-gray-500">
+              <li>
+                <span class="font-semibold"
+                  >Led design of an AI-driven property insights feature</span
+                >, transforming dense listing data into
+                <span class="font-semibold"
+                  >instant, decision-ready summaries</span
+                >.
+              </li>
+              <li>
+                <span class="font-semibold"
+                  >Drove strong post-launch growth</span
+                >, achieving
+                <span class="font-semibold"
+                  >58% month-over-month active user growth</span
+                >
+                and
+                <span class="font-semibold">~5.5% mobile adoption</span>.
+              </li>
+              <li>
+                <span class="font-semibold">Optimized for real-time usage</span
+                >, enabling agents to respond
+                <span class="font-semibold">2× faster</span> during live,
+                client-facing conversations.
+              </li>
+            </ul>
+            <a
+              href="/propertyinsights"
+              class="text-sm/6 font-semibold text-blue-600 hover:text-blue-700"
+              >Read More <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Project #3 -->
+      <div class="mb-16 w-full px-8">
+        <!-- Card -->
+        <div
+          class="flex h-full flex-col gap-8 rounded-lg border-1 border-gray-300/5 p-8 shadow-sm md:flex-row md:gap-16"
+        >
+          <img
+            src="/thumbnail_images/03_POSkiosk.jpg"
+            alt="Point of Sale Kiosk"
+            class="h-auto w-full object-contain md:w-1/2"
+          />
+
+          <div class="flex flex-col gap-4">
+            <h3 class="text-left text-2xl font-medium text-slate-600">
+              Self-Checkout POS Kiosk
+            </h3>
+            <ul class="text-md list-disc space-y-4 text-gray-500">
+              <li>
+                <span class="font-semibold"
+                  >Led in-context user research with Spanish-speaking
+                  shoppers</span
+                >, conducting in-person interviews and usability observations to
+                uncover trust, language, and intimidation barriers with
+                self-checkout technology.
+              </li>
+              <li>
+                <span class="font-semibold"
+                  >Redesigned the kiosk experience with accessibility and
+                  cultural context in mind</span
+                >, simplifying flows, improving Spanish language clarity, and
+                reducing cognitive load for first-time users.
+              </li>
+              <li>
+                <span class="font-semibold"
+                  >Influenced platform-level change without direct
+                  ownership</span
+                >, pitching a research-backed redesign to the POS software
+                vendor used across the grocery chain.
+              </li>
+              <li>
+                <span class="font-semibold"
+                  >Translated qualitative insights into scalable design
+                  recommendations</span
+                >, enabling the vendor to improve self-checkout usability for
+                similar bilingual and underserved user populations.
+              </li>
+            </ul>
+            <p
+              class="disabled text-sm/6 font-semibold text-gray-600 hover:text-gray-700"
+            >
+              Coming Soon...
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% include "partials/footer.html" %}
+</main>
+{% endblock %}

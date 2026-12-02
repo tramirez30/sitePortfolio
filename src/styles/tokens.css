@@ -1,0 +1,154 @@
+/*
+ * Design tokens: the single source of truth (see PLAN.md §3).
+ * `@theme static` turns every token into a Tailwind utility AND always emits
+ * it as a CSS custom property on :root (e.g. --color-accent), whether or not
+ * a utility uses it. Markup should use these utilities, never raw hex values
+ * or arbitrary pixel values.
+ *
+ * Accent: option B "Ember" (decision 2). Contrast ratios are in PLAN.md §3.1/3.2.
+ */
+
+@theme static {
+  /* ---------- Color: brand ---------- */
+  --color-accent: #c23f12; /* white on accent 5.23:1, on white 5.23:1 */
+  --color-accent-hover: #a6360f; /* white on 6.65:1 */
+  --color-accent-pressed: #8a2d0c; /* white on 8.53:1 */
+  --color-accent-strong: #83290a; /* small accent text on tints/gradient */
+  --color-accent-tint: #fcede6; /* alternate section bg */
+  --color-accent-tint-2: #f8d6c7; /* chip bg, borders on tint */
+
+  /* ---------- Color: neutrals ---------- */
+  --color-ink: #1c2024; /* headings, 16.4:1 on white */
+  --color-body: #474c54; /* paragraphs, 8.6:1 on white */
+  --color-muted: #666b74; /* captions, 5.4:1 on white, 4.8:1 on card */
+  --color-line: #e3e5e9; /* decorative dividers, card borders */
+  --color-line-strong: #8a8f98; /* inputs, inactive tab borders, 3.3:1 */
+  --color-page: #ffffff;
+  --color-card: #f1f2f5;
+  --color-dark: #15171b; /* white on 17.9:1 */
+  --color-dark-muted: #b9bec6; /* 9.6:1 on dark */
+
+  /* ---------- Color: chips (text / bg pairs, all >= 6.9:1) ---------- */
+  --color-chip-mobile: #1d3b87;
+  --color-chip-mobile-bg: #e3ebfb;
+  --color-chip-shipped: #155231;
+  --color-chip-shipped-bg: #ddf2e4;
+  --color-chip-research: #6e3f10;
+  --color-chip-research-bg: #fbf1d7;
+  --color-chip-beta: #5b3a9e;
+  --color-chip-beta-bg: #efe9fb;
+
+  /* ---------- Typography ---------- */
+  --font-sans:
+    "Inter Variable", "Inter fallback", ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: 3.75rem; /* 60px */
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 700;
+  --text-display-sm: 2.5rem; /* 40px */
+  --text-display-sm--line-height: 1.1;
+  --text-display-sm--letter-spacing: -0.025em;
+  --text-display-sm--font-weight: 700;
+
+  --text-h2: 2.75rem; /* 44px */
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 600;
+  --text-h2-sm: 1.875rem; /* 30px */
+  --text-h2-sm--line-height: 1.2;
+  --text-h2-sm--letter-spacing: -0.02em;
+  --text-h2-sm--font-weight: 600;
+
+  --text-h3: 2rem; /* 32px */
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.015em;
+  --text-h3--font-weight: 600;
+  --text-h3-sm: 1.5rem; /* 24px */
+  --text-h3-sm--line-height: 1.25;
+  --text-h3-sm--letter-spacing: -0.015em;
+  --text-h3-sm--font-weight: 600;
+
+  --text-h4: 1.375rem; /* 22px */
+  --text-h4--line-height: 1.3;
+  --text-h4--letter-spacing: -0.01em;
+  --text-h4--font-weight: 600;
+  --text-h4-sm: 1.25rem; /* 20px */
+  --text-h4-sm--line-height: 1.3;
+  --text-h4-sm--letter-spacing: -0.01em;
+  --text-h4-sm--font-weight: 600;
+
+  --text-lead: 1.25rem; /* 20px */
+  --text-lead--line-height: 1.55;
+  --text-lead-sm: 1.125rem; /* 18px */
+  --text-lead-sm--line-height: 1.55;
+
+  --text-body: 1.0625rem; /* 17px */
+  --text-body--line-height: 1.6;
+  --text-body-sm: 1rem; /* 16px */
+  --text-body-sm--line-height: 1.6;
+
+  --text-eyebrow: 0.9375rem; /* 15px */
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.01em;
+  --text-eyebrow--font-weight: 600;
+
+  --text-small: 0.875rem; /* 14px */
+  --text-small--line-height: 1.5;
+
+  --text-stat: 3rem; /* 48px */
+  --text-stat--line-height: 1;
+  --text-stat--letter-spacing: -0.03em;
+  --text-stat--font-weight: 700;
+  --text-stat-sm: 2.25rem; /* 36px */
+  --text-stat-sm--line-height: 1;
+  --text-stat-sm--letter-spacing: -0.03em;
+  --text-stat-sm--font-weight: 700;
+
+  --text-button: 1rem;
+  --text-button--line-height: 1.5;
+  --text-button--font-weight: 600;
+
+  --text-nav: 0.9375rem; /* 15px */
+  --text-nav--line-height: 1.5;
+  --text-nav--font-weight: 500;
+
+  /* ---------- Layout and spacing (4px base, used in 8px steps) ---------- */
+  --container-site: 75rem; /* 1200px */
+  --container-measure: 45rem; /* 720px centered intros */
+  --container-prose: 68ch;
+
+  --spacing-gutter: 1.25rem; /* 20px  (375) */
+  --spacing-gutter-md: 2rem; /* 32px  (768) */
+  --spacing-gutter-lg: 2.5rem; /* 40px  (>=1024) */
+  --spacing-section: 4rem; /* 64px  (375) */
+  --spacing-section-md: 4.5rem; /* 72px  (768) */
+  --spacing-section-lg: 6rem; /* 96px  (>=1024) */
+  --spacing-card: 1.5rem; /* 24px  card padding (mobile) */
+  --spacing-card-lg: 2rem; /* 32px  card padding (desktop) */
+  --spacing-nav: 4rem; /* 64px  nav height (mobile) */
+  --spacing-nav-lg: 4.5rem; /* 72px  nav height (desktop) */
+
+  /* ---------- Shape ---------- */
+  --radius-badge: 6px;
+  --radius-btn: 10px;
+  --radius-card: 16px;
+  --radius-mock: 28px;
+  --radius-mock-inner: 20px;
+
+  /* ---------- Depth: shadows only on product mockups ---------- */
+  --shadow-mock:
+    0 1px 2px rgb(16 24 40 / 0.04), 0 8px 20px rgb(16 24 40 / 0.06),
+    0 24px 48px -12px rgb(16 24 40 / 0.12);
+  --shadow-pop: 0 16px 32px -8px rgb(16 24 40 / 0.18);
+
+  /* ---------- Motion ---------- */
+  --ease-brand: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Motion durations (Tailwind's duration-* utilities have no theme namespace). */
+:root {
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-reveal: 450ms;
+}

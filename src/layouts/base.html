@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    {% if description %}
+    <meta name="description" content="{{ description }}" />
+    {% endif %}
+    <link
+      rel="preload"
+      href="{{ assets.font }}"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="{{ assets.css }}" />
+    <script defer src="{{ assets.main }}"></script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics[0] }}"
+    ></script>
+    <script
+      defer
+      src="{{ assets.analytics }}"
+      data-ga="{{ site.analytics | join(' ') }}"
+    ></script>
+  </head>
+  <body class="{{ bodyClass }}">
+    {% block body %}{% endblock %}
+  </body>
+</html>

@@ -1,0 +1,110 @@
+{% extends "layouts/base.html" %} {% from "components/icons.html" import icon %}
+{% set title = "About" %} {% set current = "about" %} {% block body %}
+<main class="mt-32 w-full px-8">
+  {% include "partials/header.html" %}
+
+  <!-- Section (About Me) -->
+  <section class="mt-8 h-full">
+    <h1 class="text-4xl font-bold text-slate-700 md:text-4xl/14">About Me</h1>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div class="grid h-fit w-fit grid-cols-1 gap-6">
+        <p class="pt-4 text-base/8 text-slate-700">
+          I'm a Product Designer at
+          <span class="font-semibold text-blue-600"
+            >Realtor's Property Resource</span
+          >, where I specialize in crafting
+          <span class="font-bold">mobile-first experiences</span> for real
+          estate professionals. My career began in Graphic Design, but I quickly
+          realized I wanted to do more than make things look good—I wanted to
+          understand what makes them work.
+        </p>
+        <p class="text-base/8 text-slate-700">
+          This curiosity evolved into a deep passion for UX, where I leverage my
+          background in Visual Communication from
+          <span class="font-semibold text-amber-500"
+            >San Jose State University</span
+          >
+          (Go Spartans!) to turn complex problems into intuitive solutions. From
+          my time at
+          <span class="font-semibold text-orange-500">NortonLifeLock</span>
+          and
+          <span class="font-semibold text-sky-500">New American Funding</span>
+          to my current work, I’ve embraced a "jack of all trades" mindset—<span
+            class="font-bold"
+            >leading projects</span
+          >
+          from the first <span class="font-bold">research interview</span> to
+          <span class="font-bold">production-ready handoffs</span>. My goal is
+          always the same: to strip away the mundane and create technology that
+          feels human, helpful, and memorable.
+        </p>
+        <blockquote class="my-4 border-l-4 border-gray-300 bg-gray-50 p-4">
+          <p class="text-sm leading-relaxed font-medium text-gray-900">
+            “If I had asked people what they wanted, they would have said faster
+            horses” - Henry Ford
+          </p>
+        </blockquote>
+
+        <p class="text-base/8 text-slate-700 italic">
+          Open to contract and freelance opportunities. If you’re working on
+          something cool,
+          <a href="{{ site.mailto }}" class="font-bold text-blue-500"
+            >let’s chat</a
+          >!
+        </p>
+      </div>
+      <img
+        src="/about/sanfrancisco.jpeg"
+        alt="san francisco picture"
+        class="mt-4 w-93.75 justify-self-center rounded-xl md:w-md"
+      />
+    </div>
+  </section>
+
+  <!-- Section (Outside of Work) -->
+  <section class="mt-16 w-full border-t-1 border-slate-200">
+    <h1 class="pt-8 text-4xl font-bold text-slate-700 md:text-4xl">
+      Outside of Work
+    </h1>
+    <h2 class="pt-4 text-xl font-medium text-gray-400 md:text-2xl">
+      "The Michael Jordan of Recreational Sports"
+    </h2>
+    <p class="pt-4 text-base/8 text-slate-700">
+      My interests outside of tech include playing in recreational leagues. This
+      past year I have hit the dirt in softball, beat the likes of the Purple
+      Cobras in dodgeball and kicked my way through kickball leagues. I enjoy
+      the frenetic atmosphere of a recreational league – it is where I recharge
+      my mind and reset. I’m always looking for the next game to join and the
+      next challenge to tackle.
+    </p>
+    <div
+      class="mt-8 grid w-full grid-cols-1 justify-items-center gap-4 lg:grid-cols-3 lg:justify-items-stretch"
+    >
+      <div class="aspect-square w-full">
+        <img
+          src="/about/kickball.jpeg"
+          alt="kickball team picture"
+          class="h-full w-full rounded-xl object-cover"
+        />
+      </div>
+      <div class="aspect-square w-full">
+        <img
+          src="/about/softball.png"
+          alt="softball team picture"
+          class="h-full w-full rounded-xl object-cover"
+        />
+      </div>
+
+      <div class="aspect-square w-full">
+        <img
+          src="/about/dodgeball.png"
+          alt="dodgeball picture"
+          class="h-full w-full rounded-xl object-cover"
+        />
+      </div>
+    </div>
+  </section>
+
+  {% include "partials/footer.html" %}
+</main>
+{% endblock %}

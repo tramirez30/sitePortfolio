@@ -1,0 +1,6 @@
+# Build output and generated files
+dist
+.cache
+package-lock.json
+# Research screenshots (binary)
+research/**/*.jpg

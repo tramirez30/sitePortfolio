@@ -1,0 +1,30 @@
+{# Shared footer. Pages may set footerClass / footerInnerClass for layout. #} {%
+from "components/icons.html" import icon %}
+<footer
+  class="{{ footerClass or 'border-t-1 mt-16 flex h-fit w-full items-center justify-between border-slate-200' }}"
+>
+  <div
+    class="{{ footerInnerClass or 'flex flex-row items-center justify-start gap-1 py-8' }}"
+  >
+    {{ icon("copyright", "size-2.5 text-slate-500") }}
+    <p class="text-xs text-slate-500">
+      {{ site.name }}, <span id="year"></span>
+    </p>
+  </div>
+  <div class="flex items-center gap-4">
+    <a
+      href="{{ site.mailto }}"
+      class="text-slate-500 hover:text-blue-600"
+      aria-label="Email {{ site.name }}"
+      >{{ icon("mail", "size-6") }}</a
+    >
+    <a
+      href="{{ site.linkedin }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-slate-500 hover:text-blue-600"
+      aria-label="{{ site.name }} on LinkedIn (opens in a new tab)"
+      >{{ icon("linkedin", "size-6") }}</a
+    >
+  </div>
+</footer>

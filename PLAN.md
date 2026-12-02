@@ -582,6 +582,8 @@ Anything not supplied ships as a neutral gray placeholder with a visible **"TODO
 >
 > `netlify.toml` overrides the UI's build command and publish directory, so this should "just work". **Before merging, open Netlify → Site configuration → Build & deploy and check that (1) "Base directory" is empty, (2) no conflicting "Publish directory" is locked in the UI, and (3) Deploy Previews are enabled for pull requests.** If the UI has a base directory set, `netlify.toml` must sit inside it.
 
+**Phase 1 change: redirects are generated, not hand-written.** `scripts/build.mjs` writes `dist/_redirects` from `src/data/site.json` (`/index.html` → `/` 301, `/resume` → Drive 302) instead of `[[redirects]]` in `netlify.toml`, so the résumé URL is edited in one place. Netlify reads `_redirects` and `netlify.toml` together. Also, `Cache-Control` is set only on asset paths: Netlify already serves HTML with `max-age=0, must-revalidate`, and setting it on `/*` as well would merge the two values.
+
 **Contact:** mailto link only (decided). No Netlify Forms, so the CSP uses `form-action 'none'`.
 
 ---
