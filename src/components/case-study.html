@@ -218,3 +218,51 @@
   {% endif %}
 </nav>
 {% endmacro %}
+
+{# ---------- Research findings as themes (no quotes): [{ icon, title, body }] ---------- #}
+{% macro findings(items) %}
+<ul class="grid gap-4 md:grid-cols-3">
+  {% for f in items %}
+  <li class="rounded-card bg-page p-card" data-reveal>
+    <span class="inline-flex size-10 items-center justify-center rounded-btn bg-accent-tint text-accent-strong">
+      {{ icon(f.icon or "sparkle", "size-5") }}
+    </span>
+    <h3 class="mt-4 text-h4-sm text-ink">{{ f.title }}</h3>
+    <p class="mt-2 text-body-sm text-body">{{ f.body }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{#
+  ---------- Affinity map: research notes grouped by theme ----------
+  clusters: [{ theme, tone, notes: [] }] · tone: chip tone for the note color
+  (mobile · shipped · research · beta · ai). caption says where the notes come from.
+#}
+{% macro affinityMap(clusters, caption) %}
+{% set tones = {
+  "ai": "bg-accent-tint-2 text-accent-strong",
+  "mobile": "bg-chip-mobile-bg text-chip-mobile",
+  "shipped": "bg-chip-shipped-bg text-chip-shipped",
+  "research": "bg-chip-research-bg text-chip-research",
+  "beta": "bg-chip-beta-bg text-chip-beta"
+} %}
+<figure class="rounded-card bg-page p-card lg:p-card-lg">
+  <ul class="grid gap-6 sm:grid-cols-2 {{ 'lg:grid-cols-4' if clusters | length == 4 else 'lg:grid-cols-3' }}">
+    {% for c in clusters %}
+    <li>
+      <p class="flex items-baseline justify-between gap-2 border-b border-line pb-2">
+        <span class="text-small font-semibold text-ink">{{ c.theme }}</span>
+        <span class="text-small text-muted tabular-nums">{{ c.notes | length }} notes</span>
+      </p>
+      <ul class="mt-3 flex flex-col gap-2">
+        {% for n in c.notes %}
+        <li class="rounded-badge px-3 py-2.5 text-small {{ tones[c.tone] }} {{ 'rotate-1' if loop.index is even else '-rotate-1' }} motion-reduce:rotate-0">{{ n }}</li>
+        {% endfor %}
+      </ul>
+    </li>
+    {% endfor %}
+  </ul>
+  <figcaption class="mt-6 text-small text-muted">{{ caption }}</figcaption>
+</figure>
+{% endmacro %}

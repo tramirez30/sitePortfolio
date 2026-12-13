@@ -1,284 +1,165 @@
-{% extends "layouts/base.html" %} {% from "components/icons.html" import icon %}
-{% set title = "AI Property Insights case study | Tomas Ramirez" %} {% set current = "" %} {% set bodyClass =
-"overflow-x-hidden" %} {% block content %}
-<div class="mt-16 w-full px-8 md:mt-24">
+{% extends "layouts/case-study.html" %}
+{#
+  AI Property Insights case study. Hero, meta, stats and "On this page" come
+  from src/data/case-studies.json (slug "propertyinsights"); the sections
+  below are the prose.
 
-  <!-- Content -->
+  Sources: everything factual is from the previous version of this page and
+  the résumé. Marked DRAFT: wording written for this redesign (decision
+  rationale/tradeoff, affinity grouping, reflection) for Tomas to review.
+  TODO: legacy "before" screens (PLAN.md §8.3).
+#}
+{% from "components/case-study.html" import caseSection, problemCards, processStep, decision, findings, affinityMap, listCard %}
+{% from "components/stat-row.html" import statRow %}
+{% from "components/chip.html" import chip %}
+{% set slug = "propertyinsights" %}
 
-  <section class="h-full">
-    <!-- Image + Overlay -->
-    <div class="relative h-62.5 w-full overflow-hidden rounded-xl md:h-100">
-      <img
-        src="/property_insights_images/hero.jpeg"
-        alt="hero image"
-        class="h-full w-full object-cover"
-      />
-
-      <div class="absolute inset-0 bg-black/70"></div>
-
-      <div
-        class="absolute inset-0 flex flex-col items-center justify-center p-4 text-white"
-      >
-        <h1 class="text-center text-3xl font-bold md:text-5xl">
-          A.I Property Insights
-        </h1>
-      </div>
-    </div>
-
-    <div class="flex flex-col pt-8 md:pt-16">
-      <p class="text-xs font-medium text-slate-400 uppercase">Context</p>
-      <p class="pt-2 text-4xl font-bold text-slate-700 md:text-5xl/14">
-        Achieved a 58% month-over-month increase in active users since launch.
-      </p>
-      <p class="pt-4 text-sm text-blue-500 italic">
-        * With repeat usage among users relying on the feature during live
-        showings and property discussions.
-      </p>
-    </div>
-  </section>
-
-  <!-- Role -->
-  <section class="mt-8">
-    <div
-      class="grid h-fit grid-cols-2 gap-4 rounded-xl border border-zinc-200 bg-zinc-50 p-6 md:gap-x-16 lg:grid-cols-7"
-    >
-      <div>
-        <p class="text-xs text-slate-400">My Role</p>
-        <p class="pt-2 text-sm text-slate-600">Product Designer</p>
-      </div>
-      <div class="col-span-2">
-        <p class="text-xs text-slate-400">Team</p>
-        <p class="pt-2 text-sm text-slate-600">
-          Product Manager, UX Researcher, Developer(s)
-        </p>
-      </div>
-      <div class="col-span-2">
-        <p class="text-xs text-slate-400">Timeline</p>
-        <p class="pt-2 text-sm text-slate-600">
-          January 2025 - March 2025 (6 months)
-          <span class="font-semibold">Shipped to Production</span>
-        </p>
-      </div>
-      <div class="col-span-2">
-        <p class="text-xs text-slate-400">Applied Skills</p>
-        <p class="pt-2 text-sm text-slate-600">
-          User Research, Competitive Analysis, Prototyping, User Testing
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Role & Responsiblity -->
-  <section class="mt-8">
-    <div class="flex flex-col">
-      <p class="text-xs font-medium text-slate-400 uppercase">
-        Role & Responsiblity
-      </p>
-      <p class="pt-4 text-4xl font-bold text-slate-700 md:text-3xl">
-        As the Product Designer for AI Property Insights on the RPR Mobile team,
-        I...
-      </p>
-      <ul class="mt-3 space-y-2 text-slate-600">
-        <li class="flex gap-3">
-          <span class="font-semibold">•</span> Led the end-to-end design of a
-          mobile-first AI feature that delivers fast, structured property
-          summaries optimized for in-field use
-        </li>
-
-        <li class="flex gap-3">
-          <span class="font-semibold">•</span> Prioritized clarity and speed
-          through user research, focusing the experience on the highest-impact
-          questions agents need to answer in real time
-        </li>
-        <li class="flex gap-3">
-          <span class="font-semibold">•</span> Iterated through rapid
-          prototyping and validation to improve usability and reduce friction
-          across the core experience
-        </li>
-        <li class="flex gap-3">
-          <span class="font-semibold">•</span> Collaborated closely with Product
-          Management and Engineering to refine workflows, resolve technical
-          constraints, and align AI capabilities with real-world usage
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Project Overview -->
-  <section class="mt-8">
-    <div class="flex flex-col">
-      <p class="text-xs font-medium text-slate-400 uppercase">Overview</p>
-      <p class="pt-4 text-4xl font-bold text-slate-700 md:text-3xl">
-        Clear answers when clients ask, “So what should I know about this
-        place?”
-      </p>
-      <p class="pt-4 text-base/8 text-slate-700">
-        AI Property Insights is a feature in RPR Mobile™ designed to help users
-        confidently speak to any property—instantly. By transforming complex
-        property data into clear, AI-generated summaries, the tool equips users
-        with concise, data-backed insights they can use in real time, whether
-        they’re in the field, at a showing, or mid-conversation with a client.
-        The result is faster understanding, clearer communication, and greater
-        confidence when it matters most.
-      </p>
-    </div>
-
-    <!-- Images -->
-    <div class="mx-auto mb-16 grid grid-cols-1 gap-4 md:grid-cols-2">
-      <figure class="relative flex aspect-4/3 flex-col items-center">
-        <img
-          src="/property_insights_images/PropDetails.png"
-          alt="Property Details"
-          class="max-w-2xl object-cover"
-        />
-
-        <figcaption
-          class="absolute -bottom-2 text-center text-sm text-gray-500"
-        >
-          Choose On Market Property
-        </figcaption>
-      </figure>
-
-      <figure class="relative flex flex-col items-center">
-        <img
-          src="/property_insights_images/PropInsights.png"
-          alt="Property Insights"
-          class="max-w-2xl object-cover"
-        />
-        <figcaption
-          class="absolute -bottom-2 text-center text-sm text-gray-500"
-        >
-          Property Insights
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- The Problem -->
-  <section class="mt-8">
-    <div class="flex flex-col">
-      <p class="text-xs font-medium text-slate-400 uppercase">The Problem</p>
-      <p class="pt-4 text-4xl font-bold text-slate-700 md:text-3xl">
-        Critical insights were buried, slowing responses and increasing
-        hesitation.
-      </p>
-      <p class="pt-4 text-base/8 text-slate-700">
-        When users are asked about a property on the spot, the information they
-        need is often buried across multiple screens and dense data sets.
-        Scrolling through raw metrics, market stats, and property details
-        increases cognitive load and slows response time—especially in
-        client-facing moments. Less experienced users may struggle to synthesize
-        the information quickly, while even experienced users risk hesitation or
-        unclear explanations. In fast-moving conversations, that pause can
-        diminish trust and stall momentum.
-      </p>
-    </div>
-    <!-- Images -->
-
-    <div class="mx-auto mb-16 grid grid-cols-1 gap-4 md:grid-cols-2">
-      <figure class="relative flex aspect-4/3 flex-col items-center">
-        <img
-          src="/property_insights_images/Tone.png"
-          alt="Tone Options"
-          class="max-w-2xl object-cover"
-        />
-        <figcaption
-          class="absolute -bottom-2 text-center text-sm text-gray-500 md:bottom-1"
-        >
-          Select Tone
-        </figcaption>
-      </figure>
-
-      <figure class="relative flex aspect-4/3 flex-col items-center">
-        <img
-          src="/property_insights_images/Audience.png"
-          alt="Audience Options"
-          class="max-w-2xl object-cover"
-        />
-        <figcaption
-          class="absolute -bottom-2 text-center text-sm text-gray-500 md:bottom-1"
-        >
-          Select Audience
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- The Solution -->
-  <section class="mt-8">
-    <div class="flex flex-col">
-      <p class="text-xs font-medium text-slate-400 uppercase">The Solution</p>
-      <p class="pt-4 text-4xl font-bold text-slate-700 md:text-3xl">
-        AI-powered summaries that surface what matters most, instantly.
-      </p>
-      <p class="pt-4 text-base/8 text-slate-700">
-        AI Property Insights condenses complex residential and commercial
-        property data into clear, plain-language summaries delivered instantly
-        within RPR Mobile™. Instead of navigating data-heavy views, agents
-        receive structured insights that highlight what matters most—property
-        characteristics, market context, and key talking points. Designed for
-        mobile, in-the-moment use, AI Property Insights helps agents respond
-        confidently, reduce information overload, and position themselves as
-        experts in every client conversation.
-      </p>
-    </div>
-    <!-- Images -->
-    <div class="mx-auto mb-8 grid grid-cols-1">
-      <figure class="relative flex flex-col items-center">
-        <img
-          src="/property_insights_images/Output.png"
-          alt="Property Insight Summary"
-          class="max-w-2xl object-cover"
-        />
-        <figcaption class="absolute bottom-1 text-center text-sm text-gray-500">
-          Data-backed Summary
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Results -->
-  <section class="mt-8">
-    <p class="text-xs font-medium text-slate-400 uppercase">Outcome</p>
-    <p class="pt-4 text-4xl font-bold text-slate-700 md:text-3xl">Results...</p>
-
-    <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <!-- Card -->
-      <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-6">
-        <p class="text-sm text-slate-500">Month-over-month growth</p>
-        <p class="mt-2 text-3xl font-extrabold text-blue-600">58%</p>
-        <p class="mt-2 text-sm text-slate-700">
-          Active user growth since March 2025 launch
-        </p>
-      </div>
-
-      <!-- Card -->
-      <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-6">
-        <p class="text-sm text-slate-500">Mobile user adoption</p>
-        <p class="mt-2 text-3xl font-extrabold">5.5%</p>
-        <p class="mt-2 text-sm text-slate-700">
-          Percentage of RPR Mobile users using Property Insights
-        </p>
-      </div>
-
-      <!-- Card -->
-      <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-6">
-        <p class="text-sm text-slate-500">Time to property insight</p>
-        <p class="mt-2 text-3xl font-extrabold">&lt;10s</p>
-        <p class="mt-2 text-sm text-slate-700">
-          AI-generated summaries replace manual data scanning
-        </p>
-      </div>
-
-      <!-- Card -->
-      <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-6">
-        <p class="text-sm text-slate-500">Faster responses</p>
-        <p class="mt-2 text-3xl font-extrabold">2x</p>
-        <p class="mt-2 text-sm text-slate-700">
-          Designed for on-demand answers during live showings
-        </p>
-      </div>
-    </div>
-  </section>
+{% block study %}
+{% call caseSection("problem", "1", "The problem", "Critical insights were buried, slowing responses and increasing hesitation") %}
+<div class="case-prose">
+  <p>
+    When a client asks about a property on the spot, the answer is often buried
+    across multiple screens and dense data sets in RPR Mobile™, the mobile app
+    from Realtors Property Resource® (RPR). Scrolling through raw metrics,
+    market stats and property details adds cognitive load and slows the
+    response, right in a client-facing moment.
+  </p>
+  <p>
+    Less experienced agents can struggle to pull the information together
+    quickly, and even experienced agents risk hesitating or giving an unclear
+    answer. In a fast-moving conversation, that pause can cost trust and stall
+    momentum.
+  </p>
 </div>
+<div class="mt-8">
+  {{ problemCards([
+    { icon: "layers", title: "Buried across screens", body: "The answer to a simple client question was spread across tabs and dense data sets." },
+    { icon: "phone", title: "Raw data, not answers", body: "Scrolling metrics and market stats on a phone added cognitive load in the moment it mattered." },
+    { icon: "users", title: "Hesitation in front of clients", body: "A pause or an unclear explanation during a showing can cost trust and momentum." }
+  ]) }}
+</div>
+{% endcall %}
+
+{% call caseSection("research", "2", "Users & research", "Focused on the questions agents answer in real time", tint=true) %}
+<ul class="flex flex-wrap gap-2" aria-label="Who we designed for">
+  <li>{{ chip("REALTORS® at showings", "metric") }}</li>
+  <li>{{ chip("Newer agents", "metric") }}</li>
+  <li>{{ chip("Experienced agents", "metric") }}</li>
+</ul>
+<div class="case-prose mt-6">
+  <p>
+    User research focused the experience on the
+    <strong>highest-impact questions agents need to answer in real time</strong>.
+    Rapid prototyping and validation then reduced friction across the core
+    flow, alongside competitive analysis and user testing.
+  </p>
+</div>
+<div class="mt-8">
+  {{ findings([
+    { icon: "sparkle", title: "Answers in seconds", body: "Agents need an answer while the client is still asking, not after scrolling through every tab." },
+    { icon: "layers", title: "Plain language over raw metrics", body: "A summary of property characteristics, market context and talking points beats a wall of numbers." },
+    { icon: "users", title: "Sound like the expert", body: "The output has to be something an agent can say out loud, to this client, with confidence." }
+  ]) }}
+</div>
+<div class="mt-8">
+  {# DRAFT: grouping written for this redesign from the problem framing above and the shipped features. #}
+  {{ affinityMap([
+    { theme: "Speed", tone: "research", notes: ["Answers buried across multiple screens", "Scrolling raw metrics slows the response", "Questions come on the spot, at showings"] },
+    { theme: "Clarity", tone: "mobile", notes: ["Dense data sets are hard to synthesize", "Newer agents struggle to pull it together", "Key talking points should come first"] },
+    { theme: "Confidence", tone: "ai", notes: ["Hesitation costs trust", "Unclear explanations stall momentum", "Different clients need different framing"] }
+  ], "Affinity map: the problems and needs behind AI Property Insights, grouped into the themes that shaped the design. Rebuilt for this case study from the project's problem framing; it isn't a photo of the original research board.") }}
+</div>
+{% endcall %}
+
+{% call caseSection("process", "3", "Process", "One tap from the property to a summary you can say out loud") %}
+<div class="case-prose">
+  <p>
+    I led the end-to-end design of AI Property Insights on the RPR Mobile™
+    team: a mobile-first AI feature that delivers fast, structured property
+    summaries for in-field use. I iterated through rapid prototyping and
+    validation, and worked closely with product management and engineering to
+    refine workflows, resolve technical constraints and align AI capabilities
+    with real-world use.
+  </p>
+</div>
+<div class="mt-12 flex flex-col gap-16">
+  {% call processStep("01", "Start from any on-market property",
+    { src: "/property_insights_images/AIOptions.png", alt: "AI Generation Options sheet over a listing in Indianapolis, with Property Insights first, above Seller CMA and Buyer CMA." },
+    "Property Insights sits first in the AI sheet on every property page.") %}
+  <p>
+    Agents open Property Insights from the AI button on the property page they
+    already have open, so there's nothing new to find mid-conversation.
+  </p>
+  {% endcall %}
+  {% call processStep("02", "Set it up in one screen",
+    { src: "/property_insights_images/PropInsights.png", alt: "AI Property Insights setup screen with Choose Tone and Choose Audience menus, a disclaimer about verifying AI content, and a Generate button." },
+    "Tone, audience and a clear disclaimer, then Generate.", reverse=true) %}
+  <p>
+    One screen holds the setup: choose a tone and an audience, then generate.
+    A short disclaimer makes clear the summary is a starting point the agent
+    verifies.
+  </p>
+  {% endcall %}
+  {% call processStep("03", "Pick who it's for",
+    { src: "/property_insights_images/Audience.png", alt: "Choose Audience picker in AI Property Insights, with options such as Downsizing Sellers, First-Time Homebuyers and Investors." },
+    "Audiences match the clients agents actually talk to.") %}
+  <p>
+    The audience list matches the clients agents work with, from first-time
+    homebuyers to investors and downsizing sellers, so the summary leads with
+    what that client cares about.
+  </p>
+  {% endcall %}
+</div>
+{% endcall %}
+
+{% call caseSection("decisions", "4", "Key decisions", "Three calls that made AI output usable in the moment") %}
+{# DRAFT: rationale and tradeoff wording written for this redesign from the shipped UI. #}
+<div class="flex flex-col gap-8">
+  {{ decision("tone-audience", "Let agents shape the output",
+    { todo: "Legacy property detail view (before AI Property Insights)" },
+    { src: "/property_insights_images/Tone.png", alt: "Choose Tone picker with Conversational, Engaging and Friendly/Casual options.", caption: "Tone and audience are set before the summary is generated." },
+    "The same property is pitched differently to a first-time buyer and an investor. Tone and audience controls let agents shape the summary before it's generated, so it sounds like them and fits the client.",
+    "Two choices before generating add a step, so both sit on one screen and the summary stays one tap away.") }}
+
+  {{ decision("generating", "Design the wait",
+    { todo: "Earlier loading state or flow (before)" },
+    { src: "/property_insights_images/Generating.png", alt: "AI Property Insights screen showing a Generating… label with an animated typing indicator.", caption: "A simple Generating state while the summary is written." },
+    "Agents use this mid-conversation, so the wait has to feel short and certain. A clear Generating state shows the request is working, and the summary arrives in under 10 seconds.",
+    "A minimal loading state says little about what the AI is doing, but it keeps attention on the client instead of the app.") }}
+
+  {{ decision("reuse", "Built to reuse in the conversation",
+    { todo: "Legacy property detail view (before)" },
+    { src: "/property_insights_images/Output.png", alt: "Generated AI summary of a listing in plain language, with Try Again at the top and Listen, Save, Copy and Share buttons along the bottom.", caption: "Listen, Save, Copy and Share, plus Try Again for a new version." },
+    "A summary only helps if it reaches the client. Listen, Save, Copy and Share let agents read it aloud, keep it for later, or send it straight to a client.",
+    "AI-written text can be wrong, so the summary is framed as a starting point the agent verifies, with Try Again for a new version instead of editing in place.") }}
+</div>
+{% endcall %}
+
+{% call caseSection("outcome", "5", "Outcome", "Faster, clearer answers in client conversations", tint=true) %}
+{{ statRow(study.page.stats) }}
+<div class="case-prose mt-8">
+  <p>
+    Since launch in March 2025, active users grew
+    <strong>58% month over month</strong>, with repeat usage from agents
+    relying on the feature during live showings and property discussions.
+    5.5% of RPR Mobile™ users now use Property Insights. AI-generated summaries
+    replace manual data scanning, so an insight takes under 10 seconds and
+    agents respond twice as fast.
+  </p>
+</div>
+{% endcall %}
+
+{% call caseSection("reflection", "6", "Reflection", "What I'd carry into the next AI feature") %}
+{# DRAFT: reflection written for this redesign for Tomas to review and edit. #}
+<div class="grid gap-4 md:grid-cols-2">
+  {{ listCard("What I'd do next", [
+    "Measure which tone and audience combinations agents use most, and make the common ones the default.",
+    "Track how often agents regenerate or copy a summary before sharing it, as a signal of how much they trust the output."
+  ]) }}
+  {{ listCard("What I learned", [
+    "The most useful answer is the one an agent can say out loud. Plain language mattered more than more data.",
+    "Small controls like tone and audience give people ownership of AI output without slowing them down."
+  ]) }}
+</div>
+{% endcall %}
 {% endblock %}

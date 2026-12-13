@@ -1,352 +1,177 @@
-{% extends "layouts/base.html" %} {% from "components/icons.html" import icon %}
-{% set title = "AI CMA case study | Tomas Ramirez" %} {% set current = "" %} {% set bodyClass =
-"overflow-x-hidden" %} {% block content %}
-<div class="mt-16 w-full px-8 md:mt-24">
+{% extends "layouts/case-study.html" %}
+{#
+  AI CMA case study. Hero, meta, stats and "On this page" come from
+  src/data/case-studies.json (slug "aicma"); the sections below are the prose.
 
-  <!-- Content -->
+  Sources: everything factual is from the previous version of this page and
+  the résumé. Marked DRAFT: wording written for this redesign (decision
+  rationale/tradeoff, affinity grouping, reflection) for Tomas to review.
+  TODO: legacy "before" screens (PLAN.md §8.3).
+#}
+{% from "components/case-study.html" import caseSection, problemCards, processStep, decision, findings, affinityMap, listCard %}
+{% from "components/stat-row.html" import statRow %}
+{% from "components/chip.html" import chip %}
+{% set slug = "aicma" %}
 
-  <section class="h-full">
-    <!-- Image + Overlay -->
-    <div class="relative h-62.5 w-full overflow-hidden rounded-xl md:h-100">
-      <img
-        src="/ai_cma_images/hero.jpeg"
-        alt="hero image"
-        class="h-full w-full object-cover"
-      />
-
-      <div class="absolute inset-0 bg-black/70"></div>
-
-      <div
-        class="absolute inset-0 flex flex-col items-center justify-center p-4 text-white"
-      >
-        <h1 class="text-center text-3xl font-bold md:text-5xl">
-          A.I Compartive Market Analysis (CMA)
-        </h1>
-      </div>
-    </div>
-
-    <!-- Project Context -->
-    <div class="flex flex-col pt-8 md:pt-16">
-      <p class="text-xs font-medium text-slate-400 uppercase">Context</p>
-      <p class="pt-2 text-4xl font-bold text-slate-700 md:text-5xl/14">
-        Cut Comparative Market Analysis (CMA) preparation time by 5 hours,
-        delivering an 83% faster workflow.
-      </p>
-      <p class="pt-4 text-sm text-blue-500 italic">
-        * For an agent completing 4 CMAs a month, that’s 240 hours saved per
-        year—over 6 full workweeks reclaimed.
-      </p>
-    </div>
-  </section>
-
-  <!-- Role -->
-  <section class="mt-8">
-    <div
-      class="grid h-fit grid-cols-2 gap-4 rounded-xl border border-zinc-200 bg-zinc-50 p-6 md:gap-x-16 lg:grid-cols-7"
-    >
-      <div>
-        <p class="text-xs text-slate-400">My Role</p>
-        <p class="pt-2 text-sm text-slate-600">Product Designer</p>
-      </div>
-      <div class="col-span-2">
-        <p class="text-xs text-slate-400">Team</p>
-        <p class="pt-2 text-sm text-slate-600">
-          Product Manager, UX Researcher, Developer(s), 2 Product Designers
-        </p>
-      </div>
-      <div class="col-span-2">
-        <p class="text-xs text-slate-400">Timeline</p>
-        <p class="pt-2 text-sm text-slate-600">
-          April 2025 - September 2025 (6 months) Shipped in November 2025 (Beta)
-        </p>
-      </div>
-      <div class="col-span-2">
-        <p class="text-xs text-slate-400">Applied Skills</p>
-        <p class="pt-2 text-sm text-slate-600">
-          User Research, Competitive Analysis, Prototyping, User Testing
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Role & Responsiblity -->
-  <section class="mt-8">
-    <div class="flex flex-col">
-      <p class="text-xs font-medium text-slate-400 uppercase">
-        Role & Responsiblity
-      </p>
-      <p class="pt-4 text-4xl font-bold text-slate-700 md:text-3xl">
-        As the Product Designer on the AI CMA team, I...
-      </p>
-      <ul class="mt-3 space-y-2 text-slate-600">
-        <li class="flex gap-3">
-          <span class="font-semibold">•</span> Led the end-to-end redesign of
-          the CMA creation experience in RPR Mobile™, focusing on speed,
-          clarity, and agent control
-        </li>
-
-        <li class="flex gap-3">
-          <span class="font-semibold">•</span> Delivered multiple AI CMA
-          features by producing, iterating, and validating high-fidelity
-          prototypes through 10+ user testing sessions with REALTORS® and
-          industry professionals
-        </li>
-        <li class="flex gap-3">
-          <span class="font-semibold">•</span> Translated research insights into
-          mobile-first workflows that reduced friction, accelerated time to
-          insight, and supported confident pricing conversations
-        </li>
-        <li class="flex gap-3">
-          <span class="font-semibold">•</span> Collaborated closely with Product
-          Management and Engineering to align AI capabilities, technical
-          constraints, and business priorities
-        </li>
-      </ul>
-    </div>
-
-    <!-- Images -->
-
-    <div class="mx-auto mb-16 grid grid-cols-1 gap-4 md:grid-cols-2">
-      <figure class="relative flex aspect-4/3 flex-col items-center">
-        <img
-          src="/ai_cma_images/PropDetails.png"
-          alt="Property Details"
-          class="max-w-2xl object-cover"
-        />
-        <figcaption
-          class="absolute -bottom-2 text-center text-sm text-gray-500 md:bottom-1"
-        >
-          Property Details
-        </figcaption>
-      </figure>
-
-      <figure class="relative flex aspect-4/3 flex-col items-center">
-        <img
-          src="/ai_cma_images/AiOptions.png"
-          alt="A.I Options Bottom Sheet"
-          class="max-w-2xl object-cover"
-        />
-        <figcaption
-          class="absolute -bottom-2 text-center text-sm text-gray-500 md:bottom-1"
-        >
-          Select A.I CMA (Seller/Buyer)
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Project Overview -->
-  <section class="mt-8">
-    <div class="flex flex-col">
-      <p class="text-xs font-medium text-slate-400 uppercase">Overview</p>
-      <p class="pt-4 text-4xl font-bold text-slate-700 md:text-3xl">
-        Faster pricing conversations. AI handles the analysis. The user leads
-        the decision.
-      </p>
-      <p class="pt-4 text-base/8 text-slate-700">
-        AI CMA, currently in Beta phase, leverages AI to provide reliable
-        pricing strategies and price and market assessments using comp data,
-        market trends, and comp stats, tailored for either a Buyer or a Seller.
-        AI CMA helps users (agents) have smart pricing decisions with their
-        clients.
-      </p>
-    </div>
-    <!-- Images -->
-    <div class="mx-auto mb-16 grid grid-cols-1 gap-4 md:grid-cols-3">
-      <figure class="relative flex aspect-4/3 flex-col items-center">
-        <img
-          src="/ai_cma_images/SearchResults.png"
-          alt="Search Results"
-          class="max-w-2xl object-cover"
-        />
-
-        <figcaption
-          class="absolute -bottom-2 text-center text-sm text-gray-500"
-        >
-          Search Results
-        </figcaption>
-      </figure>
-
-      <figure class="relative flex flex-col items-center">
-        <img
-          src="/ai_cma_images/SearchResultsDetails.png"
-          alt="Score Details"
-          class="max-w-2xl object-cover"
-        />
-        <figcaption
-          class="absolute -bottom-2 text-center text-sm text-gray-500"
-        >
-          Score Details
-        </figcaption>
-      </figure>
-
-      <figure class="relative flex aspect-4/3 flex-col items-center">
-        <img
-          src="/ai_cma_images/ScoreLegend.png"
-          alt="Score Legend"
-          class="max-w-2xl object-cover"
-        />
-        <figcaption
-          class="absolute -bottom-2 text-center text-sm text-gray-500"
-        >
-          Score Legend
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- The Problem -->
-  <section class="mt-8">
-    <div class="flex flex-col">
-      <p class="text-xs font-medium text-slate-400 uppercase">The Problem</p>
-      <p class="pt-4 text-4xl font-bold text-slate-700 md:text-3xl">
-        Users needed speed, clarity, and mobility—without losing control.
-      </p>
-      <p class="pt-4 text-base/8 text-slate-700">
-        Comparative Market Analysis (CMA) creation was a time-intensive,
-        multi-step process that required deep market expertise,
-        disproportionately impacting less experienced users—especially in
-        mobile, in-field scenarios. Users were forced to analyze comparables
-        across multiple screens, manually cross-checking data and increasing
-        cognitive load, which slowed decision-making and reduced confidence.
-        Pricing rationale lacked structured support, making client explanations
-        manual, inconsistent, and difficult to communicate clearly. As market
-        conditions shifted, frequent recalculations disrupted workflow
-        continuity and further extended time to completion. Compounding these
-        issues, existing mobile tools lacked the depth and flexibility required
-        to support a complete, end-to-end Comparative Market Analysis (CMA)
-        workflow in real-world usage.
-      </p>
-    </div>
-
-    <!-- Problem Cards (Highlights) -->
-    <div class="mt-8 grid h-fit grid-cols-1 gap-4 sm:grid-cols-2">
-      <div class="rounded-lg border border-red-400 bg-red-50 p-6">
-        <h4 class="text-sm font-semibold">Cumbersome report building</h4>
-        <p class="pt-2 text-sm/6 text-slate-700">
-          Comparative Market Analysis (CMA) creation was a time-intensive,
-          multi-step process, requiring deep expertise and disproportionately
-          impacting less experienced users—particularly in mobile, in-field
-          scenarios.
-        </p>
-      </div>
-      <div class="rounded-lg border border-red-400 bg-red-50 p-6">
-        <h4 class="text-sm font-semibold">
-          Multiple screens and cross-checking to ensure accuracy
-        </h4>
-        <p class="pt-2 text-sm/6 text-slate-700">
-          Comparable analysis required switching between multiple screens and
-          manual cross-checking, increasing cognitive load and slowing
-          decision-making.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- The Solution -->
-  <section class="mt-8">
-    <div class="flex flex-col">
-      <p class="text-xs font-medium text-slate-400 uppercase">The Solution</p>
-      <p class="pt-4 text-4xl font-bold text-slate-700 md:text-3xl">
-        A mobile-first Comparative Market Analysis (CMA) workflow powered by AI
-        insights.
-      </p>
-      <p class="pt-4 text-base/8 text-slate-700">
-        What I heard consistently from users—and validated through research and
-        iteration—was the need for clarity, speed, and control. I designed AI
-        CMA in RPR Mobile™ (beta) as a mobile-first workflow that delivers
-        faster insight, clearer pricing logic, and full user control, making it
-        easier to lead confident, client-ready pricing conversations wherever
-        the work happens.
-      </p>
-    </div>
-    <!-- Images -->
-    <div class="mx-auto mb-16 grid grid-cols-1 gap-4 md:grid-cols-3">
-      <figure class="relative flex aspect-4/3 flex-col items-center">
-        <img
-          src="/ai_cma_images/PricingStrategy.png"
-          alt="Pricing Strategy"
-          class="max-w-2xl object-cover"
-        />
-
-        <figcaption
-          class="absolute -bottom-2 text-center text-sm text-gray-500"
-        >
-          Select Pricing Strategy
-        </figcaption>
-      </figure>
-
-      <figure class="relative flex flex-col items-center">
-        <img
-          src="/ai_cma_images/SummaryResults.png"
-          alt="Summary Results"
-          class="max-w-2xl object-cover"
-        />
-        <figcaption
-          class="absolute -bottom-2 text-center text-sm text-gray-500"
-        >
-          View Your Summary & Comps
-        </figcaption>
-      </figure>
-
-      <figure class="relative flex aspect-4/3 flex-col items-center">
-        <img
-          src="/ai_cma_images/AiSummary.png"
-          alt="AI Summary"
-          class="max-w-2xl object-cover"
-        />
-        <figcaption
-          class="absolute -bottom-2 text-center text-sm text-gray-500"
-        >
-          A.I Summary & Details
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Results -->
-  <section class="mt-8">
-    <p class="text-xs font-medium text-slate-400 uppercase">Outcome</p>
-    <p class="pt-4 text-4xl font-bold text-slate-700 md:text-3xl">Results...</p>
-
-    <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <!-- Card -->
-      <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-6">
-        <p class="text-sm text-slate-500">Workflow Time Reduction</p>
-        <p class="mt-2 text-3xl font-extrabold text-blue-600">83%</p>
-        <p class="mt-2 text-sm text-slate-700">
-          Reduced CMA creation from <span class="font-bold">6</span> hours to
-          <span class="font-bold">1</span> hour.
-        </p>
-      </div>
-
-      <!-- Card -->
-      <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-6">
-        <p class="text-sm text-slate-500">Time Saved per CMA</p>
-        <p class="mt-2 text-3xl font-extrabold">5+ hrs</p>
-        <p class="mt-2 text-sm text-slate-700">
-          Reclaimed for client conversations and fieldwork.
-        </p>
-      </div>
-
-      <!-- Card -->
-      <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-6">
-        <p class="text-sm text-slate-500">Reports Generated (Month 1)</p>
-        <p class="mt-2 text-3xl font-extrabold">10,000+</p>
-        <p class="mt-2 text-sm text-slate-700">
-          Strong early adoption after launch.
-        </p>
-      </div>
-
-      <!-- Card -->
-      <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-6">
-        <p class="text-sm text-slate-500">Mobile Report Ranking</p>
-        <p class="mt-2 text-3xl font-extrabold">Top 3</p>
-        <p class="mt-2 text-sm text-slate-700">
-          Surpassed the legacy CMA report on mobile.
-        </p>
-      </div>
-    </div>
-  </section>
+{% block study %}
+{% call caseSection("problem", "1", "The problem", "Agents needed speed, clarity and mobility, without losing control") %}
+<div class="case-prose">
+  <p>
+    A Comparative Market Analysis (CMA) is how a real estate agent prices a
+    home: compare it with similar recent sales and listings, then explain the
+    price to the client. At Realtors Property Resource® (RPR), building one was
+    a time-intensive, multi-step process that took about 6 hours and required
+    deep market expertise. That hit less experienced agents hardest, especially
+    on a phone, in the field.
+  </p>
+  <p>
+    Agents compared comps across multiple screens and cross-checked data by
+    hand. Pricing rationale had no structured support, so explaining a price to
+    a client was manual and inconsistent. When the market shifted,
+    recalculations broke the flow and added more time. And the existing mobile
+    tools didn't have the depth for a complete, end-to-end CMA.
+  </p>
 </div>
+<div class="mt-8">
+  {{ problemCards([
+    { icon: "layers", title: "Cumbersome report building", body: "A time-intensive, multi-step process that demanded deep expertise, hardest on newer agents working in the field." },
+    { icon: "phone", title: "Screens and cross-checking", body: "Comparing comps meant switching between screens and checking data by hand, which raised cognitive load and slowed decisions." },
+    { icon: "users", title: "Prices that were hard to explain", body: "With no structured rationale, explaining a price to a client was manual and inconsistent." }
+  ]) }}
+</div>
+{% endcall %}
+
+{% call caseSection("research", "2", "Users & research", "Built around what agents asked for: clarity, speed and control", tint=true) %}
+<ul class="flex flex-wrap gap-2" aria-label="Who we designed for">
+  <li>{{ chip("REALTORS® in the field", "metric") }}</li>
+  <li>{{ chip("Newer agents", "metric") }}</li>
+  <li>{{ chip("Industry professionals", "metric") }}</li>
+</ul>
+<div class="case-prose mt-6">
+  <p>
+    I validated the work through <strong>10+ user testing sessions with
+    REALTORS® and industry professionals</strong>, alongside user research and
+    competitive analysis. What I heard consistently, and confirmed through
+    research and iteration, was the need for clarity, speed and control.
+  </p>
+</div>
+<div class="mt-8">
+  {{ findings([
+    { icon: "sparkle", title: "Speed", body: "A 6-hour process doesn't fit an agent's day. The workflow had to be fast enough to finish in the field." },
+    { icon: "layers", title: "Clarity", body: "Agents needed to see why a comp was chosen and why a price was recommended, so they could explain both to a client." },
+    { icon: "users", title: "Control", body: "AI could do the analysis, but agents had to own the final price, the comps and the property facts." }
+  ]) }}
+</div>
+<div class="mt-8">
+  {# DRAFT: grouping written for this redesign from the problem framing above and the shipped features. #}
+  {{ affinityMap([
+    { theme: "Speed", tone: "research", notes: ["A CMA took about 6 hours", "Market shifts forced recalculations", "Too many steps from start to report"] },
+    { theme: "Clarity", tone: "mobile", notes: ["Comps compared across multiple screens", "Manual cross-checking adds cognitive load", "No structured pricing rationale", "Explaining the price to clients was inconsistent"] },
+    { theme: "Control", tone: "ai", notes: ["Agents own the final price", "Agents know comps the data missed", "Property facts can be wrong"] },
+    { theme: "Mobility", tone: "shipped", notes: ["Pricing happens in the field, not at a desk", "Mobile tools lacked depth for a full CMA", "Newer agents struggle most on mobile"] }
+  ], "Affinity map: the problems and needs behind AI CMA, grouped into the themes that shaped the design. Rebuilt for this case study from the project's problem framing; it isn't a photo of the original research board.") }}
+</div>
+{% endcall %}
+
+{% call caseSection("process", "3", "Process", "From the property page to a client-ready price") %}
+<div class="case-prose">
+  <p>
+    I led the end-to-end redesign of CMA creation in RPR Mobile™, focused on
+    speed, clarity and agent control. I produced, iterated and validated
+    high-fidelity prototypes through the testing sessions, and worked closely
+    with product management and engineering to align AI capabilities, technical
+    constraints and business priorities. The shipped flow has four steps.
+  </p>
+</div>
+<div class="mt-12 flex flex-col gap-16">
+  {% call processStep("01", "Start where agents already are",
+    { src: "/ai_cma_images/AiOptions.png", alt: "AI Generation Options sheet over a property listing, offering Property Insights, Seller CMA and Buyer CMA (both marked Beta)." },
+    "One sheet on the property page holds every AI option.") %}
+  <p>
+    AI CMA starts from the property page agents already use. The AI button
+    opens a single sheet with every AI option: Property Insights, Seller CMA
+    and Buyer CMA.
+  </p>
+  {% endcall %}
+  {% call processStep("02", "Let AI pick the comps, and show its work",
+    { src: "/ai_cma_images/SearchResults.png", alt: "Edit Comps screen: the subject property at the top, then comparable listings, each with a checkbox and a similarity score such as 93; 20 of 25 are selected." },
+    "Every comp carries a similarity score, and the agent keeps or drops it.", reverse=true) %}
+  <p>
+    AI selects comparable properties and scores each one for similarity. The
+    agent sees the score on every comp, opens the details, and keeps or drops
+    each one. They can also edit the subject property, add a property, or
+    change how comps are scored.
+  </p>
+  {% endcall %}
+  {% call processStep("03", "Choose a pricing strategy",
+    { src: "/ai_cma_images/SelectedPricingStrategy.png", alt: "The AI Recommendation strategy selected and expanded: $460,000, with bullet points on recent sales, active listings, days on market and market signals that support it." },
+    "The AI recommendation, expanded to show the evidence behind it.") %}
+  <p>
+    AI recommends a price and explains it, next to Below Market and Market
+    Aligned alternatives. Each strategy shows the data behind it. The agent
+    picks one, or enters a custom price.
+  </p>
+  {% endcall %}
+  {% call processStep("04", "Review, then create the report",
+    { src: "/ai_cma_images/AiSummary.png", alt: "AI Summary screen of a seller CMA, explaining the suggested list price, recent sales and buyer psychology in plain language." },
+    "The AI summary covers price assessment, buyer psychology and potential outcomes.", reverse=true) %}
+  <p>
+    The summary brings together the recommended price and its range, the
+    rationale, and a map of the selected comps. An AI summary covers price
+    assessment, buyer psychology and potential outcomes. Agents can still edit
+    the price or the comps before they create the report.
+  </p>
+  {% endcall %}
+</div>
+{% endcall %}
+
+{% call caseSection("decisions", "4", "Key decisions", "Three calls that kept the agent in charge") %}
+{# DRAFT: rationale and tradeoff wording written for this redesign from the shipped UI. #}
+<div class="flex flex-col gap-8">
+  {{ decision("show-why", "Show the why behind every comp",
+    { todo: "Legacy CMA comp selection screen (before AI CMA)" },
+    { src: "/ai_cma_images/SearchResultsDetails.png", alt: "Score Details for a comp: a score of 93, with similarities (bathrooms, bedrooms, year built, lot size, living area), differences (proximity) and notes.", caption: "Score details: similarities, differences and notes for each comp." },
+    "Agents have to defend a price to their client. A similarity score with its similarities, differences and notes makes every AI-picked comp something the agent can check and explain.",
+    "Scores and explanations add a lot to a small screen, so the score sits on each card and the reasoning opens on demand, through View Details and the Score Legend.") }}
+
+  {{ decision("agent-override", "Let the agent correct the AI's inputs",
+    { todo: "Legacy property facts / comp entry (before AI CMA)" },
+    { src: "/ai_cma_images/EditPropertyFacts.png", alt: "Property Facts editor with Public, Listing and Your Changes tabs, where the agent corrects fields such as bedrooms, baths and living area.", caption: "Edited facts live in their own Your Changes tab. Agents can also add a known comp by address or listing ID." },
+    "Public records are sometimes wrong, and agents often know a comp the data missed. Editing the subject's facts and adding a known comp let agents fix the inputs instead of distrusting the output.",
+    "Edited facts change the analysis, so they stay in a separate Your Changes tab instead of overwriting the public and listing data.") }}
+
+  {{ decision("ai-suggests", "AI suggests, the agent picks",
+    { todo: "Legacy pricing step (before AI CMA)" },
+    { src: "/ai_cma_images/AiStrategyOpinion.png", alt: "AI Strategy Opinion explaining why $460,000 is a market-curious list price, its risks, and what sellers should be prepared for.", caption: "The AI's opinion is one input, written so the agent can reuse it with the client." },
+    "A single AI number invites either blind trust or blanket rejection. Showing the AI recommendation next to other strategies, each with its reasoning, keeps the decision with the agent and gives them language for the client conversation.",
+    "More options mean more to read on a phone, so each strategy shows a short summary with View More for the full reasoning.") }}
+</div>
+{% endcall %}
+
+{% call caseSection("outcome", "5", "Outcome", "Faster pricing conversations, wherever the work happens", tint=true) %}
+{{ statRow(study.page.stats) }}
+<div class="case-prose mt-8">
+  <p>
+    AI CMA cut CMA creation from about 6 hours to 1. For an agent completing 4
+    CMAs a month, that's <strong>240 hours saved per year</strong>, more than 6
+    full workweeks. Agents generated over 10,000 reports in the first month,
+    with about 7% mobile adoption, and AI CMA became a Top 3 report on mobile,
+    ahead of the legacy CMA.
+  </p>
+</div>
+{% endcall %}
+
+{% call caseSection("reflection", "6", "Reflection", "What I'd carry into the next AI feature") %}
+{# DRAFT: reflection written for this redesign for Tomas to review and edit. #}
+<div class="grid gap-4 md:grid-cols-2">
+  {{ listCard("What I'd do next", [
+    "Track how often agents change the AI's recommended price or its comps, to find where the model and agents disagree.",
+    "Test the pricing rationale with clients, not just agents, since they're the people the price is explained to."
+  ]) }}
+  {{ listCard("What I learned", [
+    "Trust in AI comes from showing the reasoning and letting people change it, not from accuracy alone.",
+    "On a phone, depth and simplicity aren't opposites: keep the decision on screen and the detail one tap away."
+  ]) }}
+</div>
+{% endcall %}
 {% endblock %}
