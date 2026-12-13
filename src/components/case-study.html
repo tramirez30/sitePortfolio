@@ -1,0 +1,220 @@
+{#
+  Case-study building blocks (PLAN.md §7). Used by layouts/case-study.html and
+  the prose in src/pages/<slug>.html:
+
+  {% from "components/case-study.html" import caseSection, problemCards,
+     processStep, decision, figure, insights, listCard %}
+
+  Anything not supplied yet renders as a gray placeholder with a visible
+  "TODO: replace" label and an HTML comment, never as fake content: pass
+  { todo: "what's needed" } instead of an image or quote.
+#}
+{% from "components/phone.html" import phone %}
+{% from "components/icons.html" import icon %}
+{% from "components/chip.html" import chip %}
+
+{# ---------- Placeholder for missing assets ---------- #}
+{% macro todo(text, class = "") %}
+<!-- TODO: replace -->
+<div
+  class="flex flex-col items-center justify-center gap-3 rounded-mock border-2 border-dashed border-line-strong bg-card p-card text-center {{ class }}"
+  data-todo
+>
+  <span class="rounded-badge bg-chip-research-bg px-2.5 py-1 text-small font-semibold text-chip-research">TODO: replace</span>
+  <p class="max-w-xs text-small text-body">{{ text }}</p>
+</div>
+{% endmacro %}
+
+{# ---------- Hero meta: Role · Team · Timeline · Platform (+ methods) ---------- #}
+{% macro caseMeta(meta, methods = none) %}
+<dl class="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-line py-6 text-left lg:grid-cols-4">
+  {% for m in meta %}
+  <div>
+    <dt class="text-small font-semibold text-ink">{{ m.label }}</dt>
+    <dd class="mt-1 text-small text-body md:text-body-sm">{{ m.value }}</dd>
+  </div>
+  {% endfor %}
+  {% if methods %}
+  <div class="col-span-2 lg:col-span-4">
+    <dt class="text-small font-semibold text-ink">Methods</dt>
+    <dd class="mt-1 text-small text-body md:text-body-sm">{{ methods }}</dd>
+  </div>
+  {% endif %}
+</dl>
+{% endmacro %}
+
+{#
+  ---------- Numbered section ----------
+  {% call caseSection("problem", "1", "The problem", "One-line problem") %}…{% endcall %}
+  tint: shows the section as a tinted panel (Users & research, Outcome).
+  `id` must match an entry in page.sections so "On this page" links to it.
+#}
+{% macro caseSection(id, number, label, title, tint = false) %}
+<section
+  id="{{ id }}"
+  aria-labelledby="{{ id }}-title"
+  class="{{ 'my-6 rounded-card bg-accent-tint px-card py-10 lg:px-card-lg lg:py-14' if tint else 'py-12 lg:py-16' }}"
+>
+  <p class="text-eyebrow text-accent-strong"><span class="tabular-nums">{{ number }}</span> · {{ label }}</p>
+  <h2 id="{{ id }}-title" class="mt-2 max-w-3xl text-h3-sm text-balance text-ink md:text-h3">{{ title }}</h2>
+  <div class="mt-6 lg:mt-8">{{ caller() }}</div>
+</section>
+{% endmacro %}
+
+{#
+  ---------- Figure ----------
+  image: { src, alt } or { todo: "what's needed" } · kind: "phone" | "wide"
+#}
+{% macro figure(image, caption = none, kind = "phone", class = "") %}
+<figure class="{{ class }}">
+  {% if image.todo %}
+  {{ todo(image.todo, "aspect-4/5" if kind == "phone" else "aspect-16/10") }}
+  {% elif kind == "phone" %}
+  <div class="flex aspect-4/5 items-start justify-center overflow-hidden rounded-mock border border-line bg-page px-6 pt-8 shadow-mock">
+    {{ phone(image, "w-3/5 max-w-72") }}
+  </div>
+  {% else %}
+  <img
+    src="{{ image.src }}"
+    alt="{{ image.alt }}"
+    {% if image.width %}width="{{ image.width }}" height="{{ image.height }}"{% endif %}
+    loading="lazy"
+    decoding="async"
+    class="w-full rounded-mock border border-line shadow-mock"
+  />
+  {% endif %}
+  {% if caption %}
+  <figcaption class="mt-3 text-small text-muted">{{ caption }}</figcaption>
+  {% endif %}
+</figure>
+{% endmacro %}
+
+{# ---------- Problem cards: [{ icon, title, body }] ---------- #}
+{% macro problemCards(items) %}
+<ul class="grid gap-4 {{ 'md:grid-cols-3' if items | length == 3 else 'md:grid-cols-2' }}">
+  {% for p in items %}
+  <li class="rounded-card bg-card p-card">
+    <span class="inline-flex size-10 items-center justify-center rounded-btn bg-accent-tint text-accent-strong">
+      {{ icon(p.icon or "plus", "size-5") }}
+    </span>
+    <h3 class="mt-4 text-h4-sm text-ink">{{ p.title }}</h3>
+    <p class="mt-2 text-body-sm text-body">{{ p.body }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{#
+  ---------- Process step (text <-> figure, alternating) ----------
+  {% call processStep("01", "Map the workflow", image, caption, reverse=false) %}<p>…</p>{% endcall %}
+#}
+{% macro processStep(index, title, image, caption = none, reverse = false) %}
+<div class="grid items-center gap-8 md:grid-cols-2 lg:gap-12" data-reveal>
+  <div class="{{ 'md:order-2' if reverse }}">
+    <p class="text-eyebrow text-accent-strong tabular-nums">{{ index }}</p>
+    <h3 class="mt-1 text-h4-sm text-ink lg:text-h4">{{ title }}</h3>
+    <div class="case-prose mt-3">{{ caller() }}</div>
+  </div>
+  {{ figure(image, caption, class=("md:order-1" if reverse else "")) }}
+</div>
+{% endmacro %}
+
+{#
+  ---------- Key decision: before -> after, rationale, tradeoff ----------
+  {{ decision("show-why", "Show the why behind every comp", before, after, rationale, tradeoff) }}
+  before / after: { src, alt, caption } or { todo: "…", caption }
+#}
+{% macro decision(id, title, before, after, rationale, tradeoff) %}
+<article class="rounded-card border border-line p-card lg:p-card-lg" aria-labelledby="{{ id }}-h" data-reveal>
+  <h3 id="{{ id }}-h" class="text-h4-sm text-ink lg:text-h4">{{ title }}</h3>
+  <div class="mt-6 grid gap-6 sm:grid-cols-2">
+    <div>
+      <p class="mb-3">{{ chip("Before", "metric") }}</p>
+      {{ figure(before, before.caption) }}
+    </div>
+    <div>
+      <p class="mb-3">{{ chip("After", "ai") }}</p>
+      {{ figure(after, after.caption) }}
+    </div>
+  </div>
+  <dl class="mt-6 grid gap-4 md:grid-cols-2">
+    <div>
+      <dt class="text-small font-semibold text-ink">Rationale</dt>
+      <dd class="mt-1 text-body-sm text-body">{{ rationale }}</dd>
+    </div>
+    <div>
+      <dt class="text-small font-semibold text-ink">Tradeoff</dt>
+      <dd class="mt-1 text-body-sm text-body">{{ tradeoff }}</dd>
+    </div>
+  </dl>
+</article>
+{% endmacro %}
+
+{# ---------- Research findings / quotes: [{ quote, who }] or [{ todo }] ---------- #}
+{% macro insights(items) %}
+<ul class="grid gap-4 md:grid-cols-3">
+  {% for q in items %}
+  <li>
+    {% if q.todo %}
+    {{ todo(q.todo, "h-full min-h-40") }}
+    {% else %}
+    <figure class="h-full rounded-card bg-page p-card">
+      <blockquote class="text-body-sm text-ink">“{{ q.quote }}”</blockquote>
+      {% if q.who %}<figcaption class="mt-3 text-small text-muted">{{ q.who }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{# ---------- Titled bullet list (Reflection: next / learned) ---------- #}
+{% macro listCard(title, items) %}
+<div class="rounded-card bg-card p-card">
+  <h3 class="text-h4-sm text-ink">{{ title }}</h3>
+  <ul class="mt-3 flex list-disc flex-col gap-2 pl-5 text-body-sm text-body marker:text-accent">
+    {% for i in items %}<li>{{ i }}</li>{% endfor %}
+  </ul>
+</div>
+{% endmacro %}
+
+{# ---------- "On this page": <details> under 1280px, sticky list at >= 1280px ---------- #}
+{% macro onThisPage(sections) %}
+{% set link = "block rounded-btn py-1.5 text-small text-body hover:text-accent-strong hover:underline underline-offset-4" %}
+<nav aria-label="On this page" class="xl:hidden">
+  <details class="rounded-card border border-line px-4 py-3">
+    <summary class="cursor-pointer text-small font-semibold text-ink">On this page</summary>
+    <ol class="mt-2">
+      {% for s in sections %}<li><a href="#{{ s.id }}" class="{{ link }}">{{ s.label }}</a></li>{% endfor %}
+    </ol>
+  </details>
+</nav>
+<nav aria-label="On this page" class="sticky top-24 hidden xl:block">
+  <p class="text-small font-semibold text-ink">On this page</p>
+  <ol class="mt-3 border-l border-line pl-4">
+    {% for s in sections %}<li><a href="#{{ s.id }}" class="{{ link }}">{{ s.label }}</a></li>{% endfor %}
+  </ol>
+</nav>
+{% endmacro %}
+
+{# ---------- Next case study + back to all work ---------- #}
+{% macro nextCase(next) %}
+<nav aria-label="More case studies" class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+  <a href="/#work" class="inline-flex items-center gap-2 self-start rounded-btn text-button text-ink underline decoration-1 underline-offset-4 hover:decoration-2 sm:self-auto">
+    {{ icon("arrow-right", "size-4 rotate-180") }}All work
+  </a>
+  {% if next %}
+  <a
+    href="{{ next.href }}"
+    class="group flex items-center justify-between gap-6 rounded-card border border-line bg-page p-card transition-colors duration-(--duration-fast) ease-out hover:border-accent sm:min-w-96"
+  >
+    <span>
+      <span class="block text-small text-muted">Next case study</span>
+      <span class="mt-1 block text-eyebrow text-accent-strong"><span class="tabular-nums">{{ next.index }}</span> · {{ next.kicker }}</span>
+      <span class="mt-1 block text-h4-sm text-ink">{{ next.title }}</span>
+    </span>
+    {{ icon("arrow-right", "size-5 shrink-0 text-accent transition-transform duration-(--duration-fast) ease-out group-hover:translate-x-0.5 motion-reduce:transform-none") }}
+  </a>
+  {% endif %}
+</nav>
+{% endmacro %}

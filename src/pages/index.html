@@ -5,7 +5,7 @@
 #}
 {% from "components/icons.html" import icon %}
 {% from "components/button.html" import button %}
-{% from "components/phone.html" import phone %}
+{% from "components/collage.html" import deviceCollage %}
 {% from "components/stat-row.html" import statRow %}
 {% from "components/case-feature.html" import caseFeature %}
 {% from "components/tabs.html" import tabs %}
@@ -57,14 +57,7 @@
     </ul>
 
     <!-- Device collage: 3 phones on a mockup panel; 1 + 2 peeking under 768px -->
-    <div
-      class="mt-12 flex aspect-4/5 items-start justify-center gap-3 overflow-hidden rounded-mock border border-line bg-page pt-8 shadow-mock sm:aspect-4/3 md:mt-16 md:aspect-2/1 md:gap-8 md:pt-12"
-    >
-      {% set c = home.hero.collage %}
-      {{ phone(c[0], "w-2/5 shrink-0 mt-10 md:w-1/5 md:mt-16") }}
-      {{ phone(c[1], "w-1/2 shrink-0 md:w-1/4", priority=true) }}
-      {{ phone(c[2], "w-2/5 shrink-0 mt-10 md:w-1/5 md:mt-16") }}
-    </div>
+    {{ deviceCollage(home.hero.collage, "mt-12 md:mt-16") }}
   </div>
 </section>
 

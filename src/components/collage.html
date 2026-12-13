@@ -1,0 +1,17 @@
+{#
+  Device collage: 3 phone renders on a white mockup panel, the middle one in
+  front. Under 768px the middle phone shows whole and the other two peek in
+  from the edges. Used by the homepage hero and the case-study hero.
+  {% from "components/collage.html" import deviceCollage %}
+  {{ deviceCollage(images) }}   images: [{ src, alt }] x 3
+#}
+{% from "components/phone.html" import phone %}
+{% macro deviceCollage(images, class = "") %}
+<div
+  class="flex aspect-4/5 items-start justify-center gap-3 overflow-hidden rounded-mock border border-line bg-page pt-8 shadow-mock sm:aspect-4/3 md:aspect-2/1 md:gap-8 md:pt-12 {{ class }}"
+>
+  {{ phone(images[0], "w-2/5 shrink-0 mt-10 md:w-1/5 md:mt-16") }}
+  {{ phone(images[1], "w-1/2 shrink-0 md:w-1/4", priority=true) }}
+  {{ phone(images[2], "w-2/5 shrink-0 mt-10 md:w-1/5 md:mt-16") }}
+</div>
+{% endmacro %}

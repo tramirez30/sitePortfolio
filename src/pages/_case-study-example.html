@@ -1,0 +1,77 @@
+{% extends "layouts/case-study.html" %}
+{#
+  TEMPLATE FIXTURE, not a real page. Built only with DRAFTS=1, never shipped.
+  It renders the AI CMA data entry with every case-study macro, using
+  placeholder text and TODO assets, so the template can be checked in
+  isolation (layout, heading order, placeholders, no-JS, a11y).
+#}
+{% from "components/case-study.html" import caseSection, problemCards, processStep, decision, insights, listCard %}
+{% from "components/stat-row.html" import statRow %}
+{% from "components/chip.html" import chip %}
+{% set slug = "aicma" %}
+
+{% block study %}
+{% call caseSection("problem", "1", "The problem", "Fixture: a one-line statement of the problem") %}
+<div class="case-prose">
+  <p>Fixture paragraph. Long-form prose sits at a 68ch measure with <strong>emphasis</strong> and <a href="#research">inline links</a>.</p>
+  <p>A second paragraph to check the vertical rhythm between paragraphs.</p>
+</div>
+<div class="mt-8">
+  {{ problemCards([
+    { icon: "layers", title: "Fixture problem card one", body: "Two lines describing the first problem." },
+    { icon: "phone", title: "Fixture problem card two", body: "Two lines describing the second problem." },
+    { icon: "users", title: "Fixture problem card three", body: "Two lines describing the third problem." }
+  ]) }}
+</div>
+{% endcall %}
+
+{% call caseSection("research", "2", "Users & research", "Fixture: who we designed for and what we learned", tint=true) %}
+<ul class="flex flex-wrap gap-2" aria-label="Users">
+  <li>{{ chip("Fixture persona A", "metric") }}</li>
+  <li>{{ chip("Fixture persona B", "metric") }}</li>
+</ul>
+<div class="case-prose mt-6"><p>Fixture methods paragraph.</p></div>
+<div class="mt-8">
+  {{ insights([
+    { quote: "Fixture quote to check the quote card.", who: "Fixture participant" },
+    { todo: "Anonymized quote or finding from usability sessions" },
+    { todo: "Affinity map or journey map" }
+  ]) }}
+</div>
+{% endcall %}
+
+{% call caseSection("process", "3", "Process", "Fixture: how the design came together") %}
+<div class="flex flex-col gap-16">
+  {% call processStep("01", "Fixture step with a phone", { src: "/ai_cma_images/PropDetails.png", alt: "Fixture alt text for the property details screen." }, "Fixture caption under the figure.") %}
+  <p>Fixture step body.</p>
+  {% endcall %}
+  {% call processStep("02", "Fixture step, reversed", { src: "/ai_cma_images/SearchResults.png", alt: "Fixture alt text for the search results screen." }, "Fixture caption.", reverse=true) %}
+  <p>Fixture step body.</p>
+  {% endcall %}
+  {% call processStep("03", "Fixture step with a missing asset", { todo: "Early wireframe or flow diagram" }) %}
+  <p>Fixture step body.</p>
+  {% endcall %}
+</div>
+{% endcall %}
+
+{% call caseSection("decisions", "4", "Key decisions", "Fixture: the calls that shaped the product") %}
+{{ decision("fixture-decision",
+  "Fixture decision title",
+  { todo: "Legacy screen (before)", caption: "Fixture before caption." },
+  { src: "/ai_cma_images/SimilarityScoring.png", alt: "Fixture alt text for the similarity scoring screen.", caption: "Fixture after caption." },
+  "Fixture rationale sentence.",
+  "Fixture tradeoff sentence.") }}
+{% endcall %}
+
+{% call caseSection("outcome", "5", "Outcome", "Fixture: what changed", tint=true) %}
+{{ statRow(study.page.stats) }}
+<div class="case-prose mt-8"><p>Fixture impact narrative.</p></div>
+{% endcall %}
+
+{% call caseSection("reflection", "6", "Reflection", "Fixture: looking back") %}
+<div class="grid gap-4 md:grid-cols-2">
+  {{ listCard("What I'd do next", ["Fixture item one", "Fixture item two"]) }}
+  {{ listCard("What I learned", ["Fixture item one", "Fixture item two"]) }}
+</div>
+{% endcall %}
+{% endblock %}

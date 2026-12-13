@@ -1,5 +1,5 @@
 {
-  "_comment": "Edit case-study card content here. Order = homepage order. `images` are phone renders (1920x1440 canvas, phone cropped by CSS until the Phase 7 image pipeline); `cover` is a full-bleed image. `href: null` means no page yet (shows `status` instead of a link).",
+  "_comment": "Edit case-study content here. Order = homepage order. Card fields (kicker, title, summary, meta, metrics, tags, images/cover) feed the homepage; `page` feeds the case-study page hero (layouts/case-study.html). Long-form prose lives in src/pages/<slug>.html. `images` are phone renders (1920x1440 canvas, phone cropped by CSS until the Phase 7 image pipeline). `href: null` = no page yet.",
   "items": [
     {
       "slug": "aicma",
@@ -19,9 +19,18 @@
         "~7% mobile adoption"
       ],
       "tags": [
-        { "label": "AI", "tone": "ai" },
-        { "label": "Mobile", "tone": "mobile" },
-        { "label": "Beta", "tone": "beta" }
+        {
+          "label": "AI",
+          "tone": "ai"
+        },
+        {
+          "label": "Mobile",
+          "tone": "mobile"
+        },
+        {
+          "label": "Beta",
+          "tone": "beta"
+        }
       ],
       "href": "/aicma",
       "images": [
@@ -33,7 +42,90 @@
           "src": "/ai_cma_images/SimilarityScoring.png",
           "alt": "Adjust Similarity Scoring screen: the agent drags six features (proximity, living area, bedrooms, bathrooms, lot size, year built) into their own order of importance."
         }
-      ]
+      ],
+      "page": {
+        "title": "AI CMA case study | Tomas Ramirez",
+        "description": "How I designed AI CMA for RPR Mobile™: a mobile-first AI pricing workflow that cut Comparative Market Analysis from 6 hours to 1, with the agent in control.",
+        "h1": "AI CMA: pricing analysis in an hour, not six",
+        "lead": "AI handles the analysis. The agent leads the decision.",
+        "meta": [
+          {
+            "label": "Role",
+            "value": "Product Designer"
+          },
+          {
+            "label": "Team",
+            "value": "Product manager, UX researcher, engineers, 2 product designers"
+          },
+          {
+            "label": "Timeline",
+            "value": "Apr–Sep 2025 · Beta Nov 2025"
+          },
+          {
+            "label": "Platform",
+            "value": "RPR Mobile™"
+          }
+        ],
+        "methods": "User research, competitive analysis, prototyping, user testing",
+        "stats": [
+          {
+            "value": "83%",
+            "label": "faster CMA creation (6 hrs → 1 hr)"
+          },
+          {
+            "value": "5+ hrs",
+            "label": "saved per CMA, back for clients and fieldwork"
+          },
+          {
+            "value": "10K+",
+            "label": "reports generated in the first month"
+          },
+          {
+            "value": "Top 3",
+            "label": "mobile report, ahead of the legacy CMA"
+          }
+        ],
+        "hero": [
+          {
+            "src": "/ai_cma_images/AiOptions.png",
+            "alt": "AI Generation Options sheet over a property listing, offering Property Insights, Seller CMA and Buyer CMA (both marked Beta)."
+          },
+          {
+            "src": "/ai_cma_images/PricingStrategy.png",
+            "alt": "Seller Pricing Strategies screen: an AI Recommendation of $460,000 with its reasoning, next to Below Market and Market Aligned options the agent can pick instead."
+          },
+          {
+            "src": "/ai_cma_images/SummaryResults.png",
+            "alt": "Seller CMA Summary: a recommended price of $460,000 with a $430K–$515K range, an Edit Price link, the price rationale and a map of the selected comps."
+          }
+        ],
+        "sections": [
+          {
+            "id": "problem",
+            "label": "The problem"
+          },
+          {
+            "id": "research",
+            "label": "Users & research"
+          },
+          {
+            "id": "process",
+            "label": "Process"
+          },
+          {
+            "id": "decisions",
+            "label": "Key decisions"
+          },
+          {
+            "id": "outcome",
+            "label": "Outcome"
+          },
+          {
+            "id": "reflection",
+            "label": "Reflection"
+          }
+        ]
+      }
     },
     {
       "slug": "propertyinsights",
@@ -48,9 +140,18 @@
         "<10s to insight"
       ],
       "tags": [
-        { "label": "AI", "tone": "ai" },
-        { "label": "Mobile", "tone": "mobile" },
-        { "label": "Shipped", "tone": "shipped" }
+        {
+          "label": "AI",
+          "tone": "ai"
+        },
+        {
+          "label": "Mobile",
+          "tone": "mobile"
+        },
+        {
+          "label": "Shipped",
+          "tone": "shipped"
+        }
       ],
       "href": "/propertyinsights",
       "images": [
@@ -62,7 +163,90 @@
           "src": "/property_insights_images/Output.png",
           "alt": "Generated AI summary of a listing in plain language, with Listen, Save, Copy and Share buttons along the bottom."
         }
-      ]
+      ],
+      "page": {
+        "title": "AI Property Insights case study | Tomas Ramirez",
+        "description": "How I designed AI Property Insights for RPR Mobile™: plain-language property summaries agents can use mid-conversation, with 58% month-over-month active-user growth.",
+        "h1": "AI Property Insights: clear answers, mid-conversation",
+        "lead": "Dense property data, turned into a plain-language summary an agent can use at the showing.",
+        "meta": [
+          {
+            "label": "Role",
+            "value": "Product Designer"
+          },
+          {
+            "label": "Team",
+            "value": "Product manager, UX researcher, engineers"
+          },
+          {
+            "label": "Timeline",
+            "value": "Jan–Mar 2025 · Shipped"
+          },
+          {
+            "label": "Platform",
+            "value": "RPR Mobile™"
+          }
+        ],
+        "methods": "User research, competitive analysis, prototyping, user testing",
+        "stats": [
+          {
+            "value": "58%",
+            "label": "month-over-month active-user growth since launch"
+          },
+          {
+            "value": "5.5%",
+            "label": "of RPR Mobile users use Property Insights"
+          },
+          {
+            "value": "<10s",
+            "label": "to a property insight, instead of scanning data"
+          },
+          {
+            "value": "2×",
+            "label": "faster responses during live showings"
+          }
+        ],
+        "hero": [
+          {
+            "src": "/property_insights_images/PropDetails.png",
+            "alt": "RPR Mobile property details for a listing in Indianapolis, with photos, list price, facts and an AI button."
+          },
+          {
+            "src": "/property_insights_images/Output.png",
+            "alt": "Generated AI summary of a listing in plain language, with Listen, Save, Copy and Share buttons along the bottom."
+          },
+          {
+            "src": "/property_insights_images/Audience.png",
+            "alt": "Choose Audience picker in AI Property Insights, with options such as Downsizing Sellers, First-Time Homebuyers and Investors."
+          }
+        ],
+        "sections": [
+          {
+            "id": "problem",
+            "label": "The problem"
+          },
+          {
+            "id": "research",
+            "label": "Users & research"
+          },
+          {
+            "id": "process",
+            "label": "Process"
+          },
+          {
+            "id": "decisions",
+            "label": "Key decisions"
+          },
+          {
+            "id": "outcome",
+            "label": "Outcome"
+          },
+          {
+            "id": "reflection",
+            "label": "Reflection"
+          }
+        ]
+      }
     },
     {
       "slug": "kiosk",
@@ -73,8 +257,14 @@
       "meta": ["User research", "Kiosk redesign"],
       "metrics": ["In-person research", "Bilingual UX", "Pitched to vendor"],
       "tags": [
-        { "label": "Research", "tone": "research" },
-        { "label": "Accessibility", "tone": "metric" }
+        {
+          "label": "Research",
+          "tone": "research"
+        },
+        {
+          "label": "Accessibility",
+          "tone": "metric"
+        }
       ],
       "href": null,
       "status": "Case study coming soon",

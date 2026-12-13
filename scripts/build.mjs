@@ -5,7 +5,9 @@
 // 3. Copy CSS (compiled by `npm run build:css` into .cache/), JS and the font
 //    under content-hashed names so they can be cached immutably.
 // 4. Render every src/pages/*.html with the shared data in src/data/*.json
-//    (plus `assets`, `page` and the build `year`).
+//    (plus `assets`, `page` and the build `year`). Pages whose name starts
+//    with "_" are drafts/fixtures (e.g. _case-study-example.html): they're
+//    only built with DRAFTS=1 (`DRAFTS=1 npm run dev`), never for Netlify.
 // 5. Write dist/_redirects from site.json (résumé link etc.).
 //
 // Run with `npm run build` (CSS first, then this script).
@@ -132,8 +134,18 @@ async function build() {
       lstripBlocks: true,
     },
   );
-  const pages = (await fs.readdir(path.join(src, "pages"))).filter((f) =>
-    f.endsWith(".html"),
+  // Case-study lookups for layouts/case-study.html.
+  const withPage = (items) => items.filter((s) => s.href);
+  env.addFilter("bySlug", (items, slug) => items.find((s) => s.slug === slug));
+  env.addFilter("nextStudy", (items, slug) => {
+    const list = withPage(items);
+    const i = list.findIndex((s) => s.slug === slug);
+    return list.length > 1 ? list[(i + 1) % list.length] : null;
+  });
+
+  const drafts = process.env.DRAFTS === "1";
+  const pages = (await fs.readdir(path.join(src, "pages"))).filter(
+    (f) => f.endsWith(".html") && (drafts || !f.startsWith("_")),
   );
   for (const page of pages) {
     const html = env.render(`pages/${page}`, {

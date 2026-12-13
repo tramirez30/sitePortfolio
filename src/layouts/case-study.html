@@ -1,0 +1,69 @@
+{% extends "layouts/base.html" %}
+{#
+  Case-study page template (PLAN.md §7).
+
+  A page sets `slug` and fills {% block study %} with its numbered sections:
+
+    {% extends "layouts/case-study.html" %}
+    {% from "components/case-study.html" import caseSection, … %}
+    {% set slug = "aicma" %}
+    {% block study %}
+      {% call caseSection("problem", "1", "The problem", "…") %}…{% endcall %}
+      …
+    {% endblock %}
+
+  Everything above and below the sections comes from the study's entry in
+  src/data/case-studies.json: title/description, kicker, H1, lead, tags,
+  meta (role, team, timeline, platform), methods, hero stats, hero phones,
+  the "On this page" list (page.sections) and the next study.
+#}
+{% from "components/chip.html" import chip %}
+{% from "components/stat-row.html" import statRow %}
+{% from "components/collage.html" import deviceCollage %}
+{% from "components/case-study.html" import caseMeta, onThisPage, nextCase %}
+{% from "components/icons.html" import icon %}
+{% set study = caseStudies.items | bySlug(slug) %}
+{% set next = caseStudies.items | nextStudy(slug) %}
+{% set title = study.page.title %}
+{% set description = study.page.description %}
+{% set current = "" %}
+
+{% block content %}
+<!-- Hero -->
+<section class="bg-hero overflow-hidden" aria-labelledby="case-title">
+  <div class="container-site pt-8 pb-section md:pt-12 lg:pb-section-md">
+    <a
+      href="/#work"
+      class="inline-flex items-center gap-2 rounded-btn text-small font-medium text-ink underline decoration-1 underline-offset-4 hover:decoration-2"
+      >{{ icon("arrow-right", "size-4 rotate-180") }}All work</a
+    >
+    <p class="mt-8 text-eyebrow text-accent-strong">
+      <span class="tabular-nums">{{ study.index }}</span> · {{ study.kicker }}
+    </p>
+    <h1 id="case-title" class="mt-3 max-w-4xl text-display-sm text-balance text-ink lg:text-display">
+      {{ study.page.h1 }}
+    </h1>
+    <p class="mt-5 max-w-measure text-lead-sm text-pretty text-body md:text-lead">{{ study.page.lead }}</p>
+    <ul class="mt-6 flex flex-wrap gap-2" aria-label="Tags">
+      {% for t in study.tags %}<li>{{ chip(t.label, t.tone) }}</li>{% endfor %}
+    </ul>
+
+    <div class="mt-10">{{ caseMeta(study.page.meta, study.page.methods) }}</div>
+    <div class="mt-10">{{ statRow(study.page.stats) }}</div>
+    {{ deviceCollage(study.page.hero, "mt-12 md:mt-16") }}
+  </div>
+</section>
+
+<!-- Body: "On this page" + numbered sections -->
+<div class="container-site pt-10 pb-section lg:pb-section-lg xl:grid xl:grid-cols-12 xl:gap-12">
+  <aside class="xl:col-span-3">{{ onThisPage(study.page.sections) }}</aside>
+  <div class="xl:col-span-9">
+    {% block study %}{% endblock %}
+  </div>
+</div>
+
+<!-- Next case study -->
+<div class="border-t border-line py-12 lg:py-16">
+  <div class="container-site">{{ nextCase(next) }}</div>
+</div>
+{% endblock %}
