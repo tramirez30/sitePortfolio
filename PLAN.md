@@ -1,10 +1,10 @@
 # PLAN: tomasramirez.me redesign (`redesign/rentspree-style`)
 
-> **Status: approved 2026‑12‑01. Build in progress on `redesign/rentspree-style` (local only, not pushed).** Production (`master`) is unchanged. Research lives in [`/research`](research/). Decisions log: §11.
+> **Status: approved 2026‑12‑01. Build in progress on `redesign/rentspree-style` (pushed to `origin`; no PR yet).** Production (`master`) is unchanged. Research lives in [`/research`](research/). Decisions log: §11.
 
 ## Progress
 
-_Last updated 2026‑12‑01._
+_Last updated 2026‑12‑13. Checked against `git log` / `git status` on `redesign/rentspree-style` @ `0136c50`._
 
 ### ✅ Completed
 
@@ -16,11 +16,11 @@ _Last updated 2026‑12‑01._
 
 ### 🔄 In progress
 
-Nothing is mid-change. The working tree is clean at `e0b76ec`.
+No phase is half-finished. The working tree is clean, there are no stashes, and Phase 2 hasn't started: the header still uses the Phase 1 port, which has `aria-controls` but no skip link, `inert` or focus trap. The branch was pushed to `origin/redesign/rentspree-style` on 2026‑12‑13 and has no PR yet.
 
 Open items carried forward:
 
-- **Before push (Phase 8):** the résumé PDF shows a phone number. Confirm it's OK to publish in a public repo, or supply a copy without it.
+- **Résumé phone number:** the PDF went up with the 2026‑12‑13 push, so it's now public on GitHub. Confirm that's fine, or supply a copy without the number. A removal would still leave it in the git history unless the history is rewritten.
 - **Before Phase 8:** run `gh auth login` (gh 2.106.0 is installed but not logged in).
 - **Content source for Phases 3 and 6:** the 2026 résumé supplies NortonLifeLock dates (Sep 2021 – Feb 2024), New American Funding dates (Aug 2019 – Sep 2021), design-system proof points (LifeLock Figma component library, a design system across 5 products at New American Funding) and a tool list. These will replace the `TODO` placeholders unless you object.
 - Known pre-existing issues that are fixed in later phases: 2 H1s on About (Phase 6), horizontal overflow on the case-study pages (Phase 5), missing favicon (Phase 7).
