@@ -1,212 +1,151 @@
-{% extends "layouts/base.html" %} {% from "components/icons.html" import icon %}
-{% set title = "Tomas Ramirez | Product Designer" %} {% set description = "Tomas
-Ramirez is a product designer building AI-powered, mobile-first experiences that
-cut workflows by 83% and drive adoption through research-led design." %} {% set
-current = "home" %} {% block content %}
-<div class="h-full">
+{% extends "layouts/base.html" %}
+{#
+  Homepage. All copy lives in src/data/site.json → home; case-study cards in
+  src/data/case-studies.json. Section order and rationale: PLAN.md §4.2.
+#}
+{% from "components/icons.html" import icon %}
+{% from "components/button.html" import button %}
+{% from "components/phone.html" import phone %}
+{% from "components/stat-row.html" import statRow %}
+{% from "components/case-feature.html" import caseFeature %}
+{% from "components/tabs.html" import tabs %}
+{% from "components/accordion.html" import accordion %}
+{% set title = site.home.title %}
+{% set description = site.home.description %}
+{% set current = "" %}
+{% set home = site.home %}
+{% set eyebrow = "text-eyebrow text-accent-strong" %}
+{% set h2 = "text-h2-sm text-ink md:text-h2" %}
+{% set intro = "mt-4 text-lead-sm text-body md:text-lead" %}
 
-  <!-- Hero Content     -->
-  <div class="mb-16 flex flex-col px-8 pt-16 md:pt-24">
-    <p class="pb-4 text-lg font-normal text-gray-500">
-      Hola! I’m Tomas Ramirez, a Product Designer.
-    </p>
-    <h1
-      class="text-left text-4xl leading-12 font-semibold tracking-tight text-gray-600 md:text-5xl md:leading-18"
+{% block content %}
+<!-- 1–2 · Promo strip + hero -->
+<section class="bg-hero overflow-hidden" aria-labelledby="hero-title">
+  <div class="container-site pt-10 pb-section text-center md:pt-14 lg:pt-16 lg:pb-section-lg">
+    <p
+      class="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-btn bg-page px-3 py-2 text-small text-body md:text-body-sm"
     >
-      I bridge the gap between complex business problems and intuitive product
-      experiences.
+      <span class="rounded-badge bg-accent-tint px-2 py-0.5 text-small font-bold text-accent-strong">{{ home.promo.badge }}</span>
+      <span>{{ home.promo.text }}</span>
+      <a
+        href="{{ home.promo.link.href }}"
+        class="inline-flex items-center gap-1 rounded-btn font-semibold text-ink underline decoration-1 underline-offset-4 hover:decoration-2"
+        >{{ home.promo.link.label }}{{ icon("arrow-right", "size-4") }}</a
+      >
+    </p>
+
+    <p class="mt-8 {{ eyebrow }}">{{ home.hero.eyebrow }}</p>
+    <h1 id="hero-title" class="mx-auto mt-4 max-w-4xl text-display-sm text-balance text-ink lg:text-display">
+      {{ home.hero.title }}
     </h1>
-    <p class="mt-4 text-left text-sm text-gray-500 md:text-base md:font-medium">
-      <span class="font-bold text-blue-500">
-        {{ icon("map-pin", "inline-block size-4 align-text-bottom") }} Realtor's
-        Resource Property
-      </span>
-      | Previously @ NortonLifeLock(Gen Digital), New American Funding
+    <p class="mx-auto mt-6 max-w-measure text-lead-sm text-pretty text-body md:text-lead">
+      {{ home.hero.lead }}
     </p>
-    <div
-      class="mt-8 mb-8 flex flex-col gap-4 text-center md:flex-row md:justify-center md:gap-8"
-    >
-      <a
-        href="{{ site.mailto }}"
-        class="rounded-md bg-blue-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 md:px-4 md:py-3"
-        >{{ icon("mail", "mr-2 inline-block size-4 align-text-bottom") }}Contact
-        Me</a
-      >
-      <a
-        href="#work"
-        class="px-3.5 py-2.5 text-sm/6 font-semibold text-gray-900 hover:text-blue-600"
-       
-        >View Projects <span aria-hidden="true">→</span></a
-      >
+
+    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6">
+      {{ button(home.hero.primary.label, home.hero.primary.href, icon="arrow-right", block=true) }}
+      {{ button(home.hero.secondary.label, home.hero.secondary.href, variant="text", icon="download") }}
     </div>
-    <div class="flex justify-center">
-      <a href="#work" class="mt-2 md:mt-8"
-        >{{ icon("circle-arrow-down", "size-9 animate-bounce text-blue-600")
-        }}</a
-      >
+
+    <ul class="mt-8 flex flex-col items-center justify-center gap-x-3 gap-y-1 sm:flex-row sm:flex-wrap text-small text-body md:text-body-sm" aria-label="Where I've worked">
+      {% for t in home.hero.trust %}
+      <li class="flex items-center gap-3">
+        {% if not loop.first %}<span class="hidden text-muted sm:inline" aria-hidden="true">·</span>{% endif %}
+        <span>{% if t.prefix %}{{ t.prefix }} {% endif %}<strong class="font-semibold text-ink">{{ t.name }}</strong></span>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <!-- Device collage: 3 phones on a mockup panel; 1 + 2 peeking under 768px -->
+    <div
+      class="mt-12 flex aspect-4/5 items-start justify-center gap-3 overflow-hidden rounded-mock border border-line bg-page pt-8 shadow-mock sm:aspect-4/3 md:mt-16 md:aspect-2/1 md:gap-8 md:pt-12"
+    >
+      {% set c = home.hero.collage %}
+      {{ phone(c[0], "w-2/5 shrink-0 mt-10 md:w-1/5 md:mt-16") }}
+      {{ phone(c[1], "w-1/2 shrink-0 md:w-1/4", priority=true) }}
+      {{ phone(c[2], "w-2/5 shrink-0 mt-10 md:w-1/5 md:mt-16") }}
     </div>
   </div>
+</section>
 
-  <!-- Work Section -->
-  <section class="min-h-full">
-    <div class="flex flex-col gap-8 pt-16 md:justify-center">
-      <h2 class="rounded-lg px-8 text-3xl font-medium" id="work">Work</h2>
+<!-- 3 · Stat row -->
+<section class="section-y border-t border-line" aria-label="Results">
+  <div class="container-site">
+    {{ statRow(home.stats.items, home.stats.source) }}
+  </div>
+</section>
 
-      <!-- Project #1 -->
-      <div class="w-full px-8">
-        <!-- Card -->
-        <div
-          class="flex h-full flex-col gap-8 rounded-lg border-1 border-gray-300/5 p-8 shadow-sm md:flex-row md:gap-16"
-        >
-          <img
-            src="/thumbnail_images/02_AICMA.png"
-            alt="ai-cma-project"
-            class="h-auto w-full rounded-lg object-contain md:w-1/2"
-          />
+<!-- 4 · Selected work 01–03 -->
+<section id="work" class="section-y bg-accent-tint" aria-labelledby="work-title">
+  <div class="container-site">
+    <div class="mx-auto max-w-measure text-center">
+      <h2 id="work-title" class="{{ h2 }}">{{ home.work.title }}</h2>
+      <p class="{{ intro }}">{{ home.work.intro }}</p>
+    </div>
+    <div class="mt-12 flex flex-col gap-20 lg:mt-16 lg:gap-24">
+      {% for study in caseStudies.items %}
+      {{ caseFeature(study, reverse=loop.index is even) }}
+      {% endfor %}
+    </div>
+  </div>
+</section>
 
-          <div class="flex flex-col content-center gap-4">
-            <h3 class="text-left text-2xl font-medium text-slate-600">
-              A.I Comparative Market Analysis (CMA)
-            </h3>
-            <ul class="text-md list-disc space-y-4 text-gray-500">
-              <li>
-                <span class="font-semibold">Owned end-to-end design</span>
-                of a mobile-first AI CMA workflow, cutting pricing analysis time
-                by <span class="font-semibold">83% </span> (6+ hours → ~1 hour).
-              </li>
-              <li>
-                <span class="font-semibold"
-                  >Scaled adoption across a large user base</span
-                >, with
-                <span class="font-semibold"
-                  >10,000+ reports generated in the first month</span
-                >
-                and
-                <span class="font-semibold">~7% mobile user adoption</span>.
-              </li>
-              <li>
-                <span class="font-semibold"
-                  >Operationalized AI with human-in-the-loop control</span
-                >, enabling faster, more confident pricing decisions without
-                removing agent judgment.
-              </li>
-            </ul>
-            <a
-              href="/aicma"
-              class="text-sm/6 font-semibold text-blue-600 hover:text-blue-700"
-              >Read More <span aria-hidden="true">→</span></a
-            >
-          </div>
+<!-- 5 · Skills tabs -->
+<section class="section-y" aria-labelledby="skills-title">
+  <div class="container-site">
+    <h2 id="skills-title" class="mx-auto max-w-measure text-center {{ h2 }}">{{ home.skills.title }}</h2>
+    <div class="mt-10 lg:mt-12">
+      {{ tabs(home.skills.tabs, label="Skills") }}
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Audience split -->
+<section class="section-y bg-accent-tint" aria-labelledby="audience-title">
+  <div class="container-site">
+    <h2 id="audience-title" class="mx-auto max-w-measure text-center {{ h2 }}">{{ home.audience.title }}</h2>
+    <div class="mt-10 grid gap-4 md:grid-cols-2 md:gap-6 lg:mt-12">
+      {% for card in home.audience.cards %}
+      <div class="flex flex-col items-start rounded-card bg-page p-card lg:p-card-lg" data-reveal>
+        <p class="{{ eyebrow }}">{{ card.kicker }}</p>
+        <h3 class="mt-2 text-h4-sm text-ink lg:text-h4">{{ card.title }}</h3>
+        <p class="mt-3 flex-1 text-body-sm text-body md:text-body">{{ card.body }}</p>
+        <div class="mt-6">
+          {{ button(card.cta.label, card.cta.href, variant="secondary", icon=card.cta.icon) }}
         </div>
       </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
 
-      <!-- Project #2 -->
-      <div class="w-full px-8">
-        <!-- Card -->
-        <div
-          class="flex h-full flex-col gap-8 rounded-lg border-1 border-gray-300/5 p-8 shadow-sm md:flex-row md:gap-16"
-        >
-          <img
-            src="/thumbnail_images/01_Property%20Insights.png"
-            alt="property-insights-project"
-            class="h-auto w-full rounded-lg object-contain md:w-1/2"
-          />
+<!-- 7 · Principles -->
+<section class="section-y" aria-labelledby="principles-title">
+  <div class="container-site">
+    <h2 id="principles-title" class="mx-auto max-w-measure text-center {{ h2 }}">{{ home.principles.title }}</h2>
+    <ul class="mt-10 grid gap-4 lg:mt-12 lg:grid-cols-3 lg:gap-6">
+      {% for p in home.principles.items %}
+      <li class="rounded-card bg-card p-card lg:p-card-lg" data-reveal>
+        <span class="inline-flex size-12 items-center justify-center rounded-btn bg-accent-tint text-accent-strong">
+          {{ icon(p.icon, "size-6") }}
+        </span>
+        <h3 class="mt-5 text-h4-sm text-ink">{{ p.title }}</h3>
+        <p class="mt-2 text-body-sm text-body">{{ p.body }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
 
-          <div class="flex flex-col gap-4">
-            <h3 class="text-left text-2xl font-medium text-slate-600">
-              A.I Property Insights
-            </h3>
-            <ul class="text-md list-disc space-y-4 text-gray-500">
-              <li>
-                <span class="font-semibold"
-                  >Led design of an AI-driven property insights feature</span
-                >, transforming dense listing data into
-                <span class="font-semibold"
-                  >instant, decision-ready summaries</span
-                >.
-              </li>
-              <li>
-                <span class="font-semibold"
-                  >Drove strong post-launch growth</span
-                >, achieving
-                <span class="font-semibold"
-                  >58% month-over-month active user growth</span
-                >
-                and
-                <span class="font-semibold">~5.5% mobile adoption</span>.
-              </li>
-              <li>
-                <span class="font-semibold">Optimized for real-time usage</span
-                >, enabling agents to respond
-                <span class="font-semibold">2× faster</span> during live,
-                client-facing conversations.
-              </li>
-            </ul>
-            <a
-              href="/propertyinsights"
-              class="text-sm/6 font-semibold text-blue-600 hover:text-blue-700"
-              >Read More <span aria-hidden="true">→</span></a
-            >
-          </div>
-        </div>
-      </div>
-
-      <!-- Project #3 -->
-      <div class="mb-16 w-full px-8">
-        <!-- Card -->
-        <div
-          class="flex h-full flex-col gap-8 rounded-lg border-1 border-gray-300/5 p-8 shadow-sm md:flex-row md:gap-16"
-        >
-          <img
-            src="/thumbnail_images/03_POSkiosk.jpg"
-            alt="Point of Sale Kiosk"
-            class="h-auto w-full object-contain md:w-1/2"
-          />
-
-          <div class="flex flex-col gap-4">
-            <h3 class="text-left text-2xl font-medium text-slate-600">
-              Self-Checkout POS Kiosk
-            </h3>
-            <ul class="text-md list-disc space-y-4 text-gray-500">
-              <li>
-                <span class="font-semibold"
-                  >Led in-context user research with Spanish-speaking
-                  shoppers</span
-                >, conducting in-person interviews and usability observations to
-                uncover trust, language, and intimidation barriers with
-                self-checkout technology.
-              </li>
-              <li>
-                <span class="font-semibold"
-                  >Redesigned the kiosk experience with accessibility and
-                  cultural context in mind</span
-                >, simplifying flows, improving Spanish language clarity, and
-                reducing cognitive load for first-time users.
-              </li>
-              <li>
-                <span class="font-semibold"
-                  >Influenced platform-level change without direct
-                  ownership</span
-                >, pitching a research-backed redesign to the POS software
-                vendor used across the grocery chain.
-              </li>
-              <li>
-                <span class="font-semibold"
-                  >Translated qualitative insights into scalable design
-                  recommendations</span
-                >, enabling the vendor to improve self-checkout usability for
-                similar bilingual and underserved user populations.
-              </li>
-            </ul>
-            <p
-              class="disabled text-sm/6 font-semibold text-gray-600 hover:text-gray-700"
-            >
-              Coming Soon...
-            </p>
-          </div>
-        </div>
+<!-- 8 · FAQ -->
+<section class="section-y border-t border-line" aria-labelledby="faq-title">
+  <div class="container-site">
+    <div class="mx-auto max-w-measure">
+      <h2 id="faq-title" class="text-center {{ h2 }}">{{ home.faq.title }}</h2>
+      <div class="mt-10 lg:mt-12">
+        {{ accordion(home.faq.items, id="faq") }}
       </div>
     </div>
-  </section>
-</div>
+  </div>
+</section>
 {% endblock %}

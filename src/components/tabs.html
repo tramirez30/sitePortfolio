@@ -1,0 +1,62 @@
+{#
+  Skills tabs (WAI-ARIA APG Tabs, automatic activation).
+
+  The markup is the no-JS version: the tab row is `hidden` and every panel
+  renders, stacked, with its own H3. js/main.js then shows the tab row, adds
+  role=tablist/tab/tabpanel, aria-selected, aria-controls and roving
+  tabindex, hides the inactive panels, and handles Left/Right/Home/End.
+
+  {% from "components/tabs.html" import tabs %}
+  {{ tabs(home.skills.tabs, label="Skills") }}
+  tabs: [{ id, label, icon, title, body, stat{value,label}, link{label,href}|null }]
+#}
+{% from "components/icons.html" import icon %}
+{% from "components/button.html" import button %}
+{% macro tabs(items, label) %}
+<div data-tabs>
+  <div class="fade-x -mx-gutter overflow-x-auto px-gutter md:mx-0 md:px-0">
+    <div
+      class="flex w-max snap-x gap-2 pb-1 md:w-auto md:flex-wrap md:justify-center"
+      aria-label="{{ label }}"
+      data-tablist
+      hidden
+    >
+      {% for t in items %}
+      <button
+        type="button"
+        id="tab-{{ t.id }}"
+        class="inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-line-strong bg-page px-4 py-2 text-nav text-ink transition-colors duration-(--duration-fast) ease-out hover:bg-card aria-selected:border-dark aria-selected:bg-dark aria-selected:text-white"
+        data-tab="{{ t.id }}"
+      >
+        {{ icon(t.icon, "size-5") }}{{ t.label }}
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="mt-10 flex flex-col gap-12 lg:mt-12">
+    {% for t in items %}
+    <div
+      id="panel-{{ t.id }}"
+      class="grid items-center gap-8 rounded-card bg-card p-card md:grid-cols-5 lg:gap-16 lg:p-card-lg"
+      data-tabpanel="{{ t.id }}"
+    >
+      <div class="md:col-span-3">
+        <p class="text-eyebrow text-accent-strong">{{ t.label }}</p>
+        <h3 class="mt-2 text-h4-sm text-ink lg:text-h4">{{ t.title }}</h3>
+        <p class="mt-4 text-body-sm text-body md:text-body">{{ t.body }}</p>
+        {% if t.link %}
+        <div class="mt-6">
+          {{ button(t.link.label, t.link.href, variant="text", icon="arrow-right") }}
+        </div>
+        {% endif %}
+      </div>
+      <div class="rounded-card bg-page p-card md:col-span-2 lg:p-card-lg">
+        <p class="text-stat-sm text-accent-strong tabular-nums lg:text-stat">{{ t.stat.value }}</p>
+        <p class="mt-3 text-small text-body md:text-body-sm">{{ t.stat.label }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endmacro %}

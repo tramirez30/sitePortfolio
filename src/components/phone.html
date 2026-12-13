@@ -1,0 +1,18 @@
+{#
+  One phone render, cropped to the device (see .phone-crop in input.css).
+  {% from "components/phone.html" import phone %}
+  {{ phone(image, class="w-1/2", priority=false) }}
+  image: { src, alt } · priority: true for above-the-fold (eager + high fetch priority)
+#}
+{% macro phone(image, class = "", priority = false) %}
+<div class="phone-crop {{ class }}">
+  <img
+    src="{{ image.src }}"
+    alt="{{ image.alt }}"
+    width="1920"
+    height="1440"
+    decoding="async"
+    {% if priority %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+  />
+</div>
+{% endmacro %}

@@ -82,5 +82,227 @@
       "to": "/",
       "status": 301
     }
-  ]
+  ],
+  "home": {
+    "_comment": "Homepage copy (src/pages/index.html). Case-study cards live in case-studies.json.",
+    "title": "Tomas Ramirez | Product Designer",
+    "description": "Tomas Ramirez is a Senior Product Designer in Los Angeles who designs mobile-first AI products. AI CMA at RPR cut pricing analysis from 6+ hours to about 1.",
+    "promo": {
+      "badge": "New",
+      "text": "AI CMA is live in RPR Mobile™.",
+      "link": {
+        "label": "See how it was designed",
+        "href": "/aicma"
+      }
+    },
+    "hero": {
+      "eyebrow": "Senior Product Designer · Los Angeles",
+      "title": "I turn complex business problems into intuitive, AI‑powered products.",
+      "lead": "I design mobile-first AI tools for real estate, fintech and security. At Realtors Property Resource® (RPR), that meant taking agents’ pricing analysis from 6+ hours to about one, with the agent in control at every step.",
+      "primary": {
+        "label": "View work",
+        "href": "#work"
+      },
+      "secondary": {
+        "label": "Download résumé",
+        "href": "/resume"
+      },
+      "trust": [
+        {
+          "prefix": "Currently at",
+          "name": "RPR"
+        },
+        {
+          "prefix": "Previously",
+          "name": "Gen Digital (NortonLifeLock)"
+        },
+        {
+          "prefix": "",
+          "name": "New American Funding"
+        }
+      ],
+      "collage": [
+        {
+          "src": "/ai_cma_images/PropDetails.png",
+          "alt": "RPR Mobile property details for a single-family listing, with photos, list price, facts and an AI button."
+        },
+        {
+          "src": "/ai_cma_images/PricingStrategy.png",
+          "alt": "Seller Pricing Strategies screen in AI CMA: an AI Recommendation of $460,000 with its reasoning, next to Below Market and Market Aligned options the agent can pick instead."
+        },
+        {
+          "src": "/ai_cma_images/AiSummary.png",
+          "alt": "AI Summary screen of a seller CMA, explaining the suggested list price, recent sales and buyer psychology in plain language."
+        }
+      ]
+    },
+    "stats": {
+      "items": [
+        {
+          "value": "83%",
+          "label": "faster pricing analysis (6+ hrs → ~1 hr)"
+        },
+        {
+          "value": "10K+",
+          "label": "AI CMA reports in the first month"
+        },
+        {
+          "value": "58%",
+          "label": "month-over-month active-user growth"
+        },
+        {
+          "value": "2×",
+          "label": "faster agent responses with clients"
+        }
+      ],
+      "source": "AI CMA and AI Property Insights, RPR Mobile™, 2025. Product analytics."
+    },
+    "work": {
+      "title": "Selected work",
+      "intro": "Three products where the hard part wasn’t the UI. It was deciding what the person should stay in charge of."
+    },
+    "skills": {
+      "title": "The parts of product design I’m hired for",
+      "tabs": [
+        {
+          "id": "ai",
+          "label": "AI/ML UX",
+          "icon": "sparkle",
+          "title": "AI drafts. People decide.",
+          "body": "In AI CMA, agents see why each comp was picked (similarity scores and a legend), can add or remove comps, and can edit the recommended price before anything reaches a client.",
+          "stat": {
+            "value": "83%",
+            "label": "less time on pricing analysis, with the agent making the final call"
+          },
+          "link": {
+            "label": "Read the AI CMA case study",
+            "href": "/aicma"
+          }
+        },
+        {
+          "id": "mobile",
+          "label": "Mobile",
+          "icon": "phone",
+          "title": "A full workflow on a phone",
+          "body": "I brought the whole CMA workflow to RPR Mobile™ for agents in the field. It became a Top‑3 mobile report and surpassed the legacy CMA on mobile.",
+          "stat": {
+            "value": "Top 3",
+            "label": "mobile report in RPR Mobile™"
+          },
+          "link": {
+            "label": "See the AI CMA outcome",
+            "href": "/aicma"
+          }
+        },
+        {
+          "id": "research",
+          "label": "Research",
+          "icon": "users",
+          "title": "Tested with the people who’ll use it",
+          "body": "10+ usability sessions with REALTORS® and industry professionals shaped AI CMA. For the kiosk, I ran in-person interviews and usability observations with Spanish-speaking shoppers.",
+          "stat": {
+            "value": "10+",
+            "label": "usability sessions with REALTORS® for AI CMA"
+          },
+          "link": {
+            "label": "Read the AI CMA case study",
+            "href": "/aicma"
+          }
+        },
+        {
+          "id": "systems",
+          "label": "Design Systems",
+          "icon": "layers",
+          "title": "Systems that make teams faster",
+          "body": "At NortonLifeLock I designed and documented a multi-platform mobile component library in Figma for LifeLock, cutting hand-off time by 30% across engineering, product and design. At New American Funding I built a design system library that unified 5 products and saved over 10 hours of development per project.",
+          "stat": {
+            "value": "5",
+            "label": "products unified by one design system at New American Funding"
+          },
+          "link": {
+            "label": "Download résumé",
+            "href": "/resume"
+          }
+        },
+        {
+          "id": "a11y",
+          "label": "Accessibility",
+          "icon": "accessibility",
+          "title": "Clear for first-time users",
+          "body": "The kiosk redesign simplified flows, clarified Spanish copy and cut cognitive load for first-time users. This site is built to meet WCAG 2.2 AA.",
+          "stat": {
+            "value": "AA",
+            "label": "WCAG 2.2 target for this site"
+          },
+          "link": null
+        }
+      ]
+    },
+    "audience": {
+      "title": "Two ways to read this portfolio",
+      "cards": [
+        {
+          "kicker": "For hiring managers",
+          "title": "The short version",
+          "body": "Scope, outcomes and where I’ve shipped, on one page.",
+          "cta": {
+            "label": "Download résumé",
+            "href": "/resume",
+            "icon": "download"
+          }
+        },
+        {
+          "kicker": "For design leads",
+          "title": "The long version",
+          "body": "Research, tradeoffs and the decisions behind the screens.",
+          "cta": {
+            "label": "Read the AI CMA case study",
+            "href": "/aicma",
+            "icon": "arrow-right"
+          }
+        }
+      ]
+    },
+    "principles": {
+      "title": "How I work",
+      "items": [
+        {
+          "icon": "sparkle",
+          "title": "Human-in-the-loop AI",
+          "body": "AI should do the busywork, not make the call. I design AI outputs people can see into, edit and own."
+        },
+        {
+          "icon": "phone",
+          "title": "Mobile-first by default",
+          "body": "Agents work in driveways, not at desks. I design the hardest workflow for the smallest screen first."
+        },
+        {
+          "icon": "users",
+          "title": "Research with real users",
+          "body": "From REALTORS® in usability sessions to shoppers at a grocery checkout, I test with the people who’ll actually use it."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Working with me",
+      "items": [
+        {
+          "q": "Are you available?",
+          "a": "I’m open to contract and freelance opportunities. If you’re working on something cool, let’s chat."
+        },
+        {
+          "q": "Where are you based?",
+          "a": "Los Angeles, and I work remote too."
+        },
+        {
+          "q": "What tools do you use?",
+          "a": "Figma for design, prototyping and component libraries; Maze and SurveyMonkey for testing and surveys; GA4 for analytics; and HTML, CSS and JavaScript when a prototype needs to be real. I also work with AI tools like Claude, ChatGPT, Gemini and Cursor. Methods: user research, competitive analysis, prototyping and user testing."
+        },
+        {
+          "q": "How do you work with PMs and engineers?",
+          "a": "From discovery on. We align AI capabilities, technical constraints and business priorities before pixels, then prototype, test and iterate together through launch."
+        }
+      ]
+    }
+  }
 }

@@ -1,0 +1,42 @@
+{#
+  FAQ accordion (WAI-ARIA APG Accordion). Each question is an <h3><button>
+  with aria-expanded / aria-controls; each answer is a role=region.
+
+  The markup is the no-JS version: every answer is open (aria-expanded=true).
+  js/main.js collapses them on load and toggles on click (Enter/Space come
+  free with <button>). css/nojs.css hides the +/x icon when JS is off.
+
+  {% from "components/accordion.html" import accordion %}
+  {{ accordion(home.faq.items, id="faq") }}
+#}
+{% from "components/icons.html" import icon %}
+{% macro accordion(items, id) %}
+<div class="border-t border-line" data-accordion>
+  {% for item in items %}
+  <div class="border-b border-line">
+    <h3>
+      <button
+        type="button"
+        id="{{ id }}-{{ loop.index }}-q"
+        class="flex w-full items-center justify-between gap-6 py-4 text-left text-lead-sm font-semibold text-ink md:py-5"
+        aria-expanded="true"
+        aria-controls="{{ id }}-{{ loop.index }}-a"
+        data-accordion-trigger
+      >
+        <span>{{ item.q }}</span>
+        {{ icon("plus", "size-6 shrink-0 text-accent") }}
+      </button>
+    </h3>
+    <div
+      id="{{ id }}-{{ loop.index }}-a"
+      role="region"
+      aria-labelledby="{{ id }}-{{ loop.index }}-q"
+      class="pb-5 md:pb-6"
+      data-accordion-panel
+    >
+      <p class="max-w-prose text-body-sm text-body md:text-body">{{ item.a }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}

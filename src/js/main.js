@@ -78,3 +78,106 @@
     if (e.matches) close({ returnFocus: false });
   });
 })();
+
+// ---------- Tabs (components/tabs.html), WAI-ARIA APG, automatic activation ----------
+//
+// The markup is the no-JS version (all panels visible, tab row hidden). Here we
+// add the roles, show the tab row and keep one panel visible at a time.
+document.querySelectorAll("[data-tabs]").forEach((root) => {
+  const list = root.querySelector("[data-tablist]");
+  const tabs = [...root.querySelectorAll("[data-tab]")];
+  const panels = tabs.map((t) =>
+    document.getElementById(`panel-${t.dataset.tab}`),
+  );
+  if (!list || !tabs.length) return;
+
+  list.setAttribute("role", "tablist");
+  list.hidden = false;
+  tabs.forEach((tab, i) => {
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panels[i].id);
+    panels[i].setAttribute("role", "tabpanel");
+    panels[i].setAttribute("aria-labelledby", tab.id);
+    panels[i].tabIndex = 0;
+  });
+
+  function select(index, focus) {
+    tabs.forEach((tab, i) => {
+      const on = i === index;
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
+      panels[i].hidden = !on;
+    });
+    if (focus) {
+      tabs[index].focus();
+      tabs[index].scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(i, false));
+    tab.addEventListener("keydown", (e) => {
+      const last = tabs.length - 1;
+      const next = {
+        ArrowRight: i === last ? 0 : i + 1,
+        ArrowLeft: i === 0 ? last : i - 1,
+        Home: 0,
+        End: last,
+      }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      select(next, true);
+    });
+  });
+
+  select(0, false);
+});
+
+// ---------- Accordion (components/accordion.html), WAI-ARIA APG ----------
+//
+// Answers are open in the markup (no-JS). Collapse them, then toggle on click;
+// <button> already handles Enter and Space.
+document.querySelectorAll("[data-accordion-trigger]").forEach((button) => {
+  const panel = document.getElementById(button.getAttribute("aria-controls"));
+  if (!panel) return;
+  const set = (open) => {
+    button.setAttribute("aria-expanded", String(open));
+    panel.hidden = !open;
+  };
+  set(false);
+  button.addEventListener("click", () =>
+    set(button.getAttribute("aria-expanded") !== "true"),
+  );
+});
+
+// ---------- Scroll reveals ----------
+//
+// Content is visible by default. Only when motion is allowed, elements that
+// start below the fold fade up once as they enter the viewport.
+(() => {
+  const items = document.querySelectorAll("[data-reveal]");
+  if (
+    !items.length ||
+    !("IntersectionObserver" in window) ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+    return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.dataset.reveal = "shown";
+        observer.unobserve(entry.target);
+      });
+    },
+    { rootMargin: "0px 0px -10% 0px" },
+  );
+
+  items.forEach((el) => {
+    if (el.getBoundingClientRect().top > window.innerHeight) {
+      el.dataset.reveal = "hidden";
+      observer.observe(el);
+    }
+  });
+})();

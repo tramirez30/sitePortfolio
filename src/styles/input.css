@@ -14,6 +14,54 @@
 @source "../components";
 @source "../js";
 
+/* ---------- Layout utilities (PLAN §3.4) ---------- */
+
+/* Centered page container: 1200px max, 20 / 32 / 40px gutters. */
+@utility container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-site);
+  padding-inline: var(--spacing-gutter);
+
+  @media (width >= 48rem) {
+    padding-inline: var(--spacing-gutter-md);
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: var(--spacing-gutter-lg);
+  }
+}
+
+/* Section padding: 64 / 72 / 96px top and bottom. */
+@utility section-y {
+  padding-block: var(--spacing-section);
+
+  @media (width >= 48rem) {
+    padding-block: var(--spacing-section-md);
+  }
+
+  @media (width >= 64rem) {
+    padding-block: var(--spacing-section-lg);
+  }
+}
+
+/* Hero: accent at 10% fading to the page by 28% (PLAN §3.1, decision 2). */
+@utility bg-hero {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--color-accent) 10%, transparent),
+    transparent 28%
+  );
+}
+
+/* Fade the right edge of a horizontally scrolling row (skills tabs, mobile). */
+@utility fade-x {
+  mask-image: linear-gradient(to right, black calc(100% - 3rem), transparent);
+
+  @media (width >= 48rem) {
+    mask-image: none;
+  }
+}
+
 @layer base {
   html {
     scroll-padding-top: calc(var(--spacing-nav) + 1rem);
@@ -62,6 +110,70 @@
 
 @media (prefers-reduced-motion: reduce) {
   [data-menu][data-open] {
+    transition: none;
+  }
+}
+
+/*
+ * Phone renders (components/phone.html). Every source PNG is a 1920x1440
+ * transparent canvas with the phone at x 683, y 155, 554x1130 px. Until the
+ * Phase 7 image pipeline trims them, this crops to the phone with CSS.
+ */
+.phone-crop {
+  position: relative;
+  aspect-ratio: 554 / 1130;
+  overflow: hidden;
+}
+
+.phone-crop > img {
+  position: absolute;
+  max-width: none;
+  width: 346.57%; /* 1920 / 554 */
+  left: -123.29%; /* 683 / 554 */
+  top: -13.72%; /* 155 / 1130 of the box height */
+  height: auto;
+}
+
+/* Tabs and accordion: panels fade in when shown (main.js toggles `hidden`). */
+[data-tabpanel],
+[data-accordion-panel] {
+  transition: opacity var(--duration-base) var(--ease-brand);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+/* Accordion icon: + rotates to x when open. */
+[data-accordion-trigger] svg {
+  transition: rotate var(--duration-base) var(--ease-brand);
+}
+
+[data-accordion-trigger][aria-expanded="true"] svg {
+  rotate: 45deg;
+}
+
+/*
+ * Scroll reveals. Content is visible by default; main.js marks elements that
+ * start below the fold as data-reveal="hidden" (only when motion is allowed)
+ * and flips them to "shown" once, as they enter the viewport.
+ */
+[data-reveal] {
+  transition:
+    opacity var(--duration-reveal) var(--ease-brand),
+    translate var(--duration-reveal) var(--ease-brand);
+}
+
+[data-reveal="hidden"] {
+  opacity: 0;
+  translate: 0 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tabpanel],
+  [data-accordion-panel],
+  [data-accordion-trigger] svg,
+  [data-reveal] {
     transition: none;
   }
 }

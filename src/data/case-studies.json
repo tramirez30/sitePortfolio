@@ -1,0 +1,89 @@
+{
+  "_comment": "Edit case-study card content here. Order = homepage order. `images` are phone renders (1920x1440 canvas, phone cropped by CSS until the Phase 7 image pipeline); `cover` is a full-bleed image. `href: null` means no page yet (shows `status` instead of a link).",
+  "items": [
+    {
+      "slug": "aicma",
+      "index": "01",
+      "kicker": "AI Comparative Market Analysis",
+      "title": "Pricing analysis in an hour, not six",
+      "summary": "Pricing a home meant stitching comps together across screens. I designed a mobile-first AI CMA that does the heavy analysis and leaves the final price to the agent.",
+      "meta": [
+        "Product Designer",
+        "Apr–Sep 2025",
+        "Beta Nov 2025",
+        "RPR Mobile™"
+      ],
+      "metrics": [
+        "83% faster",
+        "10K+ reports, month one",
+        "~7% mobile adoption"
+      ],
+      "tags": [
+        { "label": "AI", "tone": "ai" },
+        { "label": "Mobile", "tone": "mobile" },
+        { "label": "Beta", "tone": "beta" }
+      ],
+      "href": "/aicma",
+      "images": [
+        {
+          "src": "/ai_cma_images/SearchResults.png",
+          "alt": "Edit Comps screen in Seller AI CMA: the subject property at the top, then comparable listings, each with a checkbox and an AI similarity score such as 93."
+        },
+        {
+          "src": "/ai_cma_images/SimilarityScoring.png",
+          "alt": "Adjust Similarity Scoring screen: the agent drags six features (proximity, living area, bedrooms, bathrooms, lot size, year built) into their own order of importance."
+        }
+      ]
+    },
+    {
+      "slug": "propertyinsights",
+      "index": "02",
+      "kicker": "AI Property Insights",
+      "title": "Clear answers when a client asks, “What should I know?”",
+      "summary": "Listing data was dense and scattered. AI Property Insights turns it into a plain-language summary agents can use mid-conversation, right at the showing.",
+      "meta": ["Product Designer", "Jan–Mar 2025", "Shipped", "RPR Mobile™"],
+      "metrics": [
+        "+58% MoM active users",
+        "2× faster responses",
+        "<10s to insight"
+      ],
+      "tags": [
+        { "label": "AI", "tone": "ai" },
+        { "label": "Mobile", "tone": "mobile" },
+        { "label": "Shipped", "tone": "shipped" }
+      ],
+      "href": "/propertyinsights",
+      "images": [
+        {
+          "src": "/property_insights_images/Tone.png",
+          "alt": "AI Property Insights setup: the agent chooses a tone (Conversational, Engaging, Friendly/Casual) and an audience before generating a summary."
+        },
+        {
+          "src": "/property_insights_images/Output.png",
+          "alt": "Generated AI summary of a listing in plain language, with Listen, Save, Copy and Share buttons along the bottom."
+        }
+      ]
+    },
+    {
+      "slug": "kiosk",
+      "index": "03",
+      "kicker": "Self-checkout kiosk",
+      "title": "Self-checkout that doesn’t intimidate",
+      "summary": "Spanish-speaking shoppers were avoiding self-checkout. I interviewed and observed them in store, found where trust and language broke down, and pitched a redesign to the POS vendor.",
+      "meta": ["User research", "Kiosk redesign"],
+      "metrics": ["In-person research", "Bilingual UX", "Pitched to vendor"],
+      "tags": [
+        { "label": "Research", "tone": "research" },
+        { "label": "Accessibility", "tone": "metric" }
+      ],
+      "href": null,
+      "status": "Case study coming soon",
+      "cover": {
+        "src": "/thumbnail_images/03_POSkiosk.jpg",
+        "alt": "3D render of the self-checkout kiosk: a touchscreen showing a Checkout screen with an order list on the left and a grid of food items on the right, on a stand with a receipt printer.",
+        "width": 1350,
+        "height": 1080
+      }
+    }
+  ]
+}

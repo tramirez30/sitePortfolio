@@ -29,3 +29,8 @@
     display: none;
   }
 }
+
+/* FAQ: answers render expanded and the buttons can't toggle, so hide the icon. */
+[data-accordion-trigger] svg {
+  display: none;
+}

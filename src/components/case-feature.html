@@ -1,0 +1,85 @@
+{#
+  Numbered case-study block (homepage "Selected work"). Text on one side, a
+  floating mockup panel on the other; `reverse` puts the media on the left at
+  >= 1024px. When the study has a page, the title link stretches over the whole
+  block (::after), so the block is one click target and one tab stop.
+  {% from "components/case-feature.html" import caseFeature %}
+  {{ caseFeature(study, reverse=loop.index is even) }}
+#}
+{% from "components/chip.html" import chip %}
+{% from "components/phone.html" import phone %}
+{% from "components/icons.html" import icon %}
+{% macro caseFeature(study, reverse = false) %}
+<article
+  class="group relative grid items-center gap-10 lg:grid-cols-2 lg:gap-20"
+  aria-labelledby="case-{{ study.slug }}"
+  data-reveal
+>
+  <div class="{{ 'lg:order-2' if reverse }}">
+    <p class="text-eyebrow text-accent-strong">
+      <span class="tabular-nums">{{ study.index }}</span> · {{ study.kicker }}
+    </p>
+    <h3 id="case-{{ study.slug }}" class="mt-3 text-h3-sm text-ink lg:text-h3">
+      {% if study.href %}
+      <a
+        href="{{ study.href }}"
+        class="rounded-btn after:absolute after:inset-0 after:z-10 after:rounded-card"
+        >{{ study.title }}</a
+      >
+      {% else %}{{ study.title }}{% endif %}
+    </h3>
+    <p class="mt-4 max-w-prose text-body-sm text-body md:text-body">{{ study.summary }}</p>
+
+    <p class="mt-4 text-small text-muted">
+      {% for item in study.meta %}{{ item }}{% if not loop.last %}<span aria-hidden="true"> · </span>{% endif %}{% endfor %}
+    </p>
+
+    <ul class="mt-6 flex flex-wrap gap-2" aria-label="Results">
+      {% for m in study.metrics %}
+      <li>{{ chip(m, "metric") }}</li>
+      {% endfor %}
+    </ul>
+    <ul class="mt-3 flex flex-wrap gap-2" aria-label="Tags">
+      {% for t in study.tags %}
+      <li>{{ chip(t.label, t.tone) }}</li>
+      {% endfor %}
+    </ul>
+
+    {% if study.href %}
+    <p
+      class="mt-8 inline-flex items-center gap-2 text-button text-accent-strong underline decoration-1 underline-offset-4 group-hover:decoration-2"
+      aria-hidden="true"
+    >
+      Read case study
+      {{ icon("arrow-right", "size-4 transition-transform duration-(--duration-fast) ease-out group-hover:translate-x-0.5 motion-reduce:transform-none") }}
+    </p>
+    {% else %}
+    <p class="mt-8 inline-flex items-center rounded-badge bg-card px-3 py-1.5 text-small font-medium text-body">
+      {{ study.status }}
+    </p>
+    {% endif %}
+  </div>
+
+  <div class="{{ 'lg:order-1' if reverse }}">
+    {% if study.images %}
+    <div
+      class="flex aspect-5/4 items-start justify-center gap-4 overflow-hidden rounded-mock border border-line bg-page px-6 pt-8 shadow-mock sm:gap-6 sm:pt-10"
+    >
+      {% for img in study.images %}
+      {{ phone(img, "w-2/5 shrink-0" + (" mt-8 sm:mt-12" if loop.index is even else "")) }}
+      {% endfor %}
+    </div>
+    {% elif study.cover %}
+    <img
+      src="{{ study.cover.src }}"
+      alt="{{ study.cover.alt }}"
+      width="{{ study.cover.width }}"
+      height="{{ study.cover.height }}"
+      loading="lazy"
+      decoding="async"
+      class="aspect-5/4 w-full rounded-mock border border-line object-cover shadow-mock"
+    />
+    {% endif %}
+  </div>
+</article>
+{% endmacro %}
