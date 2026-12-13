@@ -1,0 +1,27 @@
+{#
+  Closing contact band (copy in site.json → contact). The layout renders it on
+  every page; set `contactBand = false` in a page to leave it out.
+#}
+{% from "components/button.html" import button %}
+<section
+  class="bg-accent-tint py-section md:py-section-md lg:py-section-lg"
+  aria-labelledby="contact-title"
+>
+  <div class="mx-auto w-full max-w-site px-gutter md:px-gutter-md lg:px-gutter-lg">
+    <div
+      class="mx-auto max-w-measure rounded-card bg-page p-card text-center lg:p-card-lg"
+    >
+      <h2 id="contact-title" class="text-h2-sm text-ink md:text-h2">
+        {{ site.contact.title }}
+      </h2>
+      <p class="mt-3 text-lead-sm text-body md:text-lead">{{ site.contact.body }}</p>
+      <div
+        class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
+      >
+        {{ button("Email me", site.mailto, icon="mail", block=true) }}
+        {{ button("LinkedIn", site.linkedin, variant="secondary", external=true, block=true) }}
+        {{ button("Résumé", site.resume.path, variant="text", icon="download") }}
+      </div>
+    </div>
+  </div>
+</section>

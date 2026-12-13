@@ -1,7 +1,6 @@
 {% extends "layouts/base.html" %} {% from "components/icons.html" import icon %}
-{% set title = "About" %} {% set current = "about" %} {% block body %}
-<main class="mt-32 w-full px-8">
-  {% include "partials/header.html" %}
+{% set title = "About | Tomas Ramirez" %} {% set current = "about" %} {% block content %}
+<div class="mt-16 w-full px-8">
 
   <!-- Section (About Me) -->
   <section class="mt-8 h-full">
@@ -104,7 +103,5 @@
       </div>
     </div>
   </section>
-
-  {% include "partials/footer.html" %}
-</main>
+</div>
 {% endblock %}

@@ -1,3 +1,14 @@
+{#
+  Base layout for every page. A page extends this and sets:
+    title        <title> and og:title (required)
+    description  meta + og description (optional)
+    current      nav key to mark as the current page (optional)
+    bodyClass    extra classes on <body> (optional)
+    contactBand  false to leave out the closing contact band (default: shown)
+  and puts its content in {% block content %}. The layout supplies the skip
+  link, header, <main id="main">, contact band and footer.
+#}
+{% set canonical = site.url + ("/" if page == "index" else "/" + page) %}
 <!doctype html>
 <html lang="en">
   <head>
@@ -7,6 +18,21 @@
     {% if description %}
     <meta name="description" content="{{ description }}" />
     {% endif %}
+    <link rel="canonical" href="{{ canonical }}" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="{{ site.name }}" />
+    <meta property="og:title" content="{{ title }}" />
+    {% if description %}
+    <meta property="og:description" content="{{ description }}" />
+    {% endif %}
+    <meta property="og:url" content="{{ canonical }}" />
+    <meta property="og:locale" content="en_US" />
+    {# og:image and twitter:card summary_large_image arrive with the OG images in Phase 7. #}
+    <meta name="twitter:card" content="summary" />
+
     <link
       rel="preload"
       href="{{ assets.font }}"
@@ -15,6 +41,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="{{ assets.css }}" />
+    <noscript><link rel="stylesheet" href="{{ assets.nojs }}" /></noscript>
     <script defer src="{{ assets.main }}"></script>
     <script
       async
@@ -26,7 +53,19 @@
       data-ga="{{ site.analytics | join(' ') }}"
     ></script>
   </head>
-  <body class="{{ bodyClass }}">
-    {% block body %}{% endblock %}
+  <body class="flex min-h-dvh flex-col bg-page font-sans text-body antialiased {{ bodyClass }}">
+    <a
+      href="#main"
+      class="sr-only z-60 rounded-btn bg-ink px-4 py-3 text-button text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >Skip to content</a
+    >
+    {% include "partials/header.html" %}
+    <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
+      {% block content %}{% endblock %}
+    </main>
+    {% if contactBand !== false %}
+    {% include "partials/contact-band.html" %}
+    {% endif %}
+    {% include "partials/footer.html" %}
   </body>
 </html>

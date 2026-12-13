@@ -1,5 +1,5 @@
 {
-  "_comment": "Edit site-wide content here: contact links, résumé URL, nav and analytics. Case-study data arrives in src/data/case-studies.json in a later phase.",
+  "_comment": "Edit site-wide content here: contact links, résumé URL, nav, header CTA, contact band, footer and analytics. Case-study data arrives in src/data/case-studies.json in a later phase. A footer link with href \"mailto\" uses the mailto above.",
   "name": "Tomas Ramirez",
   "url": "https://tomasramirez.me",
   "email": "ramirez.tomas@yahoo.com",
@@ -13,9 +13,9 @@
   "analytics": ["G-ZFYXWQ6TWK", "G-CYFLK4X33W"],
   "nav": [
     {
-      "key": "home",
-      "label": "Home",
-      "href": "/"
+      "key": "work",
+      "label": "Work",
+      "href": "/#work"
     },
     {
       "key": "about",
@@ -24,11 +24,58 @@
     },
     {
       "key": "resume",
-      "label": "Resume",
-      "href": "/resume",
-      "external": true
+      "label": "Résumé",
+      "href": "/resume"
     }
   ],
+  "cta": {
+    "label": "Get in touch"
+  },
+  "contact": {
+    "title": "Working on something cool?",
+    "body": "Let's chat."
+  },
+  "footer": {
+    "tagline": "Tomas Ramirez, Senior Product Designer, Los Angeles.",
+    "groups": [
+      {
+        "title": "Work",
+        "links": [
+          {
+            "label": "AI CMA case study",
+            "href": "/aicma"
+          },
+          {
+            "label": "AI Property Insights case study",
+            "href": "/propertyinsights"
+          },
+          {
+            "label": "About",
+            "href": "/about"
+          }
+        ]
+      },
+      {
+        "title": "Elsewhere",
+        "links": [
+          {
+            "label": "LinkedIn",
+            "href": "https://www.linkedin.com/in/tomas-ramirez-156820149/",
+            "external": true
+          },
+          {
+            "label": "Email",
+            "href": "mailto"
+          },
+          {
+            "label": "Résumé",
+            "href": "/resume"
+          }
+        ]
+      }
+    ],
+    "source": "https://github.com/tramirez30/sitePortfolio"
+  },
   "redirects": [
     {
       "from": "/index.html",

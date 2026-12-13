@@ -1,0 +1,35 @@
+{#
+  Link-styled button (every CTA on this site navigates, so it's an <a>).
+
+  {% from "components/button.html" import button %}
+  {{ button("View work", "/#work", variant="primary", icon="arrow-right") }}
+
+  variant:  primary (filled accent) · secondary (1px ink outline)
+            · text (underlined) · on-dark (white on the dark footer band)
+  size:     md (48px tall) · sm (40px, header CTA)
+  icon:     optional icon name, shown after the label
+  block:    full width under 640px
+  external: opens in a new tab and says so to screen readers
+  disabled: renders aria-disabled with no href
+#}
+{% from "components/icons.html" import icon as iconSvg %}
+{% macro button(label, href, variant = "primary", size = "md", icon = none, block = false, external = false, disabled = false, class = "") %}
+{% set base = "group/btn inline-flex items-center justify-center gap-2 rounded-btn text-button transition-colors duration-(--duration-fast) ease-out" %}
+{% set sizes = {
+  "md": "min-h-12 px-5 py-3",
+  "sm": "min-h-10 px-4 py-2"
+} %}
+{% set variants = {
+  "primary": "bg-accent text-white hover:bg-accent-hover active:bg-accent-pressed",
+  "secondary": "border border-ink bg-page text-ink hover:bg-card active:bg-line",
+  "text": "px-1 text-ink underline decoration-1 underline-offset-4 hover:text-accent-strong hover:decoration-2",
+  "on-dark": "bg-page text-ink hover:bg-accent-tint active:bg-accent-tint-2"
+} %}
+<a
+  {% if not disabled %}href="{{ href }}"{% endif %}
+  class="{{ base }} {{ sizes[size] if variant != 'text' else 'min-h-12 py-3' }} {{ variants[variant] }} {{ 'w-full sm:w-auto' if block }} {{ 'pointer-events-none opacity-50' if disabled }} {{ class }}"
+  {% if disabled %}aria-disabled="true" role="link"{% endif %}
+  {% if external %}target="_blank" rel="noopener noreferrer"{% endif %}
+  >{{ label }}{% if external %}<span class="sr-only"> (opens in a new tab)</span>{% endif %}{% if icon %}{{ iconSvg(icon, "size-4 shrink-0 transition-transform duration-(--duration-fast) ease-out group-hover/btn:translate-x-0.5 motion-reduce:transform-none") }}{% endif %}</a
+>
+{% endmacro %}

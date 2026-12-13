@@ -4,3 +4,5 @@ dist
 package-lock.json
 # Research screenshots (binary)
 research/**/*.jpg
+# Nunjucks templates: Prettier's HTML parser breaks {% %} tags inside elements
+src/**/*.html

@@ -2,14 +2,11 @@
 {% set title = "Tomas Ramirez | Product Designer" %} {% set description = "Tomas
 Ramirez is a product designer building AI-powered, mobile-first experiences that
 cut workflows by 83% and drive adoption through research-led design." %} {% set
-current = "home" %} {% set footerClass = "border-t-1 mx-8 mt-8 flex min-h-full
-items-center justify-between border-slate-200" %} {% set footerInnerClass =
-"my-8 flex flex-row items-center justify-start gap-1" %} {% block body %}
-<main class="h-full">
-  {% include "partials/header.html" %}
+current = "home" %} {% block content %}
+<div class="h-full">
 
   <!-- Hero Content     -->
-  <div class="mb-16 flex flex-col px-8 pt-32 md:pt-40">
+  <div class="mb-16 flex flex-col px-8 pt-16 md:pt-24">
     <p class="pb-4 text-lg font-normal text-gray-500">
       Hola! I’m Tomas Ramirez, a Product Designer.
     </p>
@@ -38,12 +35,12 @@ items-center justify-between border-slate-200" %} {% set footerInnerClass =
       <a
         href="#work"
         class="px-3.5 py-2.5 text-sm/6 font-semibold text-gray-900 hover:text-blue-600"
-        data-scroll
+       
         >View Projects <span aria-hidden="true">→</span></a
       >
     </div>
     <div class="flex justify-center">
-      <a href="#work" class="mt-2 md:mt-8" data-scroll
+      <a href="#work" class="mt-2 md:mt-8"
         >{{ icon("circle-arrow-down", "size-9 animate-bounce text-blue-600")
         }}</a
       >
@@ -211,7 +208,5 @@ items-center justify-between border-slate-200" %} {% set footerInnerClass =
       </div>
     </div>
   </section>
-
-  {% include "partials/footer.html" %}
-</main>
+</div>
 {% endblock %}

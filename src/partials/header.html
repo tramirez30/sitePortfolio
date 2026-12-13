@@ -1,49 +1,85 @@
-{# Shared header/nav. Set `current` in the page to the active nav key. #} {% set
-navLinkActive = "text-sm/6 font-normal text-white underline decoration-blue-600
-decoration-2 underline-offset-8 md:text-stone-900" %} {% set navLink =
-"text-sm/6 font-medium text-white hover:text-blue-600 md:text-stone-900" %}
-<header>
-  <nav class="fixed top-0 left-0 z-10 w-full" aria-label="Global">
-    <div
-      id="mobile-menu"
-      class="absolute top-0 left-0 min-h-80 w-full -translate-y-full bg-slate-950 shadow-sm transition-transform duration-300 ease-out md:static md:min-h-fit md:translate-y-0 md:bg-white"
+{#
+  Site header. Pages set `current` to a nav key (site.nav[].key) to mark the
+  link for the page they're on with aria-current="page".
+
+  >= 1024px: inline links + "Get in touch" CTA.
+  <  1024px: monogram + menu button. The panel (#mobile-menu) is display:none
+  until it has [data-open] (input.css); js/main.js makes it `inert` while
+  closed and opens it (focus trap, Esc, focus return, scroll lock). `inert` is
+  set by JS, not in the markup, so with JS off css/nojs.css can show the panel
+  as a wrapped inline list under the bar and every link stays reachable.
+#}
+{% from "components/monogram.html" import monogram %}
+{% from "components/button.html" import button %}
+{% from "components/icons.html" import icon %}
+{% set container = "mx-auto w-full max-w-site px-gutter md:px-gutter-md lg:px-gutter-lg" %}
+<header
+  class="sticky top-0 z-50 border-b border-line bg-page/95 backdrop-blur-sm"
+  data-site-header
+>
+  <div class="{{ container }} flex h-nav items-center justify-between gap-6 lg:h-nav-lg">
+    <a
+      href="/"
+      class="-mx-1 flex items-center gap-3 rounded-btn px-1 py-1 text-ink"
+      {% if page == "index" %}aria-current="page"{% endif %}
     >
-      <ul
-        class="flex flex-col content-center items-center gap-12 p-8 md:flex-row md:gap-16"
-      >
+      {{ monogram("sm") }}
+      <span class="text-nav font-semibold">{{ site.name }}</span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
         {% for item in site.nav %}
         <li>
           <a
             href="{{ item.href }}"
-            class="{{ navLinkActive if item.key == current else navLink }}"
-            aria-current="{{ 'page' if item.key == current else 'false' }}"
-            target="{{ '_blank' if item.external else '_self' }}"
-            rel="noopener noreferrer"
+            class="rounded-btn px-3 py-2 text-nav text-ink transition-colors duration-(--duration-fast) ease-out hover:bg-ink/8 aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+            {% if item.key == current %}aria-current="page"{% endif %}
             >{{ item.label }}</a
           >
         </li>
         {% endfor %}
       </ul>
+    </nav>
+
+    <div class="hidden lg:block">
+      {{ button(site.cta.label, site.mailto, size="sm") }}
     </div>
-    <!-- Hamburger Menu -->
-    <div class="h-fit bg-white p-4 shadow-sm md:hidden">
-      <button
-        id="menu-toggle"
-        class="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-md md:hidden"
-        aria-label="Toggle menu"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-      >
-        <span
-          class="top block h-0.5 w-6 bg-stone-900 transition-all duration-300 ease-in-out"
-        ></span>
-        <span
-          class="middle block h-0.5 w-6 bg-stone-900 transition-all duration-300 ease-in-out"
-        ></span>
-        <span
-          class="bottom block h-0.5 w-6 bg-stone-900 transition-all duration-300 ease-in-out"
-        ></span>
-      </button>
-    </div>
-  </nav>
+
+    <button
+      type="button"
+      class="group -mr-2 inline-flex size-11 items-center justify-center rounded-btn text-ink hover:bg-ink/8 lg:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-toggle
+    >
+      <span class="sr-only">Menu</span>
+      {{ icon("menu", "size-6 group-aria-expanded:hidden") }}
+      {{ icon("close", "hidden size-6 group-aria-expanded:block") }}
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="mobile-menu absolute inset-x-0 top-full border-b border-line bg-page shadow-pop lg:hidden"
+    data-menu
+  >
+    <nav aria-label="Primary" class="{{ container }} py-4">
+      <ul class="flex flex-col">
+        {% for item in site.nav %}
+        <li>
+          <a
+            href="{{ item.href }}"
+            class="flex min-h-12 items-center rounded-btn px-3 text-body text-ink hover:bg-ink/8 aria-[current=page]:font-semibold aria-[current=page]:text-accent-strong"
+            {% if item.key == current %}aria-current="page"{% endif %}
+            >{{ item.label }}</a
+          >
+        </li>
+        {% endfor %}
+      </ul>
+      <div class="mt-4 border-t border-line pt-4" data-menu-cta>
+        {{ button(site.cta.label, site.mailto, block=true, class="w-full") }}
+      </div>
+    </nav>
+  </div>
 </header>

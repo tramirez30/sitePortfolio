@@ -1,0 +1,17 @@
+{#
+  "TR" monogram: white 700 on the accent, in a 10px-radius square.
+  Decorative (aria-hidden); the surrounding link carries the name.
+  size: "sm" 32px (header) · "md" 40px (footer) · "lg" 56px (404 etc.)
+#}
+{% macro monogram(size = "sm") %}
+{% set sizes = {
+  "sm": "size-8 text-small",
+  "md": "size-10 text-body-sm",
+  "lg": "size-14 text-h4-sm"
+} %}
+<span
+  class="{{ sizes[size] }} inline-flex shrink-0 items-center justify-center rounded-btn bg-accent font-bold tracking-tight text-white select-none"
+  aria-hidden="true"
+  >TR</span
+>
+{% endmacro %}

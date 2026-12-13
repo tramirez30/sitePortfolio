@@ -1,0 +1,22 @@
+{#
+  Static tag chip. Every text/background pair is >= 6.7:1 (PLAN.md §3.2).
+
+  {% from "components/chip.html" import chip %}
+  {{ chip("AI", "ai") }}
+
+  tone: ai · mobile · shipped · research · beta · metric
+#}
+{% macro chip(label, tone = "metric") %}
+{% set tones = {
+  "ai": "bg-accent-tint-2 text-accent-strong",
+  "mobile": "bg-chip-mobile-bg text-chip-mobile",
+  "shipped": "bg-chip-shipped-bg text-chip-shipped",
+  "research": "bg-chip-research-bg text-chip-research",
+  "beta": "bg-chip-beta-bg text-chip-beta",
+  "metric": "border border-line bg-page font-semibold text-ink"
+} %}
+<span
+  class="{{ tones[tone] }} inline-flex items-center rounded-badge px-2.5 py-1 text-small font-medium whitespace-nowrap"
+  >{{ label }}</span
+>
+{% endmacro %}

@@ -1,0 +1,31 @@
+/*
+ * Loaded only inside <noscript> (see layouts/base.html). Without JS the mobile
+ * menu can't open, so under 1024px hide the menu button and show the menu's
+ * links as a wrapped inline list under the header bar.
+ */
+[data-menu-toggle] {
+  display: none !important;
+}
+
+@media (width < 64rem) {
+  [data-menu] {
+    display: block !important;
+    position: static;
+    box-shadow: none;
+  }
+
+  [data-menu] nav {
+    padding-top: 0;
+    padding-bottom: 0.5rem;
+  }
+
+  [data-menu] ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 0.25rem;
+  }
+
+  [data-menu-cta] {
+    display: none;
+  }
+}

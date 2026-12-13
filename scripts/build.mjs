@@ -4,7 +4,8 @@
 // 2. Copy public files: image folders (same paths as before), src/static/.
 // 3. Copy CSS (compiled by `npm run build:css` into .cache/), JS and the font
 //    under content-hashed names so they can be cached immutably.
-// 4. Render every src/pages/*.html with the shared data in src/data/*.json.
+// 4. Render every src/pages/*.html with the shared data in src/data/*.json
+//    (plus `assets`, `page` and the build `year`).
 // 5. Write dist/_redirects from site.json (résumé link etc.).
 //
 // Run with `npm run build` (CSS first, then this script).
@@ -109,6 +110,15 @@ async function build() {
         ".js",
       )
     ).url,
+    // Linked only from <noscript>: shows the mobile menu links when JS is off.
+    nojs: (
+      await fingerprint(
+        path.join(src, "styles/nojs.css"),
+        "css",
+        "nojs",
+        ".css",
+      )
+    ).url,
   };
 
   // 4. Pages
@@ -130,6 +140,7 @@ async function build() {
       ...data,
       assets,
       page: path.basename(page, ".html"),
+      year: new Date().getFullYear(),
     });
     await fs.writeFile(path.join(out, page), html);
   }
