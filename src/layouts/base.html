@@ -5,10 +5,14 @@
     current      nav key to mark as the current page (optional)
     bodyClass    extra classes on <body> (optional)
     contactBand  false to leave out the closing contact band (default: shown)
+    preloadImage original src of the LCP image to preload (optional), with
+    preloadSizes its sizes attribute
+    ogImage      sharing image path (default /og/og-home.png; made by scripts/og.mjs)
     noindex      true for pages search engines shouldn't list (404); drops the canonical
   and puts its content in {% block content %}. The layout supplies the skip
   link, header, <main id="main">, contact band and footer.
 #}
+{% from "components/picture.html" import preload %}
 {% set canonical = site.url + ("/" if page == "index" else "/" + page) %}
 <!doctype html>
 <html lang="en">
@@ -37,8 +41,21 @@
     <meta property="og:url" content="{{ canonical }}" />
     {% endif %}
     <meta property="og:locale" content="en_US" />
-    {# og:image and twitter:card summary_large_image arrive with the OG images in Phase 7. #}
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="{{ site.url }}{{ ogImage or '/og/og-home.png' }}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{ title }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ title }}" />
+    {% if description %}
+    <meta name="twitter:description" content="{{ description }}" />
+    {% endif %}
+    <meta name="twitter:image" content="{{ site.url }}{{ ogImage or '/og/og-home.png' }}" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <link
       rel="preload"
@@ -47,6 +64,7 @@
       type="font/woff2"
       crossorigin
     />
+    {% if preloadImage %}{{ preload(preloadImage, preloadSizes) }}{% endif %}
     <link rel="stylesheet" href="{{ assets.css }}" />
     <noscript><link rel="stylesheet" href="{{ assets.nojs }}" /></noscript>
     <script defer src="{{ assets.main }}"></script>

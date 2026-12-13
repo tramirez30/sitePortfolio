@@ -19,7 +19,7 @@
 #}
 {% from "components/chip.html" import chip %}
 {% from "components/stat-row.html" import statRow %}
-{% from "components/collage.html" import deviceCollage %}
+{% from "components/collage.html" import deviceCollage, heroSizes %}
 {% from "components/case-study.html" import caseMeta, onThisPage, nextCase %}
 {% from "components/icons.html" import icon %}
 {% set study = caseStudies.items | bySlug(slug) %}
@@ -27,6 +27,9 @@
 {% set title = study.page.title %}
 {% set description = study.page.description %}
 {% set current = "" %}
+{% set ogImage = "/og/og-" + slug + ".png" %}
+{% set preloadImage = study.page.hero[1].src %}
+{% set preloadSizes = heroSizes %}
 
 {% block content %}
 <!-- Hero -->

@@ -5,10 +5,14 @@
 #}
 {% from "components/icons.html" import icon %}
 {% from "components/button.html" import button %}
+{% from "components/picture.html" import picture %}
 {% set about = site.about %}
 {% set title = about.title %}
 {% set description = about.description %}
 {% set current = "about" %}
+{% set portraitSizes = "(min-width: 1024px) 460px, (min-width: 640px) 384px, calc(100vw - 40px)" %}
+{% set preloadImage = about.portrait.src %}
+{% set preloadSizes = portraitSizes %}
 {% set h2 = "text-h2-sm text-ink md:text-h2" %}
 
 {% block content %}
@@ -28,14 +32,7 @@
       </div>
     </div>
     <div class="lg:col-span-5">
-      <img
-        src="{{ about.portrait.src }}"
-        alt="{{ about.portrait.alt }}"
-        width="{{ about.portrait.width }}"
-        height="{{ about.portrait.height }}"
-        fetchpriority="high"
-        class="mx-auto aspect-4/5 w-full max-w-sm rounded-mock object-cover object-top shadow-mock lg:max-w-none"
-      />
+      {{ picture(about.portrait, sizes=portraitSizes, priority=true, imgClass="mx-auto aspect-4/5 h-auto w-full max-w-sm rounded-mock object-cover object-top shadow-mock lg:max-w-none") }}
     </div>
   </div>
 </section>
@@ -90,15 +87,7 @@
     <ul class="mt-10 grid gap-4 sm:grid-cols-3 lg:mt-12 lg:gap-6" aria-label="League photos">
       {% for ph in about.outside.photos %}
       <li data-reveal>
-        <img
-          src="{{ ph.src }}"
-          alt="{{ ph.alt }}"
-          width="{{ ph.width }}"
-          height="{{ ph.height }}"
-          loading="lazy"
-          decoding="async"
-          class="aspect-4/5 w-full rounded-card object-cover"
-        />
+        {{ picture(ph, sizes="(min-width: 1280px) 380px, (min-width: 640px) 30vw, calc(100vw - 40px)", imgClass="aspect-4/5 h-auto w-full rounded-card object-cover") }}
       </li>
       {% endfor %}
     </ul>

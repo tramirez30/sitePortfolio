@@ -5,7 +5,7 @@
 #}
 {% from "components/icons.html" import icon %}
 {% from "components/button.html" import button %}
-{% from "components/collage.html" import deviceCollage %}
+{% from "components/collage.html" import deviceCollage, heroSizes %}
 {% from "components/stat-row.html" import statRow %}
 {% from "components/case-feature.html" import caseFeature %}
 {% from "components/tabs.html" import tabs %}
@@ -14,6 +14,8 @@
 {% set description = site.home.description %}
 {% set current = "" %}
 {% set home = site.home %}
+{% set preloadImage = home.hero.collage[1].src %}
+{% set preloadSizes = heroSizes %}
 {% set eyebrow = "text-eyebrow text-accent-strong" %}
 {% set h2 = "text-h2-sm text-ink md:text-h2" %}
 {% set intro = "mt-4 text-lead-sm text-body md:text-lead" %}

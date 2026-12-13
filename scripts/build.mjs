@@ -1,14 +1,15 @@
 // Static site build: Nunjucks templates in src/pages → plain HTML in dist/.
 //
 // 1. Clean dist/.
-// 2. Copy public files: image folders (same paths as before), src/static/.
+// 2. Copy public files: image folders (same paths as before), the responsive
+//    images from .cache/img (scripts/images.mjs) into dist/img/, src/static/.
 // 3. Copy CSS (compiled by `npm run build:css` into .cache/), JS and the font
 //    under content-hashed names so they can be cached immutably.
 // 4. Render every src/pages/*.html with the shared data in src/data/*.json
 //    (plus `assets`, `page` and the build `year`). Pages whose name starts
 //    with "_" are drafts/fixtures (e.g. _case-study-example.html): they're
 //    only built with DRAFTS=1 (`DRAFTS=1 npm run dev`), never for Netlify.
-// 5. Write dist/_redirects from site.json (résumé link etc.).
+// 5. Write dist/sitemap.xml and dist/_redirects from site.json (résumé link etc.).
 //
 // Run with `npm run build` (CSS first, then this script).
 
@@ -84,6 +85,24 @@ async function build() {
   for (const dir of IMAGE_DIRS) {
     await fs.cp(path.join(root, dir), path.join(out, dir), { recursive: true });
   }
+  // Responsive images from scripts/images.mjs (npm run images).
+  const imgCache = path.join(cache, "img");
+  const images = (await exists(path.join(imgCache, "manifest.json")))
+    ? JSON.parse(
+        await fs.readFile(path.join(imgCache, "manifest.json"), "utf8"),
+      )
+    : {};
+  if (!Object.keys(images).length) {
+    console.warn(
+      "No image manifest: run `npm run images` for responsive images.",
+    );
+  }
+  await fs
+    .cp(imgCache, path.join(out, "img"), {
+      recursive: true,
+      filter: (f) => !f.endsWith("manifest.json"),
+    })
+    .catch(() => {});
   if (await exists(path.join(src, "static"))) {
     await fs.cp(path.join(src, "static"), out, { recursive: true });
   }
@@ -134,6 +153,8 @@ async function build() {
       lstripBlocks: true,
     },
   );
+  // img("/about/portrait.jpg") → { width, height, avif, webp } (components/picture.html).
+  env.addGlobal("img", (src) => images[src]);
   // Case-study lookups for layouts/case-study.html.
   const withPage = (items) => items.filter((s) => s.href);
   env.addFilter("bySlug", (items, slug) => items.find((s) => s.slug === slug));
@@ -156,6 +177,18 @@ async function build() {
     });
     await fs.writeFile(path.join(out, page), html);
   }
+
+  // Sitemap: every built page except the 404 (and drafts, which never build here).
+  const urls = pages
+    .map((f) => path.basename(f, ".html"))
+    .filter((p) => p !== "404" && !p.startsWith("_"))
+    .map((p) => `${data.site.url}${p === "index" ? "/" : `/${p}`}`);
+  await fs.writeFile(
+    path.join(out, "sitemap.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+      .map((u) => `  <url><loc>${u}</loc></url>`)
+      .join("\n")}\n</urlset>\n`,
+  );
 
   // 5. Redirects (Netlify _redirects format), generated so the résumé URL lives only in site.json.
   const { site } = data;

@@ -5,10 +5,12 @@
   "description": "Tomas Ramirez's portfolio: static HTML (Nunjucks templates) + Tailwind CSS v4, built to dist/ and deployed on Netlify.",
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "npm run build:css && npm run build:html",
+    "build": "npm run images && npm run build:css && npm run build:html",
     "build:css": "tailwindcss -i src/styles/input.css -o .cache/site.css --minify",
     "build:html": "node scripts/build.mjs",
     "preview": "node scripts/dev.mjs --no-watch",
+    "images": "node scripts/images.mjs",
+    "og": "node scripts/og.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -32,6 +34,7 @@
     "nunjucks": "^3.2.4",
     "prettier": "^3.6.2",
     "prettier-plugin-tailwindcss": "^0.6.14",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4.3.5"
   }
 }

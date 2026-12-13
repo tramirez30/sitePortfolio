@@ -39,8 +39,9 @@ const TYPES = {
 const run = (cmd, args) =>
   spawnSync(cmd, args, { cwd: root, stdio: "inherit" }).status === 0;
 
-// Initial full build
+// Initial full build (images are cached, so this is quick after the first run)
 if (
+  !run(process.execPath, ["scripts/images.mjs"]) ||
   !run(bin("tailwindcss"), [
     "-i",
     "src/styles/input.css",
@@ -64,19 +65,28 @@ if (watch) {
     },
   );
   let timer;
-  const rebuild = () => {
+  let images = false;
+  const rebuild = (withImages) => {
+    images ||= withImages;
     clearTimeout(timer);
-    timer = setTimeout(() => run(process.execPath, ["scripts/build.mjs"]), 150);
+    timer = setTimeout(() => {
+      if (images) run(process.execPath, ["scripts/images.mjs"]);
+      images = false;
+      run(process.execPath, ["scripts/build.mjs"]);
+    }, 150);
   };
+  fs.watch(path.join(root, "src"), { recursive: true }, () => rebuild(false));
+  fs.watch(
+    path.join(root, ".cache"),
+    (_, f) => f === "site.css" && rebuild(false),
+  );
   for (const dir of [
-    "src",
-    ".cache",
     "ai_cma_images",
     "property_insights_images",
     "thumbnail_images",
     "about",
   ]) {
-    fs.watch(path.join(root, dir), { recursive: true }, rebuild);
+    fs.watch(path.join(root, dir), { recursive: true }, () => rebuild(true));
   }
 }
 

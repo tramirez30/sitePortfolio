@@ -37,7 +37,13 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# ---------- Medium cache: images at their original (unhashed) URLs ----------
+# ---------- Medium cache: images (names aren't content-hashed) ----------
+# /img/* holds the responsive AVIF/WebP made by scripts/images.mjs.
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
 [[headers]]
   for = "/ai_cma_images/*"
   [headers.values]

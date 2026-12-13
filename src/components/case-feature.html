@@ -8,6 +8,7 @@
 #}
 {% from "components/chip.html" import chip %}
 {% from "components/phone.html" import phone %}
+{% from "components/picture.html" import picture %}
 {% from "components/icons.html" import icon %}
 {% macro caseFeature(study, reverse = false) %}
 <article
@@ -66,19 +67,11 @@
       class="flex aspect-5/4 items-start justify-center gap-4 overflow-hidden rounded-mock border border-line bg-page px-6 pt-8 shadow-mock sm:gap-6 sm:pt-10"
     >
       {% for img in study.images %}
-      {{ phone(img, "w-2/5 shrink-0" + (" mt-8 sm:mt-12" if loop.index is even else "")) }}
+      {{ phone(img, "w-2/5 shrink-0" + (" mt-8 sm:mt-12" if loop.index is even else ""), sizes="(min-width: 1024px) 220px, 36vw") }}
       {% endfor %}
     </div>
     {% elif study.cover %}
-    <img
-      src="{{ study.cover.src }}"
-      alt="{{ study.cover.alt }}"
-      width="{{ study.cover.width }}"
-      height="{{ study.cover.height }}"
-      loading="lazy"
-      decoding="async"
-      class="aspect-5/4 w-full rounded-mock border border-line object-cover shadow-mock"
-    />
+    {{ picture(study.cover, sizes="(min-width: 1024px) 560px, calc(100vw - 40px)", imgClass="aspect-5/4 h-auto w-full rounded-mock border border-line object-cover shadow-mock") }}
     {% endif %}
   </div>
 </article>

@@ -1,0 +1,52 @@
+{#
+  Responsive image from the image pipeline (scripts/images.mjs).
+  {% from "components/picture.html" import picture %}
+  {{ picture(image, sizes="(min-width: 1024px) 460px, 100vw", class="…", imgClass="…", priority=false) }}
+
+  image: { src, alt } where src is the original URL ("/about/portrait.jpg").
+  Renders <picture> with an AVIF source and a WebP <img> (srcset + sizes),
+  intrinsic width/height from the processed image (no layout shift), and
+  lazy loading unless priority (above the fold: eager + high fetch priority).
+  An image the pipeline doesn't know falls back to a plain <img>.
+#}
+{% macro srcset(list) %}{% for s in list %}{{ s[0] }} {{ s[1] }}w{{ ", " if not loop.last }}{% endfor %}{% endmacro %}
+
+{% macro picture(image, sizes = "100vw", class = "", imgClass = "", priority = false) %}
+{% set m = img(image.src) %}
+{% if m %}
+<picture class="{{ class }}">
+  <source type="image/avif" srcset="{{ srcset(m.avif) }}" sizes="{{ sizes }}" />
+  <img
+    src="{{ m.webp | last | first }}"
+    srcset="{{ srcset(m.webp) }}"
+    sizes="{{ sizes }}"
+    alt="{{ image.alt }}"
+    width="{{ m.width }}"
+    height="{{ m.height }}"
+    decoding="async"
+    {% if priority %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+    class="{{ imgClass }}"
+  />
+</picture>
+{% else %}
+<img
+  src="{{ image.src }}"
+  alt="{{ image.alt }}"
+  {% if image.width %}width="{{ image.width }}" height="{{ image.height }}"{% endif %}
+  decoding="async"
+  {% if priority %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+  class="{{ class }} {{ imgClass }}"
+/>
+{% endif %}
+{% endmacro %}
+
+{#
+  <link rel="preload"> for the page's LCP image (AVIF; browsers without AVIF
+  skip it and load the WebP from the <img> as usual). Used by layouts/base.html.
+#}
+{% macro preload(src, sizes) %}
+{% set m = img(src) %}
+{% if m %}
+<link rel="preload" as="image" type="image/avif" imagesrcset="{{ srcset(m.avif) }}" imagesizes="{{ sizes }}" fetchpriority="high" />
+{% endif %}
+{% endmacro %}

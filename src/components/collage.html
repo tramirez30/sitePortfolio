@@ -6,12 +6,14 @@
   {{ deviceCollage(images) }}   images: [{ src, alt }] x 3
 #}
 {% from "components/phone.html" import phone %}
+{#- The middle phone is the page's LCP image: layouts preload it with heroSizes. -#}
+{% set heroSizes = "(min-width: 1280px) 300px, (min-width: 768px) 25vw, 50vw" %}
 {% macro deviceCollage(images, class = "") %}
 <div
   class="flex aspect-4/5 items-start justify-center gap-3 overflow-hidden rounded-mock border border-line bg-page pt-8 shadow-mock sm:aspect-4/3 md:aspect-2/1 md:gap-8 md:pt-12 {{ class }}"
 >
-  {{ phone(images[0], "w-2/5 shrink-0 mt-10 md:w-1/5 md:mt-16") }}
-  {{ phone(images[1], "w-1/2 shrink-0 md:w-1/4", priority=true) }}
-  {{ phone(images[2], "w-2/5 shrink-0 mt-10 md:w-1/5 md:mt-16") }}
+  {{ phone(images[0], "w-2/5 shrink-0 mt-10 md:w-1/5 md:mt-16", sizes="(min-width: 1280px) 240px, (min-width: 768px) 20vw, 40vw") }}
+  {{ phone(images[1], "w-1/2 shrink-0 md:w-1/4", sizes="(min-width: 1280px) 300px, (min-width: 768px) 25vw, 50vw", priority=true) }}
+  {{ phone(images[2], "w-2/5 shrink-0 mt-10 md:w-1/5 md:mt-16", sizes="(min-width: 1280px) 240px, (min-width: 768px) 20vw, 40vw") }}
 </div>
 {% endmacro %}

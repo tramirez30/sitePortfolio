@@ -1,18 +1,11 @@
 {#
-  One phone render, cropped to the device (see .phone-crop in input.css).
+  One phone render, trimmed to the device by scripts/images.mjs (554×1130).
   {% from "components/phone.html" import phone %}
-  {{ phone(image, class="w-1/2", priority=false) }}
-  image: { src, alt } · priority: true for above-the-fold (eager + high fetch priority)
+  {{ phone(image, class="w-1/2", sizes="(min-width: 768px) 300px, 50vw", priority=false) }}
+  image: { src, alt } · class: width utilities for the wrapper
+  sizes: rendered width hint for srcset · priority: true above the fold
 #}
-{% macro phone(image, class = "", priority = false) %}
-<div class="phone-crop {{ class }}">
-  <img
-    src="{{ image.src }}"
-    alt="{{ image.alt }}"
-    width="1920"
-    height="1440"
-    decoding="async"
-    {% if priority %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
-  />
-</div>
+{% from "components/picture.html" import picture %}
+{% macro phone(image, class = "", sizes = "(min-width: 768px) 280px, 50vw", priority = false) %}
+{{ picture(image, sizes=sizes, class="block " + class, imgClass="block h-auto w-full", priority=priority) }}
 {% endmacro %}

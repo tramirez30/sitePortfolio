@@ -391,6 +391,7 @@
   },
   "notFound": {
     "title": "Page not found | Tomas Ramirez",
+    "description": "This page doesn't exist on tomasramirez.me. Find Tomas Ramirez's case studies and About page here.",
     "eyebrow": "404",
     "h1": "This page doesn't exist.",
     "lead": "The link may be old, or the address may have a typo. Here's where to go instead.",

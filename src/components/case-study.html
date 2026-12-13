@@ -10,6 +10,7 @@
   { todo: "what's needed" } instead of an image or quote.
 #}
 {% from "components/phone.html" import phone %}
+{% from "components/picture.html" import picture %}
 {% from "components/icons.html" import icon %}
 {% from "components/chip.html" import chip %}
 
@@ -71,17 +72,10 @@
   {{ todo(image.todo, "aspect-4/5" if kind == "phone" else "aspect-16/10") }}
   {% elif kind == "phone" %}
   <div class="flex aspect-4/5 items-start justify-center overflow-hidden rounded-mock border border-line bg-page px-6 pt-8 shadow-mock">
-    {{ phone(image, "w-3/5 max-w-72") }}
+    {{ phone(image, "w-3/5 max-w-72", sizes="(min-width: 768px) 288px, 55vw") }}
   </div>
   {% else %}
-  <img
-    src="{{ image.src }}"
-    alt="{{ image.alt }}"
-    {% if image.width %}width="{{ image.width }}" height="{{ image.height }}"{% endif %}
-    loading="lazy"
-    decoding="async"
-    class="w-full rounded-mock border border-line shadow-mock"
-  />
+  {{ picture(image, sizes="(min-width: 1280px) 820px, calc(100vw - 40px)", imgClass="h-auto w-full rounded-mock border border-line shadow-mock") }}
   {% endif %}
   {% if caption %}
   <figcaption class="mt-3 text-small text-muted">{{ caption }}</figcaption>

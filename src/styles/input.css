@@ -155,26 +155,6 @@
   }
 }
 
-/*
- * Phone renders (components/phone.html). Every source PNG is a 1920x1440
- * transparent canvas with the phone at x 683, y 155, 554x1130 px. Until the
- * Phase 7 image pipeline trims them, this crops to the phone with CSS.
- */
-.phone-crop {
-  position: relative;
-  aspect-ratio: 554 / 1130;
-  overflow: hidden;
-}
-
-.phone-crop > img {
-  position: absolute;
-  max-width: none;
-  width: 346.57%; /* 1920 / 554 */
-  left: -123.29%; /* 683 / 554 */
-  top: -13.72%; /* 155 / 1130 of the box height */
-  height: auto;
-}
-
 /* Tabs and accordion: panels fade in when shown (main.js toggles `hidden`). */
 [data-tabpanel],
 [data-accordion-panel] {
