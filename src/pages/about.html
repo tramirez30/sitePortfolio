@@ -1,107 +1,107 @@
-{% extends "layouts/base.html" %} {% from "components/icons.html" import icon %}
-{% set title = "About | Tomas Ramirez" %} {% set current = "about" %} {% block content %}
-<div class="mt-16 w-full px-8">
+{% extends "layouts/base.html" %}
+{#
+  About page. All copy lives in src/data/site.json → about (PLAN.md §5.3).
+  Experience points are résumé facts; dates appear only where the résumé gives them.
+#}
+{% from "components/icons.html" import icon %}
+{% from "components/button.html" import button %}
+{% set about = site.about %}
+{% set title = about.title %}
+{% set description = about.description %}
+{% set current = "about" %}
+{% set h2 = "text-h2-sm text-ink md:text-h2" %}
 
-  <!-- Section (About Me) -->
-  <section class="mt-8 h-full">
-    <h1 class="text-4xl font-bold text-slate-700 md:text-4xl/14">About Me</h1>
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-      <div class="grid h-fit w-fit grid-cols-1 gap-6">
-        <p class="pt-4 text-base/8 text-slate-700">
-          I'm a Product Designer at
-          <span class="font-semibold text-blue-600"
-            >Realtor's Property Resource</span
-          >, where I specialize in crafting
-          <span class="font-bold">mobile-first experiences</span> for real
-          estate professionals. My career began in Graphic Design, but I quickly
-          realized I wanted to do more than make things look good—I wanted to
-          understand what makes them work.
-        </p>
-        <p class="text-base/8 text-slate-700">
-          This curiosity evolved into a deep passion for UX, where I leverage my
-          background in Visual Communication from
-          <span class="font-semibold text-amber-500"
-            >San Jose State University</span
-          >
-          (Go Spartans!) to turn complex problems into intuitive solutions. From
-          my time at
-          <span class="font-semibold text-orange-500">NortonLifeLock</span>
-          and
-          <span class="font-semibold text-sky-500">New American Funding</span>
-          to my current work, I’ve embraced a "jack of all trades" mindset—<span
-            class="font-bold"
-            >leading projects</span
-          >
-          from the first <span class="font-bold">research interview</span> to
-          <span class="font-bold">production-ready handoffs</span>. My goal is
-          always the same: to strip away the mundane and create technology that
-          feels human, helpful, and memorable.
-        </p>
-        <blockquote class="my-4 border-l-4 border-gray-300 bg-gray-50 p-4">
-          <p class="text-sm leading-relaxed font-medium text-gray-900">
-            “If I had asked people what they wanted, they would have said faster
-            horses” - Henry Ford
-          </p>
-        </blockquote>
-
-        <p class="text-base/8 text-slate-700 italic">
-          Open to contract and freelance opportunities. If you’re working on
-          something cool,
-          <a href="{{ site.mailto }}" class="font-bold text-blue-500"
-            >let’s chat</a
-          >!
-        </p>
+{% block content %}
+<!-- Hero: intro + portrait -->
+<section class="bg-hero overflow-hidden" aria-labelledby="about-title">
+  <div class="container-site grid items-center gap-10 pt-10 pb-section md:pt-14 lg:grid-cols-12 lg:gap-12 lg:pb-section-lg">
+    <div class="lg:col-span-7">
+      <p class="text-eyebrow text-accent-strong">{{ about.eyebrow }}</p>
+      <h1 id="about-title" class="mt-3 text-display-sm text-balance text-ink lg:text-display">{{ about.h1 }}</h1>
+      <p class="mt-5 max-w-measure text-lead-sm text-pretty text-ink md:text-lead">{{ about.lead }}</p>
+      {% for para in about.body %}
+      <p class="mt-4 max-w-measure text-body-sm text-pretty text-body md:text-body">{{ para }}</p>
+      {% endfor %}
+      <div class="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
+        {{ button(site.cta.label, site.mailto, icon="mail", block=true) }}
+        {{ button("Download résumé", site.resume.path, variant="text", icon="download") }}
       </div>
+    </div>
+    <div class="lg:col-span-5">
       <img
-        src="/about/sanfrancisco.jpeg"
-        alt="san francisco picture"
-        class="mt-4 w-93.75 justify-self-center rounded-xl md:w-md"
+        src="{{ about.portrait.src }}"
+        alt="{{ about.portrait.alt }}"
+        width="{{ about.portrait.width }}"
+        height="{{ about.portrait.height }}"
+        fetchpriority="high"
+        class="mx-auto aspect-4/5 w-full max-w-sm rounded-mock object-cover object-top shadow-mock lg:max-w-none"
       />
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Section (Outside of Work) -->
-  <section class="mt-16 w-full border-t-1 border-slate-200">
-    <h1 class="pt-8 text-4xl font-bold text-slate-700 md:text-4xl">
-      Outside of Work
-    </h1>
-    <h2 class="pt-4 text-xl font-medium text-gray-400 md:text-2xl">
-      "The Michael Jordan of Recreational Sports"
-    </h2>
-    <p class="pt-4 text-base/8 text-slate-700">
-      My interests outside of tech include playing in recreational leagues. This
-      past year I have hit the dirt in softball, beat the likes of the Purple
-      Cobras in dodgeball and kicked my way through kickball leagues. I enjoy
-      the frenetic atmosphere of a recreational league – it is where I recharge
-      my mind and reset. I’m always looking for the next game to join and the
-      next challenge to tackle.
-    </p>
-    <div
-      class="mt-8 grid w-full grid-cols-1 justify-items-center gap-4 lg:grid-cols-3 lg:justify-items-stretch"
-    >
-      <div class="aspect-square w-full">
-        <img
-          src="/about/kickball.jpeg"
-          alt="kickball team picture"
-          class="h-full w-full rounded-xl object-cover"
-        />
-      </div>
-      <div class="aspect-square w-full">
-        <img
-          src="/about/softball.png"
-          alt="softball team picture"
-          class="h-full w-full rounded-xl object-cover"
-        />
-      </div>
-
-      <div class="aspect-square w-full">
-        <img
-          src="/about/dodgeball.png"
-          alt="dodgeball picture"
-          class="h-full w-full rounded-xl object-cover"
-        />
+<!-- Experience timeline -->
+<section class="section-y border-t border-line" aria-labelledby="experience-title">
+  <div class="container-site lg:grid lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-4">
+      <h2 id="experience-title" class="{{ h2 }}">{{ about.experience.title }}</h2>
+      <p class="mt-4 text-body-sm text-body md:text-body">{{ about.experience.intro }}</p>
+    </div>
+    <div class="mt-10 lg:col-span-8 lg:mt-0">
+      <ol class="flex flex-col border-l border-line-strong">
+        {% for job in about.experience.items %}
+        <li class="relative pb-10 pl-8 last:pb-0" data-reveal>
+          <span
+            class="absolute top-1.5 -left-1.5 size-3 rounded-full ring-4 ring-page {{ 'bg-accent' if job.current else 'bg-line-strong' }}"
+            aria-hidden="true"
+          ></span>
+          <p class="text-small text-muted tabular-nums">
+            {{ job.dates }} · {{ job.place }}{% if job.current %}<span class="sr-only"> (current role)</span>{% endif %}
+          </p>
+          <h3 class="mt-1 text-h4-sm text-ink lg:text-h4">{{ job.role }}</h3>
+          <p class="text-body-sm font-semibold text-accent-strong md:text-body">{{ job.company }}</p>
+          <ul class="mt-3 flex list-disc flex-col gap-2 pl-5 text-body-sm text-body marker:text-accent">
+            {% for pt in job.points %}<li>{{ pt }}</li>{% endfor %}
+          </ul>
+        </li>
+        {% endfor %}
+      </ol>
+      <div class="mt-10 flex items-start gap-4 rounded-card bg-card p-card" data-reveal>
+        <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-btn bg-accent-tint text-accent-strong">
+          {{ icon("graduation-cap", "size-5") }}
+        </span>
+        <div>
+          <h3 class="text-body font-semibold text-ink">Education</h3>
+          <p class="mt-1 text-body-sm text-body">{{ about.experience.education.field }}, {{ about.experience.education.school }}</p>
+        </div>
       </div>
     </div>
-  </section>
-</div>
+  </div>
+</section>
+
+<!-- Outside of work -->
+<section class="section-y bg-accent-tint" aria-labelledby="outside-title">
+  <div class="container-site">
+    <div class="max-w-measure">
+      <h2 id="outside-title" class="{{ h2 }}">{{ about.outside.title }}</h2>
+      <p class="mt-3 text-lead-sm text-ink italic md:text-lead">{{ about.outside.quote }}</p>
+      <p class="mt-4 text-body-sm text-body md:text-body">{{ about.outside.body }}</p>
+    </div>
+    <ul class="mt-10 grid gap-4 sm:grid-cols-3 lg:mt-12 lg:gap-6" aria-label="League photos">
+      {% for ph in about.outside.photos %}
+      <li data-reveal>
+        <img
+          src="{{ ph.src }}"
+          alt="{{ ph.alt }}"
+          width="{{ ph.width }}"
+          height="{{ ph.height }}"
+          loading="lazy"
+          decoding="async"
+          class="aspect-4/5 w-full rounded-card object-cover"
+        />
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
 {% endblock %}

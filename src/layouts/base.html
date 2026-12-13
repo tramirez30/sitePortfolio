@@ -5,6 +5,7 @@
     current      nav key to mark as the current page (optional)
     bodyClass    extra classes on <body> (optional)
     contactBand  false to leave out the closing contact band (default: shown)
+    noindex      true for pages search engines shouldn't list (404); drops the canonical
   and puts its content in {% block content %}. The layout supplies the skip
   link, header, <main id="main">, contact band and footer.
 #}
@@ -18,7 +19,11 @@
     {% if description %}
     <meta name="description" content="{{ description }}" />
     {% endif %}
+    {% if noindex %}
+    <meta name="robots" content="noindex" />
+    {% else %}
     <link rel="canonical" href="{{ canonical }}" />
+    {% endif %}
     <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light" />
 
@@ -28,7 +33,9 @@
     {% if description %}
     <meta property="og:description" content="{{ description }}" />
     {% endif %}
+    {% if not noindex %}
     <meta property="og:url" content="{{ canonical }}" />
+    {% endif %}
     <meta property="og:locale" content="en_US" />
     {# og:image and twitter:card summary_large_image arrive with the OG images in Phase 7. #}
     <meta name="twitter:card" content="summary" />

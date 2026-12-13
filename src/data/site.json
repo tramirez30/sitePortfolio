@@ -304,5 +304,112 @@
         }
       ]
     }
+  },
+  "about": {
+    "title": "About | Tomas Ramirez",
+    "description": "Tomas Ramirez is a Senior Product Designer at Realtors Property Resource® (RPR) in Los Angeles, designing mobile-first AI features for real estate agents.",
+    "eyebrow": "About",
+    "h1": "Hola, I'm Tomas.",
+    "lead": "I'm a Senior Product Designer at RPR, where I own mobile app design and the AI features agents use to price and talk about homes.",
+    "body": [
+      "I started in graphic design, with a background in Visual Communication from San Jose State University (go Spartans!), and kept asking why a design worked. That curiosity pulled me into UX: first at New American Funding, then as a Senior Product Designer at NortonLifeLock, and now at Realtors Property Resource® (RPR).",
+      "I like owning the whole arc, from the first research interview to production-ready handoff, and I'm happiest when complex data turns into something that feels human."
+    ],
+    "portrait": {
+      "src": "/about/portrait.jpg",
+      "alt": "Tomas Ramirez smiling outdoors in a navy polo shirt.",
+      "width": 4000,
+      "height": 4302
+    },
+    "experience": {
+      "title": "Experience",
+      "intro": "Since 2019 I've designed products, most of them mobile, for real estate, home lending and consumer security.",
+      "items": [
+        {
+          "company": "Realtors Property Resource® (RPR)",
+          "role": "Senior Product Designer",
+          "dates": "Mar 2024 – Present",
+          "place": "Los Angeles, CA",
+          "current": true,
+          "points": [
+            "Own mobile app design for tools available to over 1 million REALTORS® across the US.",
+            "Designed AI CMA, cutting comparative market analysis from 6 hours to 1.",
+            "Led usability testing whose findings shaped feature enhancements and helped lift NPS to 85."
+          ]
+        },
+        {
+          "company": "NortonLifeLock (Gen Digital)",
+          "role": "Senior Product Designer",
+          "dates": "Sep 2021 – Feb 2024",
+          "place": "Los Angeles, CA",
+          "points": [
+            "Designed mobile features with iOS and Android engineers and product managers, lifting engagement and satisfaction by 25%.",
+            "Built and documented LifeLock's multi-platform mobile component library in Figma, making handoff 30% more efficient."
+          ]
+        },
+        {
+          "company": "New American Funding",
+          "role": "Product Designer",
+          "dates": "Aug 2019 – Sep 2021",
+          "place": "Tustin, CA",
+          "points": [
+            "Established a design system that unified patterns across 5 products, saving over 10 development hours per project.",
+            "Designed a document tool for loan officers that cut troubleshooting time by over 90%."
+          ]
+        }
+      ],
+      "education": {
+        "school": "San Jose State University",
+        "field": "Visual Communication"
+      }
+    },
+    "outside": {
+      "title": "Outside of work",
+      "quote": "“The Michael Jordan of recreational sports.”",
+      "body": "Recreational leagues are where I recharge. This past year I hit the dirt in softball, beat the Purple Cobras in dodgeball and kicked my way through kickball. I love the frenetic energy of a league night, and I'm always looking for the next game to join.",
+      "photos": [
+        {
+          "src": "/about/kickball.jpeg",
+          "alt": "My kickball team posing together on a dirt infield under the lights at night.",
+          "width": 5120,
+          "height": 3840
+        },
+        {
+          "src": "/about/softball.png",
+          "alt": "My softball team in matching light-blue jerseys, posing in front of the backstop.",
+          "width": 1030,
+          "height": 1368
+        },
+        {
+          "src": "/about/dodgeball.png",
+          "alt": "A player in a black number 19 jersey lining up a throw on an indoor dodgeball court.",
+          "width": 600,
+          "height": 1098
+        }
+      ]
+    }
+  },
+  "notFound": {
+    "title": "Page not found | Tomas Ramirez",
+    "eyebrow": "404",
+    "h1": "This page doesn't exist.",
+    "lead": "The link may be old, or the address may have a typo. Here's where to go instead.",
+    "links": [
+      {
+        "label": "AI CMA case study",
+        "href": "/aicma",
+        "body": "Pricing analysis in an hour, not six."
+      },
+      {
+        "label": "AI Property Insights case study",
+        "href": "/propertyinsights",
+        "body": "Clear answers, mid-conversation."
+      },
+      {
+        "label": "About me",
+        "href": "/about",
+        "body": "Experience, background and league nights."
+      }
+    ]
   }
 }

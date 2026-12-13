@@ -1,0 +1,38 @@
+{% extends "layouts/base.html" %}
+{#
+  Branded 404. Netlify serves dist/404.html for any unknown path (status 404),
+  so every URL here is root-relative. Copy: src/data/site.json → notFound.
+#}
+{% from "components/icons.html" import icon %}
+{% from "components/button.html" import button %}
+{% from "components/monogram.html" import monogram %}
+{% set nf = site.notFound %}
+{% set title = nf.title %}
+{% set current = "" %}
+{% set noindex = true %}
+{% set contactBand = false %}
+
+{% block content %}
+<section class="bg-hero" aria-labelledby="nf-title">
+  <div class="container-site pt-12 pb-section text-center md:pt-16 lg:pb-section-lg">
+    <span class="inline-flex">{{ monogram("lg") }}</span>
+    <p class="mt-8 text-eyebrow text-accent-strong">{{ nf.eyebrow }}</p>
+    <h1 id="nf-title" class="mx-auto mt-3 max-w-3xl text-display-sm text-balance text-ink lg:text-display">{{ nf.h1 }}</h1>
+    <p class="mx-auto mt-5 max-w-measure text-lead-sm text-pretty text-body md:text-lead">{{ nf.lead }}</p>
+    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-6">
+      {{ button("See my work", "/#work", icon="arrow-right", block=true) }}
+      {{ button("Back to home", "/", variant="text") }}
+    </div>
+
+    <ul class="mx-auto mt-14 grid max-w-4xl gap-4 text-left md:grid-cols-3">
+      {% for l in nf.links %}
+      <li class="relative rounded-card border border-line bg-page p-card transition-colors duration-(--duration-fast) hover:border-ink">
+        <a href="{{ l.href }}" class="rounded-btn text-body font-semibold text-ink after:absolute after:inset-0 after:rounded-card">{{ l.label }}</a>
+        <p class="mt-1 text-body-sm text-body">{{ l.body }}</p>
+        {{ icon("arrow-right", "mt-4 size-4 text-accent-strong") }}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}
